@@ -54,7 +54,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
     'https://www.google.com/maps?q=Universitas+Atma+Jaya+Yogyakarta+Kampus+3&output=embed',
   aspirasi_form_url: 'https://forms.gle/himsi-uajy-aspirasi-2026',
   submit_opportunity_form_url: 'https://forms.gle/himsi-uajy-kirim-info',
-  partnership_email: 'soshum.himsi@uajy.ac.id',
+  partnership_email: 'official.himsiuajy@gmail.com',
   partnership_text:
     'Kami membuka peluang kemitraan sponsor, media partner, dan kolaborasi acara untuk mahasiswa Sistem Informasi UAJY. Hubungi Divisi SOSHUM melalui email resmi.',
   official_email: 'official.himsiuajy@gmail.com',
@@ -75,7 +75,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
 export const FALLBACK_CONTACTS: DivisionContact[] = [
   { division: 'PH', full_name: 'Pengurus Harian (PH)', email: 'ph.himsi@uajy.ac.id', whatsapp: '+62 812-2700-4101', whatsapp_url: 'https://wa.me/6281227004101', sort_order: 1 },
   { division: 'PSDM', full_name: 'Pengembangan Sumber Daya Manusia', email: 'psdm.himsi@uajy.ac.id', whatsapp: '+62 812-2700-4102', whatsapp_url: 'https://wa.me/6281227004102', sort_order: 2 },
-  { division: 'SOSHUM', full_name: 'Sosial dan Hubungan Masyarakat', email: 'soshum.himsi@uajy.ac.id', whatsapp: '+62 812-2700-4103', whatsapp_url: 'https://wa.me/6281227004103', sort_order: 3 },
+  { division: 'SOSHUM', full_name: 'Sosial dan Hubungan Masyarakat', email: 'official.himsiuajy@gmail.com', whatsapp: '+62 812-2700-4103', whatsapp_url: 'https://wa.me/6281227004103', sort_order: 3 },
   { division: 'KOMINFO', full_name: 'Komunikasi dan Informasi', email: 'kominfo.himsi@uajy.ac.id', whatsapp: '+62 812-2700-4104', whatsapp_url: 'https://wa.me/6281227004104', sort_order: 4 },
   { division: 'USDA', full_name: 'Usaha Dana', email: 'usda.himsi@uajy.ac.id', whatsapp: '+62 812-2700-4105', whatsapp_url: 'https://wa.me/6281227004105', sort_order: 5 },
 ];

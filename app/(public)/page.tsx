@@ -633,7 +633,7 @@ export default async function HomePage() {
                 {secondaryEvents.map((event) => (
                   <article
                     key={event.id}
-                    className="flex flex-1 flex-col justify-between rounded-2xl border border-border bg-white p-5 shadow-sm transition-colors hover:border-maroon/40"
+                    className="flex flex-col rounded-2xl border border-border bg-white p-5 shadow-sm transition-colors hover:border-maroon/40"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">

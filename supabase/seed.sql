@@ -39,7 +39,7 @@ values (
   'https://www.google.com/maps?q=Universitas+Atma+Jaya+Yogyakarta+Kampus+3&output=embed',
   'https://forms.gle/himsi-uajy-aspirasi-2026',
   'https://forms.gle/himsi-uajy-kirim-info',
-  'soshum.himsi@uajy.ac.id',
+  'official.himsiuajy@gmail.com',
   'Kami membuka peluang kemitraan sponsor, media partner, dan kolaborasi acara untuk mahasiswa Sistem Informasi UAJY. Hubungi Divisi SOSHUM melalui email resmi.',
   false,
   'Open Recruitment Panitia T-ArtS 4.0 & Dies Natalis',
@@ -57,7 +57,7 @@ insert into public.division_contacts (division, full_name, email, whatsapp, what
 values
   ('PH', 'Pengurus Harian (PH)', 'ph.himsi@uajy.ac.id', '+62 812-2700-4101', 'https://wa.me/6281227004101', 1),
   ('PSDM', 'Pengembangan Sumber Daya Manusia', 'psdm.himsi@uajy.ac.id', '+62 812-2700-4102', 'https://wa.me/6281227004102', 2),
-  ('SOSHUM', 'Sosial dan Hubungan Masyarakat', 'soshum.himsi@uajy.ac.id', '+62 812-2700-4103', 'https://wa.me/6281227004103', 3),
+  ('SOSHUM', 'Sosial dan Hubungan Masyarakat', 'official.himsiuajy@gmail.com', '+62 812-2700-4103', 'https://wa.me/6281227004103', 3),
   ('KOMINFO', 'Komunikasi dan Informasi', 'kominfo.himsi@uajy.ac.id', '+62 812-2700-4104', 'https://wa.me/6281227004104', 4),
   ('USDA', 'Usaha Dana', 'usda.himsi@uajy.ac.id', '+62 812-2700-4105', 'https://wa.me/6281227004105', 5)
 on conflict (division) do nothing;
