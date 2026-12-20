@@ -114,7 +114,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border-4 border-gold shadow-2xl">
+                <div className="overflow-hidden rounded-2xl border-4 border-gold">
                   <SmartImage
                     src={event.poster_url}
                     fallback="/images/tarts-stage.jpg"
@@ -156,7 +156,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
                   {event.branches.map((branch) => (
                     <div
                       key={branch.id}
-                      className="space-y-3 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-5 shadow-sm"
+                      className="space-y-3 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-5"
                     >
                       <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
                         <Trophy className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
@@ -215,7 +215,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
 
           {/* Panel aksi lengket */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-surface-subtle p-6 shadow-sm">
+            <div className="sticky top-24 space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-surface-subtle p-6">
               <h2 className="text-lg font-bold text-ink">Pendaftaran &amp; Panduan</h2>
               <p className="text-sm text-ink-muted">
                 Seluruh berkas pendaftaran dan pengumpulan karya dikelola melalui Google Form resmi

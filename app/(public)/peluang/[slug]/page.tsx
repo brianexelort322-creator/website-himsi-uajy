@@ -63,7 +63,7 @@ export default async function PeluangDetailPage({ params }: PageProps) {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-border">
               <SmartImage
                 src={opportunity.poster_url}
                 fallback="/images/tarts-stage.jpg"

@@ -76,7 +76,7 @@ export default async function KontakPage() {
           <div className="space-y-6 lg:col-span-7">
             <section
               aria-labelledby="kontak-resmi"
-              className="overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
+              className="overflow-hidden rounded-2xl border border-border bg-white p-6 sm:p-8"
             >
               <div>
                 <h2 id="kontak-resmi" className="text-xl font-bold text-ink">
@@ -186,7 +186,7 @@ export default async function KontakPage() {
 
             <section
               aria-labelledby="lokasi-sekretariat"
-              className="space-y-4 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
+              className="space-y-4 rounded-2xl border border-border bg-white p-6 sm:p-8"
             >
               <div>
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-maroon">
@@ -327,7 +327,7 @@ export default async function KontakPage() {
         {/* Strip kemitraan full-width */}
         <section
           aria-labelledby="kemitraan-studi-banding"
-          className="mt-6 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
+          className="mt-6 rounded-2xl border border-border bg-white p-5 sm:p-6"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-3.5">

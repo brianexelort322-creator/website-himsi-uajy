@@ -15,7 +15,7 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
   });
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-colors duration-200 hover:border-maroon/40">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-200 hover:border-maroon/40">
       <span aria-hidden="true" className="card-accent" />
       <Link href={`/peluang/${opportunity.slug}`} className="block" tabIndex={-1} aria-hidden="true">
         <SmartImage

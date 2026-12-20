@@ -34,7 +34,7 @@ export default function MerchandiseSection({ items }: { items: MerchandiseItem[]
           return (
             <article
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
             >
               <div className="relative">
                 <SmartImage

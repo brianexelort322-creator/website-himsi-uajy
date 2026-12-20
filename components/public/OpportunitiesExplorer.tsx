@@ -217,7 +217,7 @@ export default function OpportunitiesExplorer({
               </div>
 
               {spotlight && (
-                <article className="group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+                <article className="group relative overflow-hidden rounded-2xl border border-border bg-white">
                   <span aria-hidden="true" className="card-accent" />
                   <div className="grid grid-cols-1 md:grid-cols-12">
                     <Link

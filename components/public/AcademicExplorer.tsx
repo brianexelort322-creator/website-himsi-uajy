@@ -176,7 +176,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
           </p>
 
           {/* Tabel desktop */}
-          <div className="hidden overflow-hidden rounded-2xl border border-border bg-white shadow-sm md:block">
+          <div className="hidden overflow-hidden rounded-2xl border border-border bg-white md:block">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
@@ -228,7 +228,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
             {filtered.map((exam) => (
               <article
                 key={exam.id}
-                className="space-y-3 rounded-2xl border border-border bg-white p-4 shadow-sm"
+                className="space-y-3 rounded-2xl border border-border bg-white p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

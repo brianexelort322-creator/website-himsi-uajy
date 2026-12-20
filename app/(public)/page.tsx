@@ -241,7 +241,7 @@ export default async function HomePage() {
               </>
             );
             const className =
-              'group flex min-h-11 items-center gap-3.5 rounded-2xl border border-border bg-white p-4 text-left shadow-[0_10px_30px_-14px_rgba(67,0,0,0.22)] transition-[transform,translate,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-gold hover:shadow-[0_18px_36px_-14px_rgba(67,0,0,0.3)]';
+              'group flex min-h-11 items-center gap-3.5 rounded-2xl border border-border bg-white p-4 text-left transition-[transform,translate,border-color] duration-200 hover:-translate-y-1 hover:border-gold';
             return item.external ? (
               <a
                 key={item.label}
@@ -267,7 +267,7 @@ export default async function HomePage() {
       {s.show_oprec_banner && s.oprec_title && (
         <section className="mx-auto max-w-[1280px] px-5 pt-14 lg:px-8 lg:pt-20">
           <Reveal>
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-maroon-dark via-maroon to-maroon-dark p-6 text-white shadow-xl ring-1 ring-white/10 sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-maroon-dark via-maroon to-maroon-dark p-6 text-white ring-1 ring-white/10 sm:p-8">
               <div aria-hidden="true" className="bg-hero-grid absolute inset-0" />
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-gold" />
               <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
@@ -396,7 +396,7 @@ export default async function HomePage() {
                 {otherAnnouncements.map((item) => (
                   <div
                     key={item.id}
-                    className="group relative flex-1 overflow-hidden space-y-1.5 rounded-2xl border border-border bg-white p-4 transition-[border-color,box-shadow] duration-200 hover:border-maroon/25 hover:shadow-[0_14px_28px_-16px_rgba(67,0,0,0.28)] sm:p-5"
+                    className="group relative flex-1 overflow-hidden space-y-1.5 rounded-2xl border border-border bg-white p-4 transition-[border-color] duration-200 hover:border-maroon/25 sm:p-5"
                   >
                     <span aria-hidden="true" className="card-accent" />
                     <div className="flex items-center justify-between gap-3">
@@ -438,7 +438,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <article className="group relative mb-6 overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <article className="group relative mb-6 overflow-hidden rounded-2xl border border-border bg-white">
               <span aria-hidden="true" className="card-accent" />
               <div className="grid grid-cols-1 md:grid-cols-12">
                 <Link
@@ -561,7 +561,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <article
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40 ${
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40 ${
                 secondaryEvents.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
               }`}
             >
@@ -633,7 +633,7 @@ export default async function HomePage() {
                 {secondaryEvents.map((event) => (
                   <article
                     key={event.id}
-                    className="flex flex-col rounded-2xl border border-border bg-white p-5 shadow-sm transition-colors hover:border-maroon/40"
+                    className="flex flex-col rounded-2xl border border-border bg-white p-5 transition-colors hover:border-maroon/40"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -712,7 +712,7 @@ export default async function HomePage() {
               {latestNews.map((item) => (
                 <article
                   key={item.id}
-                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-colors duration-200 hover:border-maroon/40"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-200 hover:border-maroon/40"
                 >
                   <span aria-hidden="true" className="card-accent" />
                   <Link href={`/berita/${item.slug}`} tabIndex={-1} aria-hidden="true">

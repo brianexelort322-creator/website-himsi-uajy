@@ -37,7 +37,7 @@ export default async function BeritaPage() {
           />
         ) : (
           <>
-            <article className="group relative overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <article className="group relative overflow-hidden rounded-2xl border border-border bg-white">
               <span aria-hidden="true" className="card-accent" />
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <Link
@@ -106,7 +106,7 @@ export default async function BeritaPage() {
                 {rest.map((item) => (
                   <article
                     key={item.id}
-                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-colors duration-200 hover:border-maroon/40"
+                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-200 hover:border-maroon/40"
                   >
                     <span aria-hidden="true" className="card-accent" />
                     <Link href={`/berita/${item.slug}`} tabIndex={-1} aria-hidden="true">

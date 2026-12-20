@@ -73,7 +73,7 @@ export default async function AdminLoginPage() {
 
         <div className="flex flex-1 items-center justify-center px-5 py-10 lg:px-10 lg:py-12">
           <div className="w-full max-w-[400px]">
-            <div className="animate-fade-up relative overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_18px_40px_-28px_rgba(67,0,0,0.25)] sm:p-8">
+            <div className="animate-fade-up relative overflow-hidden rounded-2xl border border-border bg-white p-6 sm:p-8">
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
 
               <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem]">

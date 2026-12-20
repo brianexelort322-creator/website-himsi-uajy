@@ -292,7 +292,7 @@ export default function SettingsForm({
           </fieldset>
         ))}
 
-        <div className="flex justify-end rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex justify-end rounded-2xl border border-border bg-white p-4 sm:p-5">
           <Button type="submit" variant="maroon" loading={saving} size="lg">
             {!saving && <Save className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
             Simpan Pengaturan

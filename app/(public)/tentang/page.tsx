@@ -45,7 +45,7 @@ export default async function TentangPage() {
 
       {/* Identitas lembaga */}
       <section className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-8 lg:pt-12">
-        <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+        <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
           <div className="flex shrink-0 items-center gap-4">
             <Image
               src="/images/logo-himsi.png"
@@ -74,7 +74,7 @@ export default async function TentangPage() {
       {/* Visi, misi, dan filosofi */}
       <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-white p-6 shadow-sm sm:p-8 lg:col-span-6">
+          <div className="space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
               <Compass className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
@@ -82,7 +82,7 @@ export default async function TentangPage() {
             <p className="leading-relaxed text-ink-muted">{visionText}</p>
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-6 shadow-sm sm:p-8 lg:col-span-6">
+          <div className="space-y-4 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
               <Target className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
@@ -124,7 +124,7 @@ export default async function TentangPage() {
 
           <div className="overflow-x-auto pb-2">
             <div className="min-w-[680px] space-y-6">
-              <div className="mx-auto max-w-md rounded-2xl border-2 border-maroon bg-maroon p-5 text-center text-white shadow-sm">
+              <div className="mx-auto max-w-md rounded-2xl border-2 border-maroon bg-maroon p-5 text-center text-white">
                 <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-gold px-3 py-0.5 text-xs font-bold text-maroon">
                   <Layers className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   <span>Pimpinan Inti</span>
@@ -158,7 +158,7 @@ export default async function TentangPage() {
                 {DIVISION_CARDS.map((division) => (
                   <div
                     key={division.code}
-                    className="flex h-full flex-col items-center rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-4 text-center shadow-sm"
+                    className="flex h-full flex-col items-center rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-4 text-center"
                   >
                     <div className="inline-block rounded-md bg-maroon-tint px-2.5 py-0.5 text-xs font-bold text-maroon">
                       {division.code}

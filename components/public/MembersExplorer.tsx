@@ -74,7 +74,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
           {filtered.map((member) => (
             <article
               key={member.id}
-              className="group/card flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-[opacity,border-color] duration-300 hover:border-maroon/40 group-hover/grid:opacity-[0.78] group-hover/grid:hover:opacity-100 motion-reduce:transition-none"
+              className="group/card flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-[opacity,border-color] duration-300 hover:border-maroon/40 group-hover/grid:opacity-[0.78] group-hover/grid:hover:opacity-100 motion-reduce:transition-none"
             >
               {/* Foto: keadaan normal sedikit desaturated + tint maroon tipis; hover menampilkan warna asli */}
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-subtle">
