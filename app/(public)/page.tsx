@@ -2,16 +2,13 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
-  Briefcase,
   Calendar,
   CalendarCheck,
   CalendarDays,
   ExternalLink,
   Info,
   MapPin,
-  MessageSquarePlus,
   Pin,
-  ShoppingBag,
 } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import HeroSlideshow from '@/components/public/HeroSlideshow';
@@ -114,38 +111,6 @@ export default async function HomePage() {
     },
   ];
 
-  const aspirasiExternal = isExternalUrl(s.aspirasi_form_url);
-  const quickLinks = [
-    {
-      label: 'Jadwal Ujian',
-      hint: 'UTS, UAS & Tautan Prodi',
-      icon: BookOpen,
-      href: '/akademik',
-      external: false,
-    },
-    {
-      label: 'Info Peluang',
-      hint: 'Lomba, Magang & Oprec',
-      icon: Briefcase,
-      href: '/peluang',
-      external: false,
-    },
-    {
-      label: 'Form Aspirasi',
-      hint: 'Saluran resmi Google Form',
-      icon: MessageSquarePlus,
-      href: aspirasiExternal ? s.aspirasi_form_url : '/kontak',
-      external: aspirasiExternal,
-    },
-    {
-      label: 'Merchandise',
-      hint: 'Korsa & Pre-Order HIMSI',
-      icon: ShoppingBag,
-      href: '/merchandise',
-      external: false,
-    },
-  ];
-
   const heroWords = s.hero_title.split(/\s+/).filter(Boolean);
 
   const hasContent =
@@ -159,7 +124,7 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-maroon text-white">
         <HeroSlideshow />
-        <HeroTextFx className="relative z-10 mx-auto flex min-h-[560px] max-w-[1280px] items-center px-5 pb-36 pt-14 lg:min-h-[640px] lg:px-8 lg:pb-40 lg:pt-20">
+        <HeroTextFx className="relative z-10 mx-auto flex min-h-[520px] max-w-[1280px] items-center px-5 pb-24 pt-12 lg:min-h-[600px] lg:px-8 lg:pb-28 lg:pt-16">
           <div className="w-full space-y-7 lg:max-w-[58%]">
               <p className="animate-fade-up animate-delay-1 inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-status-urgent-ink sm:text-xs">
                 Periode Kepengurusan {s.period_label}
@@ -212,55 +177,6 @@ export default async function HomePage() {
               )}
           </div>
         </HeroTextFx>
-      </section>
-
-      {/* 4 pintasan cepat */}
-      <section className="relative z-10 mx-auto -mt-10 max-w-[1280px] px-5 sm:-mt-12 lg:-mt-14 lg:px-8">
-        <Reveal>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {quickLinks.map((item) => {
-            const Icon = item.icon;
-            const inner = (
-              <>
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold text-maroon">
-                  <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold text-ink">{item.label}</span>
-                  <span className="block text-xs text-ink-muted">{item.hint}</span>
-                </span>
-                {item.external ? (
-                  <ExternalLink className="h-4 w-4 shrink-0 text-maroon" strokeWidth={2} aria-hidden="true" />
-                ) : (
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-maroon transition-[translate,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
-                )}
-              </>
-            );
-            const className =
-              'group flex min-h-11 items-center gap-3.5 rounded-2xl border border-border bg-white p-4 text-left transition-[transform,translate,border-color] duration-200 hover:-translate-y-1 hover:border-gold';
-            return item.external ? (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className={className}
-              >
-                {inner}
-                <span className="sr-only">(membuka tab baru)</span>
-              </a>
-            ) : (
-              <Link key={item.label} href={item.href} className={className}>
-                {inner}
-              </Link>
-            );
-          })}
-          </div>
-        </Reveal>
       </section>
 
       {/* Spanduk Open Recruitment (hanya bila sakelar admin aktif) */}

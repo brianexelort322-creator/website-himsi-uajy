@@ -149,7 +149,7 @@ export default function HeroSlideshow() {
                   fill
                   priority={index === 0}
                   sizes="100vw"
-                  className="object-cover object-center"
+                  className="object-cover object-[50%_80%]"
                 />
               </div>
             );
@@ -162,7 +162,7 @@ export default function HeroSlideshow() {
 
       {/* Indikator, kontrol jeda, dan keterangan */}
       <div className="absolute inset-x-0 bottom-0 z-20">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-3 px-5 pb-20 lg:px-8 lg:pb-24">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-3 px-5 pb-5 lg:px-8 lg:pb-6">
           <div className="flex items-center" role="group" aria-label="Pilih foto latar hero">
             {HERO_SLIDES.map((slide, index) => {
               const isActive = index === active;
