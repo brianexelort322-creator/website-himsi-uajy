@@ -16,7 +16,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'HIMSI UAJY — Portal Informasi Resmi 2026/2027',
+    default: 'HIMSI UAJY | Himpunan Mahasiswa Sistem Informasi',
     template: '%s | HIMSI UAJY',
   },
   description:
