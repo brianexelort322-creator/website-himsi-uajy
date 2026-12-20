@@ -50,13 +50,13 @@ Ikuti panduan lengkap di [`supabase/README.md`](supabase/README.md). Ringkasnya:
    - `supabase/migrations/20261220000008_official_members.sql` — 32 pengurus resmi
    - `supabase/migrations/20261220000009_program_kerja_channels.sql` — program kerja resmi & kanal
    - `supabase/migrations/20261220000010_member_photos.sql` — foto pengurus dari `/images/pengurus/`
-       - `supabase/migrations/20261220000011_official_email.sql` — email resmi organisasi
-    - `supabase/migrations/20261220000012_partnership_email.sql` — email kemitraan & Divisi SOSHUM
+   - `supabase/migrations/20261220000011_official_email.sql` — email resmi organisasi
+   - `supabase/migrations/20261220000012_partnership_email.sql` — email kemitraan & Divisi SOSHUM
    - `supabase/seed.sql` (opsional, data contoh; aman dijalankan ulang)
 
    Semua migrasi aman dijalankan ulang. Bila muncul error karena objek sudah ada, lewati file yang gagal lalu lanjut ke file berikutnya. Setelah selesai, cek di **Table Editor** bahwa tabel `members` berisi 32 baris dengan `photo_url` terisi.
-3. Di **Authentication → Users**, buat akun pengurus (email + kata sandi, centang *Auto Confirm User*).
-4. Isi peran di tabel `profiles`:
+3. Di **Authentication → Users → Add user**, buat akun pengurus dengan email + kata sandi dan centang *Auto Confirm User*. (Kata sandi tidak disimpan di file repo.)
+4. Daftarkan peran di tabel `profiles`. Untuk 2 akun Super Admin resmi (`official.himsiuajy@gmail.com` dan `brianexelort322@gmail.com`), jalankan `supabase/admin_accounts.sql` di SQL Editor. Untuk akun lain, pakai contoh berikut:
 
    ```sql
    insert into public.profiles (id, full_name, role)

@@ -17,6 +17,7 @@
 | `migrations/20261220000011_official_email.sql` | Email resmi organisasi (`official.himsiuajy@gmail.com`) |
 | `migrations/20261220000012_partnership_email.sql` | Email kemitraan & email Divisi SOSHUM ke email resmi |
 | `seed.sql` | Data contoh awal (aman dijalankan ulang) |
+| `admin_accounts.sql` | Daftarkan 2 akun Super Admin ke `profiles` (tanpa kata sandi; buat user dulu di Dashboard) |
 
 ## Urutan pemasangan
 
@@ -24,8 +25,8 @@
 2. Jalankan file sesuai urutan: `20261218000001_schema.sql`, lalu `20261218000002_rls.sql`, lalu `20261218000003_storage_media.sql`, lalu `20261218000004_settings_content.sql`, lalu `20261218000005_storage_role_policies.sql`, lalu `20261218000006_official_contact_settings.sql`, lalu `20261220000007_division_names.sql`, lalu `20261220000008_official_members.sql`, lalu `20261220000009_program_kerja_channels.sql`, lalu `20261220000010_member_photos.sql`, lalu `20261220000011_official_email.sql`, lalu `20261220000012_partnership_email.sql`.
    (Bila proyek sudah pernah dipasang sebelumnya, jalankan saja migrasi yang belum pernah dijalankan, sesuai nomor urutnya.)
 3. Jalankan `seed.sql` (opsional, untuk data contoh).
-4. Di **Authentication → Users**, klik **Add user** dan buat akun pengurus dengan email + kata sandi (centang *Auto Confirm User*).
-5. Daftarkan peran pengurus di tabel `profiles`:
+4. Di **Authentication → Users**, klik **Add user** dan buat akun pengurus dengan email + kata sandi (centang *Auto Confirm User*). Buat 2 akun admin: `official.himsiuajy@gmail.com` dan `brianexelort322@gmail.com`, dengan kata sandi masing-masing minimal 6 karakter. Kata sandi tidak disimpan di file repo.
+5. Daftarkan peran pengurus di tabel `profiles`: untuk 2 akun admin tadi jalankan `admin_accounts.sql` di SQL Editor. Untuk akun lain, pakai contoh berikut:
 
 ```sql
 insert into public.profiles (id, full_name, role)
