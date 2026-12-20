@@ -50,6 +50,7 @@ Ikuti panduan lengkap di [`supabase/README.md`](supabase/README.md). Ringkasnya:
    - `supabase/migrations/20261220000008_official_members.sql` — 32 pengurus resmi
    - `supabase/migrations/20261220000009_program_kerja_channels.sql` — program kerja resmi & kanal
    - `supabase/migrations/20261220000010_member_photos.sql` — foto pengurus dari `/images/pengurus/`
+   - `supabase/migrations/20261220000011_official_email.sql` — email resmi organisasi
    - `supabase/seed.sql` (opsional, data contoh; aman dijalankan ulang)
 
    Semua migrasi aman dijalankan ulang. Bila muncul error karena objek sudah ada, lewati file yang gagal lalu lanjut ke file berikutnya. Setelah selesai, cek di **Table Editor** bahwa tabel `members` berisi 32 baris dengan `photo_url` terisi.

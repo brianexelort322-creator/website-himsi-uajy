@@ -113,7 +113,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
             <span className="relative inline-flex shrink-0 overflow-hidden rounded-xl">
               <HimsiLogo
                 src={logoUrl}
-                className="h-10 w-10 transition-[transform,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none sm:h-11 sm:w-11"
+                className="h-10 w-10 transition-[transform,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none sm:h-11 sm:w-11 lg:h-9 lg:w-9 xl:h-11 xl:w-11"
               />
               <span
                 aria-hidden="true"
@@ -121,10 +121,10 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
               />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="text-[11px] font-bold leading-[1.2] tracking-tight text-maroon sm:text-[13px] lg:text-sm">
+              <span className="whitespace-nowrap text-[11px] font-bold leading-[1.2] tracking-tight text-maroon sm:text-[13px] lg:text-[length:clamp(9px,0.78vw,12px)]">
                 Himpunan Mahasiswa Sistem Informasi
               </span>
-              <span className="text-[10px] font-medium leading-tight text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none sm:text-[11px] lg:text-xs">
+              <span className="whitespace-nowrap text-[10px] font-medium leading-tight text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none sm:text-[11px] lg:text-[length:clamp(8px,0.72vw,11px)]">
                 Universitas Atma Jaya Yogyakarta
               </span>
             </span>
@@ -140,7 +140,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'group/nav relative inline-flex min-h-11 items-center rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors duration-200 hover:text-maroon xl:px-3.5',
+                    'group/nav relative inline-flex min-h-11 items-center rounded-lg px-2 py-2 text-[13px] font-semibold transition-colors duration-200 hover:text-maroon xl:px-3.5 xl:text-sm',
                     active ? 'text-maroon' : 'text-ink-muted',
                   )}
                 >
@@ -148,7 +148,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute bottom-1 left-2.5 right-2.5 h-[2px] origin-left rounded-full bg-gold transition-[transform,scale] duration-[250ms] ease-out group-hover/nav:scale-x-100 group-focus-visible/nav:scale-x-100 motion-reduce:transition-none xl:left-3.5 xl:right-3.5',
+                      'absolute bottom-1 left-2 right-2 h-[2px] origin-left rounded-full bg-gold transition-[transform,scale] duration-[250ms] ease-out group-hover/nav:scale-x-100 group-focus-visible/nav:scale-x-100 motion-reduce:transition-none xl:left-3.5 xl:right-3.5',
                       active ? 'scale-x-100' : 'scale-x-0',
                     )}
                   />

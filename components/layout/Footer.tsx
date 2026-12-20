@@ -1,15 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Camera,
-  CirclePlay,
-  ExternalLink,
-  Link2,
-  MapPin,
-  MessageCircle,
-  ThumbsUp,
-} from 'lucide-react';
+import { ExternalLink, Link2, MapPin } from 'lucide-react';
 import HimsiLogo from '@/components/ui/HimsiLogo';
+import SocialIcon from '@/components/ui/SocialIcon';
 import type { SiteSettings } from '@/lib/types';
 
 const QUICK_LINKS = [
@@ -29,14 +22,14 @@ function isExternalUrl(url: string | null | undefined): boolean {
 export default function Footer({ settings }: { settings: SiteSettings }) {
   const s = settings;
   const socialChannels = [
-    { name: 'Instagram', handle: s.instagram_handle, href: s.instagram_url, icon: Camera },
-    { name: 'Facebook', handle: s.facebook_handle, href: s.facebook_url, icon: ThumbsUp },
-    { name: 'WhatsApp', handle: s.whatsapp_number, href: s.whatsapp_url, icon: MessageCircle },
+    { name: 'Instagram', handle: s.instagram_handle, href: s.instagram_url, brand: 'instagram' as const },
+    { name: 'Facebook', handle: s.facebook_handle, href: s.facebook_url, brand: 'facebook' as const },
+    { name: 'WhatsApp', handle: s.whatsapp_number, href: s.whatsapp_url, brand: 'whatsapp' as const },
     {
       name: 'YouTube',
       handle: s.youtube_channel || '@himsiuajy7005',
       href: s.youtube_url,
-      icon: CirclePlay,
+      brand: 'youtube' as const,
     },
   ].filter((channel) => channel.handle && isExternalUrl(channel.href));
   return (
@@ -105,19 +98,17 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
               <h2 className="font-sans text-sm font-bold text-gold">Kanal Resmi</h2>
               <ul className="space-y-1 text-sm text-white">
                 {socialChannels.map((channel) => {
-                  const Icon = channel.icon;
                   return (
                     <li key={channel.name}>
                       <a
                         href={channel.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-gold"
+                        className="group inline-flex min-h-11 items-center gap-2 transition-colors hover:text-gold"
                       >
-                        <Icon
-                          className="h-4 w-4 shrink-0 text-gold"
-                          strokeWidth={1.8}
-                          aria-hidden="true"
+                        <SocialIcon
+                          brand={channel.brand}
+                          className="h-4 w-4 shrink-0 text-white/90 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-gold motion-reduce:transition-none"
                         />
                         <span>{channel.handle}</span>
                         <span className="sr-only">(membuka tab baru)</span>

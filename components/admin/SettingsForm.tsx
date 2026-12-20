@@ -61,7 +61,7 @@ const SECTIONS: SSection[] = [
     description:
       'Satu set kontak resmi organisasi dan 4 tautan media sosial (Instagram, Facebook, WhatsApp, YouTube) yang tampil di halaman Kontak dan Footer.',
     fields: [
-      { kind: 'email', name: 'official_email', label: 'Email resmi organisasi', placeholder: 'himsi.uajy@uajy.ac.id' },
+      { kind: 'email', name: 'official_email', label: 'Email resmi organisasi', placeholder: 'official.himsiuajy@gmail.com' },
       { kind: 'text', name: 'whatsapp_number', label: 'Nomor WhatsApp resmi', placeholder: '+62 812-2700-4101' },
       { kind: 'url', name: 'whatsapp_url', label: 'Tautan chat WhatsApp', placeholder: 'https://wa.me/6281227004101' },
       { kind: 'text', name: 'service_hours', label: 'Jam layanan sekretariat', placeholder: 'Senin–Jumat, 09.00–16.30 WIB' },

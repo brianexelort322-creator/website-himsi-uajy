@@ -7,7 +7,7 @@
 -- =====================================================================
 
 alter table public.site_settings
-  add column if not exists official_email text not null default 'himsi.uajy@uajy.ac.id',
+  add column if not exists official_email text not null default 'official.himsiuajy@gmail.com',
   add column if not exists whatsapp_number text not null default '+62 812-2700-4101',
   add column if not exists whatsapp_url text not null default 'https://wa.me/6281227004101',
   add column if not exists service_hours text not null default 'Senin–Jumat, 09.00–16.30 WIB',

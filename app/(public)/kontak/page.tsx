@@ -1,19 +1,16 @@
 import {
-  Camera,
-  CirclePlay,
   Clock,
   ExternalLink,
   Handshake,
   Mail,
   MapPin,
   MessageCircle,
-  MessageSquarePlus,
   Phone,
   ShieldAlert,
-  ThumbsUp,
 } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
 import CopyButton from '@/components/public/CopyButton';
+import SocialIcon from '@/components/ui/SocialIcon';
 import { getSiteSettings } from '@/lib/queries/public';
 
 export const revalidate = 300;
@@ -40,28 +37,28 @@ export default async function KontakPage() {
       handle: s.instagram_handle,
       description: 'Dokumentasi kegiatan & info terbaru',
       href: s.instagram_url,
-      icon: Camera,
+      brand: 'instagram' as const,
     },
     {
       name: 'Facebook',
       handle: s.facebook_handle,
       description: 'Halaman resmi & pengumuman organisasi',
       href: s.facebook_url,
-      icon: ThumbsUp,
+      brand: 'facebook' as const,
     },
     {
       name: 'WhatsApp',
       handle: s.whatsapp_number,
       description: 'Chat langsung dengan pengurus',
       href: s.whatsapp_url,
-      icon: MessageCircle,
+      brand: 'whatsapp' as const,
     },
     {
       name: 'YouTube',
       handle: s.youtube_channel || '@himsiuajy7005',
       description: 'Dokumentasi & aftermovie kegiatan',
       href: s.youtube_url,
-      icon: CirclePlay,
+      brand: 'youtube' as const,
     },
   ].filter((channel) => channel.handle && isExternalUrl(channel.href));
 
@@ -81,19 +78,14 @@ export default async function KontakPage() {
               aria-labelledby="kontak-resmi"
               className="overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
             >
-              <div className="flex items-start gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
-                  <Mail className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 id="kontak-resmi" className="text-xl font-bold text-ink">
-                    Kontak Resmi HIMSI UAJY
-                  </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                    Saluran resmi organisasi untuk informasi umum, kerja sama, dan keperluan
-                    administrasi mahasiswa.
-                  </p>
-                </div>
+              <div>
+                <h2 id="kontak-resmi" className="text-xl font-bold text-ink">
+                  Kontak Resmi HIMSI UAJY
+                </h2>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                  Saluran resmi organisasi untuk informasi umum, kerja sama, dan keperluan
+                  administrasi mahasiswa.
+                </p>
               </div>
 
               <dl className="mt-6 divide-y divide-border">
@@ -196,19 +188,17 @@ export default async function KontakPage() {
               aria-labelledby="lokasi-sekretariat"
               className="space-y-4 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
             >
-              <div className="flex items-start gap-3">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
-                  <MapPin className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-maroon">Lokasi Sekretariat</p>
-                  <h2 id="lokasi-sekretariat" className="mt-0.5 text-xl font-bold text-ink">
-                    Kampus 3 Gedung Bonaventura UAJY
-                  </h2>
-                  <p className="mt-1 text-sm text-ink-muted">
-                    Jl. Babarsari No. 43, Yogyakarta
-                  </p>
-                </div>
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-maroon">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  Lokasi Sekretariat
+                </p>
+                <h2 id="lokasi-sekretariat" className="mt-1 text-xl font-bold text-ink">
+                  Kampus 3 Gedung Bonaventura UAJY
+                </h2>
+                <p className="mt-1 text-sm text-ink-muted">
+                  Jl. Babarsari No. 43, Yogyakarta
+                </p>
               </div>
 
               {mapsEmbedSafe && (
@@ -246,9 +236,6 @@ export default async function KontakPage() {
               className="relative scroll-mt-24 space-y-4 overflow-hidden rounded-2xl border border-border bg-maroon-tint p-6"
             >
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon text-gold">
-                <MessageSquarePlus className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-              </div>
               <h2 id="saluran-aspirasi" className="text-xl font-bold text-ink">
                 Saluran Aspirasi Mahasiswa SI
               </h2>
@@ -300,7 +287,6 @@ export default async function KontakPage() {
               ) : (
                 <div className="flex flex-col gap-2.5">
                   {socialChannels.map((channel) => {
-                    const Icon = channel.icon;
                     return (
                       <a
                         key={channel.name}
@@ -312,7 +298,7 @@ export default async function KontakPage() {
                         <span aria-hidden="true" className="card-accent" />
                         <span className="flex min-w-0 items-center gap-3">
                           <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-maroon-tint text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
-                            <Icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                            <SocialIcon brand={channel.brand} className="h-4 w-4" />
                           </span>
                           <span className="min-w-0">
                             <span className="block text-sm font-bold text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon motion-reduce:transition-none">

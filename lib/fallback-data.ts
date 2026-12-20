@@ -57,7 +57,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   partnership_email: 'soshum.himsi@uajy.ac.id',
   partnership_text:
     'Kami membuka peluang kemitraan sponsor, media partner, dan kolaborasi acara untuk mahasiswa Sistem Informasi UAJY. Hubungi Divisi SOSHUM melalui email resmi.',
-  official_email: 'himsi.uajy@uajy.ac.id',
+  official_email: 'official.himsiuajy@gmail.com',
   whatsapp_number: '+62 812-2700-4101',
   whatsapp_url: 'https://wa.me/6281227004101',
   service_hours: 'Senin–Jumat, 09.00–16.30 WIB',

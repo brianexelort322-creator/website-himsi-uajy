@@ -41,8 +41,14 @@ export default function SmartImage({
     setCurrent(src && isAllowedRemote(src) ? src : fallback);
   }, [src, fallback]);
 
+  // Jangan tambahkan `relative` bila pemanggil memberi posisi sendiri (mis. `absolute inset-0`);
+  // dua kelas posisi sekaligus membuat `relative` menang dan bingkai gambar jadi setinggi 0.
+  const hasPosition = /(?:^|\s)(?:static|fixed|absolute|relative|sticky)(?:\s|$)/.test(
+    wrapperClassName ?? '',
+  );
+
   return (
-    <div className={cn('relative overflow-hidden bg-surface-subtle', wrapperClassName)}>
+    <div className={cn('overflow-hidden bg-surface-subtle', !hasPosition && 'relative', wrapperClassName)}>
       <Image
         src={current}
         alt={alt}
