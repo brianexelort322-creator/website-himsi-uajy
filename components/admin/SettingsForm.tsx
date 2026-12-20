@@ -272,27 +272,29 @@ export default function SettingsForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
-        {formError && (
-          <div role="alert" className="flex items-start gap-2 rounded-xl border border-status-critical bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-status-critical">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span>{formError}</span>
-          </div>
-        )}
-
-        {SECTIONS.map((section) => (
-          <fieldset key={section.title} className="rounded-2xl border border-border bg-white p-4 sm:p-5">
-            <legend className="px-1 text-base font-bold text-ink">{section.title}</legend>
-            {section.description && (
-              <p className="mb-4 mt-1 text-sm text-ink-muted">{section.description}</p>
-            )}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {section.fields.map((field) => renderField(field))}
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="space-y-6 pb-24">
+          {formError && (
+            <div role="alert" className="flex items-start gap-2 rounded-xl border border-status-critical bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-status-critical">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{formError}</span>
             </div>
-          </fieldset>
-        ))}
+          )}
 
-        <div className="sticky bottom-0 -mx-4 flex justify-end border-t border-border bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-4">
+          {SECTIONS.map((section) => (
+            <fieldset key={section.title} className="rounded-2xl border border-border bg-white p-4 sm:p-5">
+              <legend className="px-1 text-base font-bold text-ink">{section.title}</legend>
+              {section.description && (
+                <p className="mb-4 mt-1 text-sm text-ink-muted">{section.description}</p>
+              )}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {section.fields.map((field) => renderField(field))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+
+        <div className="sticky bottom-4 z-10 flex justify-end rounded-xl border border-border bg-white/95 px-3 py-3 shadow-lg backdrop-blur">
           <Button type="submit" variant="maroon" loading={saving} size="lg">
             {!saving && <Save className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
             Simpan Pengaturan

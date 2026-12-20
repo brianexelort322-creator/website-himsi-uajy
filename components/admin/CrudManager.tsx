@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertTriangle, Pencil, Plus, Search, Trash2 } from 'lucide-react';
-import { Button, buttonClasses } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { SelectInput, TextAreaInput, TextInput } from '@/components/ui/Field';
 import Modal from '@/components/ui/Modal';
 import { EmptyState } from '@/components/ui/States';
@@ -634,14 +634,9 @@ export default function CrudManager({
             <Button variant="outline" onClick={() => setDeleteTarget(null)} disabled={deleting}>
               Batal
             </Button>
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={deleting}
-              className={buttonClasses('danger', 'md', 'bg-[#991B1B] text-white hover:bg-[#7F1D1D]')}
-            >
+            <Button variant="danger" onClick={handleDelete} loading={deleting}>
               {deleting ? 'Menghapus…' : 'Ya, Hapus'}
-            </button>
+            </Button>
           </div>
         </div>
       </Modal>
