@@ -1,0 +1,277 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import {
+  ArrowLeft,
+  BookOpen,
+  Calendar,
+  ExternalLink,
+  FolderOpen,
+  Info,
+  MapPin,
+  Trophy,
+  Users,
+} from 'lucide-react';
+import FaqAccordion from '@/components/public/FaqAccordion';
+import SmartImage from '@/components/SmartImage';
+import { buttonClasses } from '@/components/ui/Button';
+import { EventStatusBadge } from '@/components/ui/StatusBadge';
+import { getEventBySlug, getEvents } from '@/lib/queries/public';
+import { computeEventStatus } from '@/lib/status';
+import { formatEventDateRangeID } from '@/lib/utils/format';
+
+export const revalidate = 300;
+export const dynamicParams = true;
+
+type PageProps = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const events = await getEvents();
+  return events.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const event = await getEventBySlug(slug);
+  if (!event) return { title: 'Program Kerja Tidak Ditemukan' };
+  return {
+    title: event.title,
+    description: event.summary || event.description.slice(0, 160),
+  };
+}
+
+function isExternalUrl(url: string | null | undefined): boolean {
+  return Boolean(url && /^https?:\/\//.test(url));
+}
+
+export default async function ProgramKerjaDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const event = await getEventBySlug(slug);
+  if (!event) notFound();
+
+  const status = computeEventStatus(event.start_date, event.end_date);
+  const hasActions =
+    isExternalUrl(event.registration_url) ||
+    isExternalUrl(event.guidebook_url) ||
+    isExternalUrl(event.album_url);
+
+  return (
+    <div className="bg-surface">
+      {/* Hero */}
+      <section className="bg-maroon-grid text-white">
+        <div className="bg-maroon-dark">
+          <div className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
+            <Link
+              href="/program-kerja"
+              className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              Kembali ke Program Kerja
+            </Link>
+
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-4 lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-gold px-3 py-1 text-xs font-bold text-maroon">
+                    {event.category}
+                  </span>
+                  <EventStatusBadge status={status} />
+                </div>
+                <h1 className="text-white">{event.title}</h1>
+                <p className="max-w-2xl text-base text-white/90">{event.tagline}</p>
+                {event.note && (
+                  <p className="inline-flex items-start gap-2 rounded-lg border border-gold/50 bg-white/10 px-3.5 py-2 text-xs leading-relaxed font-semibold text-white">
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={2} aria-hidden="true" />
+                    <span>{event.note}</span>
+                  </p>
+                )}
+
+                <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-3.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-gold">
+                      <Calendar className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                      <span>Tanggal Pelaksanaan</span>
+                    </div>
+                    <div className="mt-1 text-sm font-semibold tabular-nums text-white">
+                      {event.date_label || formatEventDateRangeID(event.start_date, event.end_date)}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-3.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-gold">
+                      <MapPin className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                      <span>Lokasi</span>
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-white">{event.location}</div>
+                  </div>
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-3.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-gold">
+                      <Users className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                      <span>Sasaran Peserta</span>
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-white">{event.audience}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border-4 border-gold shadow-2xl">
+                  <SmartImage
+                    src={event.poster_url}
+                    fallback="/images/tarts-stage.jpg"
+                    alt={`Poster ${event.title}`}
+                    wrapperClassName="aspect-[4/3] w-full"
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Konten */}
+      <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-10 lg:col-span-8">
+            <div>
+              <h2 className="text-ink">Gambaran Umum Kegiatan</h2>
+              <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-ink-muted">
+                {event.description}
+              </p>
+            </div>
+
+            {event.branches.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-ink">Cabang Lomba</h2>
+                <div
+                  className={`grid grid-cols-1 gap-4 ${
+                    event.branches.length === 1
+                      ? 'max-w-md'
+                      : event.branches.length === 2
+                        ? 'sm:grid-cols-2'
+                        : 'sm:grid-cols-2 lg:grid-cols-3'
+                  }`}
+                >
+                  {event.branches.map((branch) => (
+                    <div
+                      key={branch.id}
+                      className="space-y-3 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-5 shadow-sm"
+                    >
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
+                        <Trophy className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                      </div>
+                      <h3 className="text-lg font-bold text-ink">{branch.name}</h3>
+                      <p className="text-xs text-ink-muted">{branch.summary}</p>
+                      <div className="space-y-1 border-t border-border pt-3 text-xs">
+                        <div>
+                          <span className="font-semibold text-ink">Peserta: </span>
+                          <span className="text-ink-muted">{branch.audience}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-ink">Biaya: </span>
+                          <span className="tabular-nums text-ink-muted">{branch.fee}</span>
+                        </div>
+                        <div className="font-semibold text-maroon">{branch.prize}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {event.timeline.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-ink">Linimasa Pelaksanaan</h2>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {event.timeline.map((step) => (
+                    <div
+                      key={step.id}
+                      className="space-y-2 rounded-2xl border border-border bg-surface-subtle p-5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-maroon text-xs font-bold tabular-nums text-gold">
+                          {step.step_label}
+                        </span>
+                        <span className="text-xs font-semibold tabular-nums text-maroon">
+                          {step.date_range}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-bold text-ink">{step.title}</h3>
+                      <p className="text-sm text-ink-muted">{step.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {event.faqs.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-ink">Pertanyaan yang Sering Diajukan</h2>
+                <FaqAccordion faqs={event.faqs} />
+              </div>
+            )}
+          </div>
+
+          {/* Panel aksi lengket */}
+          <aside className="lg:col-span-4">
+            <div className="sticky top-24 space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-surface-subtle p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-ink">Pendaftaran &amp; Panduan</h2>
+              <p className="text-sm text-ink-muted">
+                Seluruh berkas pendaftaran dan pengumpulan karya dikelola melalui Google Form resmi
+                panitia HIMSI UAJY.
+              </p>
+
+              {hasActions ? (
+                <div className="flex flex-col gap-3 pt-1">
+                  {isExternalUrl(event.registration_url) && (
+                    <a
+                      href={event.registration_url!}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonClasses('gold', 'lg', 'w-full')}
+                    >
+                      Daftar Sekarang
+                      <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                      <span className="sr-only">(membuka tab baru)</span>
+                    </a>
+                  )}
+                  {isExternalUrl(event.guidebook_url) && (
+                    <a
+                      href={event.guidebook_url!}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonClasses('outline', 'lg', 'w-full')}
+                    >
+                      <BookOpen className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                      Unduh Guidebook
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      <span className="sr-only">(membuka tab baru)</span>
+                    </a>
+                  )}
+                  {isExternalUrl(event.album_url) && (
+                    <a
+                      href={event.album_url!}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonClasses('outline', 'lg', 'w-full')}
+                    >
+                      <FolderOpen className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                      Lihat Dokumentasi
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      <span className="sr-only">(membuka tab baru)</span>
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <p className="rounded-xl border border-border bg-white p-3 text-xs text-ink-muted">
+                  Tautan pendaftaran dan panduan belum tersedia untuk kegiatan ini.
+                </p>
+              )}
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,33 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+
+# local reference / scratch (tidak di-deploy, tidak masuk repo)
+/Screenshot/
+/.cloud-attachments/
+/.freebuff/
+/backups/
+/Foto Pengurus/
+/Foto Slideshow Beranda/
+/Logo HIMSI UAJY/
+/Daftar Pengurus Amggota/
+/Detail Program Kerja HIMSI/
+/Project Figma UI UX Web/

@@ -1,0 +1,30 @@
+name: Keep-alive Supabase
+
+on:
+  schedule:
+    # Setiap 2 hari pukul 01.00 UTC (08.00 WIB).
+    # Supabase gratis tidur setelah 7 hari tanpa aktivitas.
+    - cron: '0 1 */2 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Panggil /api/health
+        env:
+          HEALTH_CHECK_URL: ${{ secrets.HEALTH_CHECK_URL }}
+          HEALTH_CHECK_SECRET: ${{ secrets.HEALTH_CHECK_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HEALTH_CHECK_URL:-}" ]; then
+            echo "Secret HEALTH_CHECK_URL belum diisi di repository ini." >&2
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 \
+            -H "x-health-secret: ${HEALTH_CHECK_SECRET:-}" \
+            "${HEALTH_CHECK_URL}"
+          echo

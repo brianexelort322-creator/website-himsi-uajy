@@ -1,0 +1,391 @@
+import {
+  Camera,
+  CirclePlay,
+  Clock,
+  ExternalLink,
+  Handshake,
+  Mail,
+  MapPin,
+  MessageCircle,
+  MessageSquarePlus,
+  Phone,
+  ShieldAlert,
+  ThumbsUp,
+} from 'lucide-react';
+import PageHeader from '@/components/public/PageHeader';
+import CopyButton from '@/components/public/CopyButton';
+import { getSiteSettings } from '@/lib/queries/public';
+
+export const revalidate = 300;
+
+export const metadata = { title: 'Kontak' };
+
+function isExternalUrl(url: string | null | undefined): boolean {
+  return Boolean(url && /^https?:\/\//.test(url));
+}
+
+export default async function KontakPage() {
+  const s = await getSiteSettings();
+
+  const officialEmail = s.official_email || s.partnership_email;
+  const partnershipEmail = s.partnership_email || s.official_email;
+  const mapsEmbedSafe = isExternalUrl(s.maps_embed_url);
+  const waExternal = isExternalUrl(s.whatsapp_url);
+  const mailtoHref = `mailto:${officialEmail}?subject=Kontak%20HIMSI%20UAJY%20${encodeURIComponent(s.period_label)}`;
+  const partnershipMailto = `mailto:${partnershipEmail}?subject=Pengajuan%20Kemitraan%20HIMSI%20UAJY`;
+
+  const socialChannels = [
+    {
+      name: 'Instagram',
+      handle: s.instagram_handle,
+      description: 'Dokumentasi kegiatan & info terbaru',
+      href: s.instagram_url,
+      icon: Camera,
+    },
+    {
+      name: 'Facebook',
+      handle: s.facebook_handle,
+      description: 'Halaman resmi & pengumuman organisasi',
+      href: s.facebook_url,
+      icon: ThumbsUp,
+    },
+    {
+      name: 'WhatsApp',
+      handle: s.whatsapp_number,
+      description: 'Chat langsung dengan pengurus',
+      href: s.whatsapp_url,
+      icon: MessageCircle,
+    },
+    {
+      name: 'YouTube',
+      handle: s.youtube_channel || '@himsiuajy7005',
+      description: 'Dokumentasi & aftermovie kegiatan',
+      href: s.youtube_url,
+      icon: CirclePlay,
+    },
+  ].filter((channel) => channel.handle && isExternalUrl(channel.href));
+
+  return (
+    <div className="bg-surface">
+      <PageHeader
+        title="Kontak Resmi, Aspirasi & Kemitraan"
+        description={`Satu pintu informasi dan komunikasi resmi HIMSI UAJY ${s.cabinet_name} ${s.period_label}. Hubungi pengurus, sampaikan aspirasi, atau ajak kami bermitra.`}
+        section="Kontak"
+      />
+
+      <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Kolom kiri: kontak resmi & lokasi sekretariat */}
+          <div className="space-y-6 lg:col-span-7">
+            <section
+              aria-labelledby="kontak-resmi"
+              className="overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
+            >
+              <div className="flex items-start gap-4">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
+                  <Mail className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 id="kontak-resmi" className="text-xl font-bold text-ink">
+                    Kontak Resmi HIMSI UAJY
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                    Saluran resmi organisasi untuk informasi umum, kerja sama, dan keperluan
+                    administrasi mahasiswa.
+                  </p>
+                </div>
+              </div>
+
+              <dl className="mt-6 divide-y divide-border">
+                {/* Email resmi */}
+                <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
+                    <div className="min-w-0">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                        Email Resmi
+                      </dt>
+                      <dd className="mt-0.5 truncate text-sm font-semibold text-ink">
+                        {officialEmail ? (
+                          <a
+                            href={mailtoHref}
+                            className="transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-maroon motion-reduce:transition-none"
+                          >
+                            {officialEmail}
+                          </a>
+                        ) : (
+                          'Belum diatur'
+                        )}
+                      </dd>
+                    </div>
+                  </div>
+                  {officialEmail && (
+                    <div className="flex items-center gap-2 pl-7 sm:pl-0">
+                      <CopyButton
+                        value={officialEmail}
+                        label="Salin alamat email resmi HIMSI UAJY"
+                        toastLabel="Alamat email resmi disalin"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* WhatsApp resmi */}
+                <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
+                    <div className="min-w-0">
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                        WhatsApp Resmi
+                      </dt>
+                      <dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">
+                        {s.whatsapp_number || 'Belum diatur'}
+                      </dd>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 pl-7 sm:pl-0">
+                    {s.whatsapp_number && (
+                      <CopyButton
+                        value={s.whatsapp_number}
+                        label="Salin nomor WhatsApp resmi HIMSI UAJY"
+                        toastLabel="Nomor WhatsApp resmi disalin"
+                      />
+                    )}
+                    {waExternal && (
+                      <a
+                        href={s.whatsapp_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-dark motion-reduce:transition-none"
+                      >
+                        Chat WhatsApp
+                        <ExternalLink className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                        <span className="sr-only">(membuka tab baru)</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Jam layanan */}
+                <div className="flex items-start gap-3 py-4">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                      Jam Layanan Sekretariat
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-ink">
+                      {s.service_hours || 'Belum diatur'}
+                    </dd>
+                  </div>
+                </div>
+
+                {/* Alamat */}
+                <div className="flex items-start gap-3 py-4">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                      Alamat Sekretariat
+                    </dt>
+                    <dd className="mt-0.5 text-sm leading-relaxed text-ink">{s.address}</dd>
+                  </div>
+                </div>
+              </dl>
+            </section>
+
+            <section
+              aria-labelledby="lokasi-sekretariat"
+              className="space-y-4 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
+            >
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
+                  <MapPin className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wide text-maroon">Lokasi Sekretariat</p>
+                  <h2 id="lokasi-sekretariat" className="mt-0.5 text-xl font-bold text-ink">
+                    Kampus 3 Gedung Bonaventura UAJY
+                  </h2>
+                  <p className="mt-1 text-sm text-ink-muted">
+                    Jl. Babarsari No. 43, Yogyakarta
+                  </p>
+                </div>
+              </div>
+
+              {mapsEmbedSafe && (
+                <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface-subtle">
+                  <iframe
+                    src={s.maps_embed_url}
+                    title="Peta lokasi Kampus 3 Gedung Bonaventura UAJY"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full"
+                  />
+                </div>
+              )}
+
+              {isExternalUrl(s.maps_url) && (
+                <a
+                  href={s.maps_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-lg border border-maroon bg-white px-4 py-2 text-sm font-semibold text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-tint motion-reduce:transition-none"
+                >
+                  Buka di Google Maps
+                  <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  <span className="sr-only">(membuka tab baru)</span>
+                </a>
+              )}
+            </section>
+          </div>
+
+          {/* Kolom kanan: aspirasi & media sosial */}
+          <div className="space-y-6 lg:col-span-5">
+            <section
+              id="aspirasi"
+              aria-labelledby="saluran-aspirasi"
+              className="relative scroll-mt-24 space-y-4 overflow-hidden rounded-2xl border border-border bg-maroon-tint p-6"
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon text-gold">
+                <MessageSquarePlus className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              </div>
+              <h2 id="saluran-aspirasi" className="text-xl font-bold text-ink">
+                Saluran Aspirasi Mahasiswa SI
+              </h2>
+              <p className="text-sm leading-relaxed text-ink-muted">
+                Sampaikan saran terkait perkuliahan, fasilitas laboratorium, maupun program kerja
+                HIMSI UAJY secara langsung dan terstruktur.
+              </p>
+              {isExternalUrl(s.aspirasi_form_url) ? (
+                <a
+                  href={s.aspirasi_form_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-bold text-[#3B0000] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-gold-hover motion-reduce:transition-none"
+                >
+                  Isi Form Aspirasi
+                  <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  <span className="sr-only">(membuka tab baru)</span>
+                </a>
+              ) : (
+                <p className="rounded-xl border border-border bg-white p-3 text-xs text-ink-muted">
+                  Tautan Google Form aspirasi belum diatur oleh pengurus.
+                </p>
+              )}
+              <div className="flex items-start gap-2 rounded-xl border border-border bg-white p-3 text-xs text-ink-muted">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
+                <span>
+                  Catatan privasi: situs ini tidak menyimpan data aspirasi. Seluruh isian formulir
+                  dikelola aman melalui Google Form resmi HIMSI UAJY.
+                </span>
+              </div>
+            </section>
+
+            <section
+              aria-labelledby="media-sosial-resmi"
+              className="space-y-4 rounded-2xl border border-border bg-white p-6"
+            >
+              <div>
+                <h2 id="media-sosial-resmi" className="text-lg font-bold text-ink">
+                  Media Sosial Resmi
+                </h2>
+                <p className="mt-1 text-xs text-ink-muted">
+                  Empat kanal komunikasi resmi HIMSI UAJY.
+                </p>
+              </div>
+              {socialChannels.length === 0 ? (
+                <p className="rounded-xl border border-border bg-surface-subtle p-3 text-xs text-ink-muted">
+                  Tautan media sosial belum diatur oleh pengurus.
+                </p>
+              ) : (
+                <div className="flex flex-col gap-2.5">
+                  {socialChannels.map((channel) => {
+                    const Icon = channel.icon;
+                    return (
+                      <a
+                        key={channel.name}
+                        href={channel.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative flex min-h-[4.5rem] items-center justify-between gap-3 overflow-hidden rounded-xl border border-border px-3.5 py-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/30 motion-reduce:transition-none"
+                      >
+                        <span aria-hidden="true" className="card-accent" />
+                        <span className="flex min-w-0 items-center gap-3">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-maroon-tint text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
+                            <Icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-sm font-bold text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon motion-reduce:transition-none">
+                              {channel.name}
+                            </span>
+                            <span className="block truncate text-xs text-ink-muted">
+                              {channel.handle} · {channel.description}
+                            </span>
+                          </span>
+                        </span>
+                        <ExternalLink
+                          className="h-4 w-4 shrink-0 text-ink-muted transition-[transform,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">(membuka tab baru)</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
+
+        {/* Strip kemitraan full-width */}
+        <section
+          aria-labelledby="kemitraan-studi-banding"
+          className="mt-6 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6"
+        >
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-3.5">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon text-gold">
+                <Handshake className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <div>
+                <h2 id="kemitraan-studi-banding" className="text-lg font-bold text-ink">
+                  Kemitraan &amp; Studi Banding
+                </h2>
+                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
+                  Terbuka untuk <strong className="font-semibold text-ink">Sponsor</strong>,{' '}
+                  <strong className="font-semibold text-ink">Media Partner</strong>, dan{' '}
+                  <strong className="font-semibold text-ink">Studi Banding</strong> antarhimpunan
+                  mahasiswa. Hubungi kontak resmi organisasi.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 lg:shrink-0">
+              {partnershipEmail && (
+                <a
+                  href={partnershipMailto}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-maroon bg-white px-4 py-2 text-sm font-semibold text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-tint motion-reduce:transition-none"
+                >
+                  <Mail className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                  Ajukan via Email
+                </a>
+              )}
+              {waExternal && (
+                <a
+                  href={s.whatsapp_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-dark motion-reduce:transition-none"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                  Hubungi WhatsApp
+                  <span className="sr-only">(membuka tab baru)</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  );
+}
