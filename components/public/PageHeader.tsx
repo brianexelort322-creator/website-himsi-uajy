@@ -52,18 +52,18 @@ export default function PageHeader({
 
       {/* Watermark logo HIMSI monokrom putih di sisi kanan (desktop) */}
       <Image
-        src="/images/logo-himsi.png"
+        src="/images/logo-himsi-white.png"
         alt=""
         aria-hidden="true"
         width={326}
         height={320}
         sizes="360px"
-        className="pointer-events-none absolute right-4 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 rotate-[6deg] select-none opacity-[0.07] brightness-0 invert lg:block xl:right-8 xl:w-[380px]"
+        className="pointer-events-none absolute right-6 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 rotate-[6deg] select-none opacity-[0.09] lg:block xl:right-10 xl:w-[380px]"
         style={{
           maskImage:
-            'radial-gradient(ellipse 65% 65% at 55% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, transparent 78%)',
+            'radial-gradient(ellipse 85% 85% at 60% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 55%, transparent 88%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 65% 65% at 55% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, transparent 78%)',
+            'radial-gradient(ellipse 85% 85% at 60% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 55%, transparent 88%)',
         }}
       />
 
