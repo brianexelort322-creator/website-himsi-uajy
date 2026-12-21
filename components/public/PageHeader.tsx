@@ -5,9 +5,8 @@ import { ChevronRight } from 'lucide-react';
 
 /**
  * Kepala halaman publik.
- * Latar maroon pekat memisahkan judul halaman dari isi (hierarki), dengan satu
- * garis emas tipis di tepi bawah sebagai aksen identitas HIMSI.
- * Tanpa pola titik, glow radial, watermark, atau gradasi dekoratif (R-01, R-07, R-13).
+ * Latar maroon dengan gradasi halus, glow emas tipis, grid halus, dan
+ * watermark logo HIMSI monokrom. Satu garis emas tegas di tepi bawah.
  */
 export default function PageHeader({
   title,
@@ -24,18 +23,19 @@ export default function PageHeader({
   const crumbLabel = section ?? title;
 
   return (
-    <header className="relative isolate overflow-hidden bg-maroon-dark pb-14 text-white lg:pb-16">
-      {/* Cahaya radial halus di sisi kanan */}
+    <header className="relative isolate overflow-hidden pb-14 text-white lg:pb-16">
+      {/* Gradasi dasar maroon + glow emas lembut di sisi kanan */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
+          backgroundColor: '#4A0A12',
           backgroundImage:
-            'radial-gradient(ellipse 55% 75% at 88% 18%, rgba(244,196,48,0.12) 0%, rgba(244,196,48,0) 62%), radial-gradient(ellipse 45% 65% at 100% 100%, rgba(160,24,38,0.45) 0%, rgba(160,24,38,0) 65%)',
+            'radial-gradient(ellipse 55% 75% at 88% 18%, rgba(244,196,48,0.10) 0%, rgba(244,196,48,0) 62%), linear-gradient(135deg, #4A0A12 0%, #6B0F1A 100%)',
         }}
       />
 
-      {/* Pola grid tipis, memudar ke sisi kiri */}
+      {/* Pola grid tipis, memudar lembut ke sisi kiri */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -43,13 +43,14 @@ export default function PageHeader({
           backgroundImage:
             'linear-gradient(to right, rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.9) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
-          maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 45%, transparent 85%)',
+          maskImage:
+            'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.25) 80%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 45%, transparent 85%)',
+            'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.25) 80%, transparent 100%)',
         }}
       />
 
-      {/* Watermark logo HIMSI di sisi kanan (desktop) */}
+      {/* Watermark logo HIMSI monokrom putih di sisi kanan (desktop) */}
       <Image
         src="/images/logo-himsi.png"
         alt=""
@@ -57,7 +58,13 @@ export default function PageHeader({
         width={326}
         height={320}
         sizes="360px"
-        className="pointer-events-none absolute -right-8 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 select-none opacity-[0.2] lg:block xl:w-[380px]"
+        className="pointer-events-none absolute right-4 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 rotate-[6deg] select-none opacity-[0.07] brightness-0 invert lg:block xl:right-8 xl:w-[380px]"
+        style={{
+          maskImage:
+            'radial-gradient(ellipse 65% 65% at 55% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, transparent 78%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 65% 65% at 55% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, transparent 78%)',
+        }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 pt-8 lg:px-8 lg:pt-10">
@@ -80,8 +87,13 @@ export default function PageHeader({
           </ol>
         </nav>
 
-        <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
+        <div
+          aria-hidden="true"
+          className="animate-fade-up animate-delay-1 mt-6 h-[3px] w-10 rounded-full bg-[#F4C430]"
+        />
+
+        <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-3">
             <h1 className="animate-fade-up animate-delay-1 text-white">{title}</h1>
             {description && (
               <p className="animate-fade-up animate-delay-2 max-w-2xl text-base text-white/90">
@@ -95,10 +107,10 @@ export default function PageHeader({
         </div>
       </div>
 
-      {/* Satu aksen identitas: garis emas tipis di tepi bawah header */}
+      {/* Satu aksen identitas: garis emas di tepi bawah header */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[3px] bg-gold"
+        className="absolute inset-x-0 bottom-0 h-[3px] bg-[#F4C430]"
       />
     </header>
   );
