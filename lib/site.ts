@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 /** URL situs untuk metadata, sitemap, dan robots. Atur lewat NEXT_PUBLIC_SITE_URL di Vercel. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://website-himsi-uajy.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://himsiuajy.vercel.app'
 ).replace(/\/+$/, '');
 
 export const SITE_NAME = 'HIMSI UAJY';

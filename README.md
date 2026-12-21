@@ -115,7 +115,7 @@ npm run start       # jalankan hasil build
    | `HEALTH_CHECK_SECRET` | String acak, mis. hasil `openssl rand -hex 32` | Ya |
 
    Jangan pernah menaruh `SUPABASE_SERVICE_ROLE_KEY` dengan nama berawalan `NEXT_PUBLIC_`, dan jangan commit `.env.local`. Ambil kunci di Supabase **Project Settings → API Keys**.
-4. Klik **Deploy**. Tunggu sampai selesai, lalu buka domain yang diberikan (mis. `https://website-himsi-uajy.vercel.app`).
+4. Klik **Deploy**. Tunggu sampai selesai, lalu buka domain yang diberikan (mis. `https://himsiuajy.vercel.app`).
 5. Di Supabase **Authentication → URL Configuration**, isi **Site URL** dengan domain Vercel tadi dan tambahkan `https://domain-anda/**` di **Redirect URLs**.
 6. Uji di domain produksi: buka `/admin/login`, login, tambah data, unggah gambar, impor CSV, lalu buka halaman publik dan pastikan data berubah.
 7. Setiap push ke branch `main` akan otomatis di-deploy ulang oleh Vercel. Tidak ada file rahasia yang ikut terkirim karena `.env*`, foto sumber, dan folder referensi sudah masuk `.gitignore`.
