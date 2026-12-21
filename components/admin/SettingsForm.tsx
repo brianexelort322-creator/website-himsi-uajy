@@ -280,19 +280,30 @@ export default function SettingsForm({
           </div>
         )}
 
-        {SECTIONS.map((section) => (
-          <fieldset key={section.title} className="rounded-2xl border border-border bg-white p-4 sm:p-5">
-            <legend className="px-1 text-base font-bold text-ink">{section.title}</legend>
-            {section.description && (
-              <p className="mb-4 mt-1 text-sm text-ink-muted">{section.description}</p>
-            )}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {section.fields.map((field) => renderField(field))}
-            </div>
-          </fieldset>
-        ))}
+        {SECTIONS.map((section, idx) => {
+          const headingId = `pengaturan-seksi-${idx}`;
+          return (
+            <fieldset
+              key={section.title}
+              aria-labelledby={headingId}
+              className="rounded-2xl border border-border bg-white p-5 sm:p-6"
+            >
+              <div className="mb-5 border-b border-border/70 pb-4">
+                <h2 id={headingId} className="text-base font-bold text-ink">
+                  {section.title}
+                </h2>
+                {section.description && (
+                  <p className="mt-1 text-sm text-ink-muted">{section.description}</p>
+                )}
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {section.fields.map((field) => renderField(field))}
+              </div>
+            </fieldset>
+          );
+        })}
 
-        <div className="flex justify-end rounded-2xl border border-border bg-white p-4 sm:p-5">
+        <div className="flex justify-end rounded-2xl border border-border bg-white p-5 sm:p-6">
           <Button type="submit" variant="maroon" loading={saving} size="lg">
             {!saving && <Save className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
             Simpan Pengaturan
