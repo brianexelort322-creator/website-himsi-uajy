@@ -263,7 +263,7 @@ export default function SettingsForm({
       </div>
 
       {loadError && (
-        <div role="alert" className="flex items-start gap-3 rounded-2xl border border-status-critical bg-[#FEE2E2] px-4 py-4 text-sm text-status-critical">
+        <div role="alert" className="flex items-start gap-3 rounded-2xl border border-status-critical bg-status-critical-soft px-4 py-4 text-sm text-status-critical">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
           <div>
             <p className="font-semibold">Pengaturan gagal dimuat</p>
@@ -274,7 +274,7 @@ export default function SettingsForm({
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         {formError && (
-          <div role="alert" className="flex items-start gap-2 rounded-xl border border-status-critical bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-status-critical">
+          <div role="alert" className="flex items-start gap-2 rounded-xl border border-status-critical bg-status-critical-soft px-3.5 py-2.5 text-sm font-medium text-status-critical">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>{formError}</span>
           </div>

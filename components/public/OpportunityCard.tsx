@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import { OpportunityStatusBadge } from '@/components/ui/StatusBadge';
 import { OPPORTUNITY_TYPE_LABEL } from '@/lib/labels';
 import { computeOpportunityStatus } from '@/lib/status';
 import type { Opportunity } from '@/lib/types';
 import { formatDeadlineDateID } from '@/lib/utils/format';
-import { CARD_ARROW_CLASS, CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 
 /** Kartu peluang untuk grid beranda dan halaman Peluang. */
 export default function OpportunityCard({ opportunity }: { opportunity: Opportunity }) {
@@ -61,11 +61,6 @@ export default function OpportunityCard({ opportunity }: { opportunity: Opportun
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
         >
           Lihat Detail
-          <ArrowRight
-            className={`h-4 w-4 ${CARD_ARROW_CLASS}`}
-            strokeWidth={2}
-            aria-hidden="true"
-          />
         </Link>
       </div>
     </article>

@@ -52,15 +52,33 @@ export default async function PeluangDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-surface">
-      <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
-        <Link
-          href="/peluang"
-          className="mb-6 inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface-subtle px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-maroon-tint hover:text-maroon"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-          Kembali ke Daftar Peluang
-        </Link>
+      <header className="relative isolate overflow-hidden bg-maroon-dark pb-10 text-white">
+        <div className="relative mx-auto max-w-[1280px] px-5 pt-8 lg:px-8">
+          <Link
+            href="/peluang"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            Kembali ke Daftar Peluang
+          </Link>
 
+          <div className="mt-5 max-w-3xl space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-gold px-3 py-1 text-xs font-bold text-status-urgent-ink">
+                {OPPORTUNITY_TYPE_LABEL[opportunity.type]}
+              </span>
+              <OpportunityStatusBadge status={status} />
+            </div>
+            <h1 className="text-white">{opportunity.title}</h1>
+            <p className="max-w-[70ch] text-base leading-relaxed text-white/90">
+              {opportunity.description}
+            </p>
+          </div>
+        </div>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/90" />
+      </header>
+
+      <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-border">
@@ -76,18 +94,6 @@ export default async function PeluangDetailPage({ params }: PageProps) {
           </div>
 
           <div className="space-y-6 lg:col-span-7">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-maroon-tint px-3 py-1 text-xs font-bold text-maroon">
-                  {OPPORTUNITY_TYPE_LABEL[opportunity.type]}
-                </span>
-                <OpportunityStatusBadge status={status} />
-              </div>
-              <h1 className="text-ink">{opportunity.title}</h1>
-              <p className="max-w-[70ch] text-base leading-relaxed text-ink-muted">
-                {opportunity.description}
-              </p>
-            </div>
 
             {status.archived && (
               <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-subtle p-4 text-sm text-ink-muted">

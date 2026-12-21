@@ -257,7 +257,7 @@ export default function ImageUploader({
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-lg border border-status-critical bg-[#FEE2E2] px-3 py-2 text-xs font-medium text-status-critical"
+          className="flex items-center gap-2 rounded-lg border border-status-critical bg-status-critical-soft px-3 py-2 text-xs font-medium text-status-critical"
         >
           <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>{error}</span>

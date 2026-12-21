@@ -33,7 +33,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
     },
   ].filter((channel) => channel.handle && isExternalUrl(channel.href));
   return (
-    <footer className="border-t-[3px] border-gold bg-maroon-grid pb-20 text-white lg:pb-0">
+    <footer className="border-t-[3px] border-gold bg-maroon-dark pb-20 text-white lg:pb-0">
       <div className="bg-maroon-dark">
         <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
@@ -78,7 +78,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
 
             {/* Tautan cepat */}
             <div className="space-y-3 lg:col-span-3">
-              <h2 className="font-sans text-sm font-bold text-gold">Tautan Cepat</h2>
+              <p className="font-sans text-sm font-bold text-gold">Tautan Cepat</p>
               <ul className="space-y-1 text-sm text-white">
                 {QUICK_LINKS.map((item) => (
                   <li key={item.href}>
@@ -95,7 +95,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
 
             {/* Kanal resmi */}
             <div className="space-y-3 lg:col-span-3">
-              <h2 className="font-sans text-sm font-bold text-gold">Kanal Resmi</h2>
+              <p className="font-sans text-sm font-bold text-gold">Kanal Resmi</p>
               <ul className="space-y-1 text-sm text-white">
                 {socialChannels.map((channel) => {
                   return (
@@ -126,7 +126,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
 
             {/* Layanan */}
             <div className="space-y-3 lg:col-span-2">
-              <h2 className="font-sans text-sm font-bold text-gold">Layanan</h2>
+              <p className="font-sans text-sm font-bold text-gold">Layanan</p>
               <div className="flex flex-col gap-2.5">
                 <a
                   href={s.aspirasi_form_url}
@@ -152,14 +152,14 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
           </div>
 
           {/* Signature chant resmi HIMSI UAJY */}
-          <p className="mt-10 border-t border-white/15 pt-8 text-center font-display text-base font-bold uppercase tracking-wide sm:text-lg lg:text-left">
+          <p className="mt-10 border-t border-white/15 pt-8 text-center font-display text-base font-bold sm:text-lg lg:text-left">
             <span className="font-semibold text-white/90">Red Warriors?</span>{' '}
             <span className="text-gold">Brave. Proud. HIMSI!</span>
           </p>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-white/15 pt-6 text-center text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between lg:text-left">
             <p>
-              Hak Cipta 2026 HIMSI UAJY — Himpunan Mahasiswa Sistem Informasi, Universitas Atma
+              Hak Cipta 2026 HIMSI UAJY, Himpunan Mahasiswa Sistem Informasi, Universitas Atma
               Jaya Yogyakarta.
             </p>
             <p className="flex items-center justify-center gap-4 sm:justify-end">

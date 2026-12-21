@@ -58,7 +58,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               role="status"
               className={`animate-fade-up pointer-events-auto flex items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-lg ${
                 isError
-                  ? 'border-[#991B1B] bg-[#FEE2E2] text-[#991B1B]'
+                  ? 'border-status-critical bg-status-critical-soft text-status-critical'
                   : isInfo
                     ? 'border-status-soon bg-status-soon text-white'
                     : 'border-maroon-dark bg-ink text-white'

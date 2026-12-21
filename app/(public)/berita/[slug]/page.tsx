@@ -44,33 +44,38 @@ export default async function BeritaDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-surface">
-      <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
-        {/* Jejak halaman */}
-        <nav aria-label="Jejak halaman" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-          <Link href="/" className="inline-flex min-h-11 items-center font-medium hover:text-maroon">
-            Beranda
-          </Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/berita" className="inline-flex min-h-11 items-center font-medium hover:text-maroon">
-            Berita
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="max-w-xs truncate font-semibold text-ink">{article.title}</span>
-        </nav>
+      <header className="relative isolate overflow-hidden bg-maroon-dark pb-10 text-white">
+        <div className="relative mx-auto max-w-[1280px] px-5 pt-8 lg:px-8">
+          <nav aria-label="Jejak halaman" className="flex flex-wrap items-center gap-2 text-xs text-white/70">
+            <Link href="/" className="inline-flex min-h-11 items-center font-medium hover:text-gold">
+              Beranda
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/berita" className="inline-flex min-h-11 items-center font-medium hover:text-gold">
+              Berita
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="max-w-xs truncate font-semibold text-white">{article.title}</span>
+          </nav>
 
-        <article className="mx-auto max-w-[72ch] space-y-6">
-          <div className="space-y-3">
+          <div className="mt-4 max-w-3xl space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-md bg-maroon-tint px-2.5 py-1 font-semibold text-maroon">
+              <span className="rounded-md bg-gold px-2.5 py-1 font-bold text-status-urgent-ink">
                 {article.category}
               </span>
-              <span className="tabular-nums text-ink-muted">
+              <span className="tabular-nums text-white/75">
                 {formatDeadlineDateID(article.published_at)}
               </span>
             </div>
-            <h1 className="text-ink">{article.title}</h1>
-            <p className="text-sm font-medium text-ink-muted">Ditulis oleh {article.author}</p>
+            <h1 className="text-white">{article.title}</h1>
+            <p className="text-sm font-medium text-white/80">Ditulis oleh {article.author}</p>
           </div>
+        </div>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/90" />
+      </header>
+
+      <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
+        <article className="mx-auto max-w-[72ch] space-y-6">
 
           <div className="overflow-hidden rounded-2xl border border-border">
             <SmartImage

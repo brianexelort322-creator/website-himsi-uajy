@@ -82,7 +82,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
 
           <div className="flex flex-wrap items-center gap-3">
             <div
-              role="tablist"
+              role="group"
               aria-label="Pilih jenis ujian"
               className="inline-flex rounded-xl border border-border bg-white p-1"
             >
@@ -91,8 +91,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
                 return (
                   <button
                     key={type}
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     type="button"
                     onClick={() => setExamType(type)}
                     className={`min-h-11 rounded-lg px-4 py-1.5 text-sm font-bold transition-colors ${
@@ -204,7 +203,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
                       <td className="px-5 py-4">
                         <div className="font-bold text-ink">{exam.course_name}</div>
                         <div className="text-xs text-ink-muted">
-                          {exam.course_code} — {exam.lecturer}
+                          {exam.course_code}, {exam.lecturer}
                         </div>
                       </td>
                       <td className="px-5 py-4">

@@ -54,7 +54,8 @@ export default function SmartImage({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        fetchPriority={priority ? 'high' : undefined}
         className={cn('object-cover', className)}
         onError={() => {
           if (current !== fallback) setCurrent(fallback);

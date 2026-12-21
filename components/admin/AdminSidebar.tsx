@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -44,6 +44,7 @@ interface AdminSidebarProps {
 export default function AdminSidebar({ role, fullName, signOut }: AdminSidebarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setOpen(false);
@@ -51,11 +52,43 @@ export default function AdminSidebar({ role, fullName, signOut }: AdminSidebarPr
 
   useEffect(() => {
     if (!open) return;
+    const panel = drawerRef.current;
+    const FOCUSABLE =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusables = panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+          (el) => el.offsetParent !== null,
+        )
+      : [];
+    (focusables[0] ?? panel)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab' || !panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   const modules = ROLE_MODULES[role];
@@ -159,7 +192,9 @@ export default function AdminSidebar({ role, fullName, signOut }: AdminSidebarPr
           onClick={() => setOpen(false)}
         >
           <aside
-            className="mr-auto flex h-full w-72 max-w-[85vw] flex-col bg-maroon shadow-2xl"
+            ref={drawerRef}
+            tabIndex={-1}
+            className="mr-auto flex h-full w-72 max-w-[85vw] flex-col bg-maroon shadow-2xl outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/15 pr-2">

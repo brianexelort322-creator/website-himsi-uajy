@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Info, MapPin, RotateCcw } from 'lucide-react';
+import { Calendar, Info, MapPin, RotateCcw } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import { buttonClasses } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
@@ -11,7 +11,7 @@ import { EVENT_CATEGORIES } from '@/lib/labels';
 import { computeEventStatus, type EventStatus } from '@/lib/status';
 import type { EventCategory, EventItem } from '@/lib/types';
 import { formatEventDateRangeID } from '@/lib/utils/format';
-import { CARD_ARROW_CLASS, CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 
 type CategoryFilter = 'Semua' | EventCategory;
 type StatusFilter = 'Semua' | EventStatus;
@@ -43,7 +43,7 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-subtle p-3 sm:flex-row sm:items-center sm:justify-between">
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter kategori program kerja"
           className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
         >
@@ -52,8 +52,7 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
             return (
               <button
                 key={item}
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 type="button"
                 onClick={() => setCategory(item)}
                 className={`min-h-11 shrink-0 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
@@ -163,7 +162,6 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
                     className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
                   >
                     Lihat Detail
-                    <ArrowRight className={`h-4 w-4 ${CARD_ARROW_CLASS}`} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </div>
               </div>

@@ -14,7 +14,8 @@ export const metadata = {
 const GRID_TEXTURE =
   'bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:44px_44px]';
 
-const MAROON_GRADIENT = 'bg-[linear-gradient(135deg,#630000_0%,#430000_100%)]';
+const MAROON_GRADIENT =
+  'bg-[linear-gradient(135deg,var(--color-maroon)_0%,var(--color-maroon-dark)_100%)]';
 
 export default async function AdminLoginPage() {
   const profile = await getCurrentProfile();
@@ -32,8 +33,8 @@ export default async function AdminLoginPage() {
 
         <div className="relative flex items-center gap-3">
           <HimsiLogo variant="light" className="h-10 w-10" />
-          <span className="text-xs font-semibold tracking-[0.18em] text-white/85 uppercase">
-            HIMSI UAJY — {yearLabel}
+          <span className="text-xs font-semibold text-white/85">
+            HIMSI UAJY: {yearLabel}
           </span>
         </div>
 
@@ -49,10 +50,10 @@ export default async function AdminLoginPage() {
         </div>
 
         <div className="relative">
-          <p className="text-xs font-semibold tracking-[0.14em] text-white/80 uppercase">
+          <p className="text-xs font-semibold text-white/80">
             Red Warriors?
           </p>
-          <p className="mt-1 text-xs font-bold tracking-[0.14em] text-gold uppercase">
+          <p className="mt-1 text-xs font-bold text-gold">
             Brave. Proud. HIMSI!
           </p>
         </div>

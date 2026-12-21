@@ -19,8 +19,8 @@ export function SkeletonCard() {
           <div className="h-5 w-24 rounded-full bg-border" />
         </div>
         <div className="h-6 w-4/5 rounded-md bg-border" />
-        <div className="h-4 w-full rounded-md bg-[#F0ECEA]" />
-        <div className="h-4 w-2/3 rounded-md bg-[#F0ECEA]" />
+        <div className="h-4 w-full rounded-md bg-surface-muted" />
+        <div className="h-4 w-2/3 rounded-md bg-surface-muted" />
         <div className="pt-2">
           <div className="h-11 w-full rounded-lg bg-border" />
         </div>
@@ -41,8 +41,8 @@ export function SkeletonTable({ rows = 5 }: { rows?: number }) {
           <div key={i} className="grid grid-cols-5 gap-4 px-5 py-4">
             <div className="h-4 rounded bg-border" />
             <div className="col-span-2 h-4 rounded bg-border" />
-            <div className="h-4 rounded bg-[#F0ECEA]" />
-            <div className="h-4 rounded bg-[#F0ECEA]" />
+            <div className="h-4 rounded bg-surface-muted" />
+            <div className="h-4 rounded bg-surface-muted" />
           </div>
         ))}
       </div>
@@ -85,9 +85,9 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-[#991B1B] bg-white px-6 py-10 text-center"
+      className="rounded-2xl border border-status-critical bg-white px-6 py-10 text-center"
     >
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEE2E2] text-[#991B1B]">
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-status-critical-soft text-status-critical">
         <AlertTriangle className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
       </div>
       <h3 className="text-lg font-bold text-ink">{title}</h3>

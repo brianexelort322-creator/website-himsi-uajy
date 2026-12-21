@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {
-  ArrowRight,
   ExternalLink,
   FolderOpen,
   PlayCircle,
@@ -10,7 +9,7 @@ import SmartImage from '@/components/SmartImage';
 import { EmptyState } from '@/components/ui/States';
 import { getGalleries, getNews } from '@/lib/queries/public';
 import { formatDateID, formatDeadlineDateID } from '@/lib/utils/format';
-import { CARD_ARROW_CLASS, CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 
 export const revalidate = 300;
 
@@ -82,11 +81,6 @@ export default async function BeritaPage() {
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-maroon px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
                     >
                       Baca Selengkapnya
-                      <ArrowRight
-                        className={`h-4 w-4 ${CARD_ARROW_CLASS}`}
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
                     </Link>
                   </div>
                 </div>
@@ -142,11 +136,6 @@ export default async function BeritaPage() {
                           className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
                         >
                           Baca Artikel
-                          <ArrowRight
-                            className={`h-4 w-4 ${CARD_ARROW_CLASS}`}
-                            strokeWidth={2}
-                            aria-hidden="true"
-                          />
                         </Link>
                       </div>
                     </div>
@@ -205,11 +194,11 @@ export default async function BeritaPage() {
                         {album.title}
                       </h3>
                       <div className="mt-0.5 text-xs tabular-nums text-ink-muted">
-                        {album.event_date ? `${formatDateID(album.event_date)} — ` : ''}
+                        {album.event_date ? `${formatDateID(album.event_date)}, ` : ''}
                         {album.photo_count}
                       </div>
                     </div>
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F5EBEB] text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-maroon-tint text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
                       {album.platform === 'YouTube' ? (
                         <PlayCircle className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
                       ) : (

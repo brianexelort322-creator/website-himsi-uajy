@@ -19,7 +19,7 @@ export default function LoginForm() {
       {state.error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-status-critical/25 bg-[#FEE2E2] px-3.5 py-3 text-sm font-medium text-status-critical"
+          className="flex items-start gap-2 rounded-lg border border-status-critical/25 bg-status-critical-soft px-3.5 py-3 text-sm font-medium text-status-critical"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>{state.error}</span>

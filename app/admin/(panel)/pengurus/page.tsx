@@ -24,7 +24,7 @@ const fields: FieldDef[] = [
     required: true,
     options: DIVISION_KEYS.map((division) => ({
       value: division,
-      label: `${division} — ${DIVISION_NAME[division]}`,
+      label: `${division}: ${DIVISION_NAME[division]}`,
     })),
   },
   { name: 'batch', label: 'Angkatan', type: 'text', placeholder: 'SI 2024' },

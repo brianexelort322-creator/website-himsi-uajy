@@ -31,7 +31,7 @@ export function Switch({ checked, onChange, label, description, disabled }: Swit
         onClick={() => onChange(!checked)}
         className={cn(
           'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-150',
-          checked ? 'border-maroon bg-maroon' : 'border-border bg-[#D6D3D1]',
+          checked ? 'border-maroon bg-maroon' : 'border-border bg-border',
         )}
       >
         <span

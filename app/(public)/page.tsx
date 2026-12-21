@@ -31,7 +31,7 @@ import {
   formatDeadlineDateID,
   formatEventDateRangeID,
 } from '@/lib/utils/format';
-import { CARD_ARROW_CLASS, CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 
 export const revalidate = 300;
 
@@ -124,9 +124,9 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-maroon text-white">
         <HeroSlideshow />
-        <HeroTextFx className="relative z-10 mx-auto flex min-h-[520px] max-w-[1280px] items-center px-5 pb-24 pt-12 lg:min-h-[600px] lg:px-8 lg:pb-28 lg:pt-16">
-          <div className="w-full space-y-7 lg:max-w-[58%]">
-              <p className="animate-fade-up animate-delay-1 inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-status-urgent-ink sm:text-xs">
+        <HeroTextFx className="relative z-10 mx-auto flex min-h-[520px] max-w-[1280px] items-center px-5 pb-40 pt-8 lg:min-h-[600px] lg:px-8 lg:pb-28 lg:pt-16">
+          <div className="w-full space-y-5 lg:max-w-[58%] lg:space-y-7">
+              <p className="animate-fade-up animate-delay-1 inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[11px] font-bold text-status-urgent-ink sm:text-xs">
                 Periode Kepengurusan {s.period_label}
               </p>
 
@@ -165,7 +165,7 @@ export default async function HomePage() {
                       key={stat.label}
                       className={`flex flex-col-reverse ${index === 0 ? 'pr-3 sm:pr-4' : 'px-3 sm:px-4'}`}
                     >
-                      <dt className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-white/80 sm:text-xs">
+                      <dt className="mt-1.5 text-[11px] font-medium text-white/85 sm:text-xs">
                         {stat.label}
                       </dt>
                       <dd className="font-display text-2xl font-extrabold leading-none tabular-nums text-white sm:text-3xl">
@@ -183,9 +183,8 @@ export default async function HomePage() {
       {s.show_oprec_banner && s.oprec_title && (
         <section className="mx-auto max-w-[1280px] px-5 pt-14 lg:px-8 lg:pt-20">
           <Reveal>
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-maroon-dark via-maroon to-maroon-dark p-6 text-white ring-1 ring-white/10 sm:p-8">
-              <div aria-hidden="true" className="bg-hero-grid absolute inset-0" />
-              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-gold" />
+            <div className="relative overflow-hidden rounded-2xl bg-maroon-dark p-6 text-white sm:p-8">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/90" />
               <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
               <div className="space-y-2 lg:col-span-8">
                 {s.oprec_deadline && (
@@ -243,7 +242,6 @@ export default async function HomePage() {
               className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
             >
               Lihat Portal Akademik
-              <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -267,16 +265,16 @@ export default async function HomePage() {
                 <p className="text-sm leading-relaxed text-ink-muted">{pinned.summary}</p>
               </div>
 
-              <dl className="grid gap-3 rounded-xl border border-maroon/10 bg-white/70 p-4">
+              <dl className="grid gap-3 border-t border-maroon/15 pt-4">
                 {examSummary.map((row) => {
                   const Icon = row.icon;
                   return (
                     <div key={row.label} className="flex items-center gap-3">
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-maroon ring-1 ring-maroon/10">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/70 text-maroon">
                         <Icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <dt className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+                        <dt className="text-[11px] font-semibold text-ink-muted">
                           {row.label}
                         </dt>
                         <dd className="text-sm font-semibold text-ink">{row.value}</dd>
@@ -308,13 +306,9 @@ export default async function HomePage() {
             </div>
 
             {otherAnnouncements.length > 0 && (
-              <div className="flex flex-col gap-3 lg:col-span-6">
+              <div className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white lg:col-span-6">
                 {otherAnnouncements.map((item) => (
-                  <div
-                    key={item.id}
-                    className="group relative flex-1 overflow-hidden space-y-1.5 rounded-2xl border border-border bg-white p-4 transition-[border-color] duration-200 hover:border-maroon/25 sm:p-5"
-                  >
-                    <span aria-hidden="true" className="card-accent" />
+                  <div key={item.id} className="flex-1 space-y-1.5 p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-3">
                       <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 text-xs font-semibold text-maroon">
                         {item.category}
@@ -323,9 +317,7 @@ export default async function HomePage() {
                         {formatDeadlineDateID(item.published_at)}
                       </span>
                     </div>
-                    <h3 className={`text-base font-semibold text-ink ${CARD_TITLE_CLASS}`}>
-                      {item.title}
-                    </h3>
+                    <h3 className="text-base font-semibold text-ink">{item.title}</h3>
                     <p className="line-clamp-2 text-sm text-ink-muted">{item.summary}</p>
                   </div>
                 ))}
@@ -350,7 +342,6 @@ export default async function HomePage() {
               </div>
               <Link href="/peluang" className={buttonClasses('outline', 'md')}>
                 Semua Peluang
-                <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </Link>
             </div>
 
@@ -414,11 +405,6 @@ export default async function HomePage() {
                       className={buttonClasses('gold', 'md', 'px-5')}
                     >
                       Lihat Detail Peluang
-                      <ArrowRight
-                        className={`h-4 w-4 ${CARD_ARROW_CLASS}`}
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
                     </Link>
                     {isExternalUrl(spotlight.item.registration_url) && (
                       <a
@@ -471,7 +457,6 @@ export default async function HomePage() {
               className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
             >
               Semua Program Kerja
-              <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
 
@@ -538,7 +523,6 @@ export default async function HomePage() {
                     className={buttonClasses('gold', 'md', 'px-5')}
                   >
                     Lihat Detail Kegiatan
-                    <ArrowRight className={`h-4 w-4 ${CARD_ARROW_CLASS}`} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -576,7 +560,7 @@ export default async function HomePage() {
                         </p>
                       )}
                       <div className="text-xs tabular-nums text-ink-muted">
-                        {event.date_label || formatEventDateRangeID(event.start_date, event.end_date)} — {event.location}
+                        {event.date_label || formatEventDateRangeID(event.start_date, event.end_date)}, {event.location}
                       </div>
                     </div>
                     <div className="mt-4">
@@ -585,7 +569,6 @@ export default async function HomePage() {
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
                       >
                         Lihat Detail Event
-                        <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                       </Link>
                     </div>
                   </article>
@@ -612,7 +595,6 @@ export default async function HomePage() {
                 className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
               >
                 Semua Berita
-                <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </Link>
             </div>
 
@@ -662,11 +644,6 @@ export default async function HomePage() {
                       className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
                     >
                       Baca Artikel
-                      <ArrowRight
-                        className={`h-4 w-4 ${CARD_ARROW_CLASS}`}
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
                     </Link>
                   </div>
                 </article>

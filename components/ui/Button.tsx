@@ -17,7 +17,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   outline: 'border border-maroon bg-white text-maroon hover:bg-maroon-tint font-semibold',
   'outline-light': 'border-2 border-white/75 bg-transparent text-white hover:bg-white/10 font-semibold',
   ghost: 'bg-transparent text-ink-muted hover:bg-surface-subtle hover:text-ink font-semibold',
-  danger: 'border border-[#991B1B] bg-[#991B1B] text-white hover:border-[#7F1D1D] hover:bg-[#7F1D1D] font-semibold',
+  danger: 'border border-status-critical bg-status-critical text-white hover:border-status-critical-dark hover:bg-status-critical-dark font-semibold',
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {

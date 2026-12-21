@@ -116,7 +116,7 @@ export default function MerchandiseSection({ items }: { items: MerchandiseItem[]
       <Modal
         open={guideItem !== null}
         onClose={() => setGuideItem(null)}
-        title={guideItem ? `Panduan Ukuran — ${guideItem.name}` : 'Panduan Ukuran'}
+        title={guideItem ? `Panduan Ukuran: ${guideItem.name}` : 'Panduan Ukuran'}
       >
         {guideItem && (
           <div className="space-y-4">

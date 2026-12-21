@@ -40,7 +40,6 @@ export default async function TentangPage() {
         title="Tentang HIMSI UAJY"
         description={aboutDescription}
         section="Tentang"
-        watermark="26/27"
       />
 
       {/* Identitas lembaga */}

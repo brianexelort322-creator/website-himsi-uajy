@@ -43,6 +43,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [chantToast, setChantToast] = useState(false);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
   const logoClicksRef = useRef(0);
   const logoResetTimer = useRef<number | null>(null);
   const chantTimer = useRef<number | null>(null);
@@ -79,11 +80,43 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
 
   useEffect(() => {
     if (!drawerOpen) return;
+    const panel = drawerRef.current;
+    const FOCUSABLE =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusables = panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+          (el) => el.offsetParent !== null,
+        )
+      : [];
+    (focusables[0] ?? panel)?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDrawerOpen(false);
+      if (e.key === 'Escape') {
+        setDrawerOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab' || !panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [drawerOpen]);
 
   // Tutup drawer setiap kali halaman berubah.
@@ -95,10 +128,10 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200',
+          'sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-200',
           scrolled
-            ? 'border-border bg-white/90 shadow-[0_8px_24px_-16px_rgba(67,0,0,0.3)]'
-            : 'border-transparent bg-white/80',
+            ? 'border-border bg-white shadow-[0_8px_24px_-16px_rgba(67,0,0,0.3)]'
+            : 'border-transparent bg-white/95',
         )}
       >
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
@@ -106,7 +139,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
           <Link
             href="/"
             onClick={handleLogoClick}
-            aria-label="Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta — kembali ke beranda"
+            aria-label="Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta, kembali ke beranda"
             className="group flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {/* Wrapper logo: sheen sweep + micro tilt saat hover */}
@@ -121,8 +154,11 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
               />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="whitespace-nowrap text-[11px] font-bold leading-[1.2] tracking-tight text-maroon sm:text-[13px] lg:text-[length:clamp(9px,0.78vw,12px)]">
+              <span className="whitespace-nowrap text-[11px] font-bold leading-[1.2] tracking-tight text-maroon max-[430px]:hidden sm:text-[13px] lg:text-[length:clamp(9px,0.78vw,12px)]">
                 Himpunan Mahasiswa Sistem Informasi
+              </span>
+              <span className="hidden whitespace-nowrap text-xs font-bold leading-tight tracking-tight text-maroon max-[430px]:inline">
+                HIMSI UAJY
               </span>
               <span className="whitespace-nowrap text-[10px] font-medium leading-tight text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none sm:text-[11px] lg:text-[length:clamp(8px,0.72vw,11px)]">
                 Universitas Atma Jaya Yogyakarta
@@ -182,7 +218,9 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
           onClick={() => setDrawerOpen(false)}
         >
           <div
-            className="ml-auto flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl"
+            ref={drawerRef}
+            tabIndex={-1}
+            className="ml-auto flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-border bg-maroon px-5 py-4 text-white">
@@ -238,7 +276,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
           aria-live="polite"
           className="animate-fade-up fixed bottom-24 left-4 right-4 z-[60] flex items-center justify-between gap-3 rounded-r-lg border-l-4 border-gold bg-maroon-dark px-4 py-3 text-white shadow-lg motion-reduce:animate-none sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-sm"
         >
-          <span className="font-display text-sm font-bold uppercase tracking-wide">
+          <span className="font-display text-sm font-bold">
             Red Warriors? Brave. Proud. HIMSI!
           </span>
           <button

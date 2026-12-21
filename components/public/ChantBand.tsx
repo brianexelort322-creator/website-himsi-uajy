@@ -31,15 +31,9 @@ export default function ChantBand({ periodLabel }: { periodLabel: string }) {
   }, []);
 
   return (
-    <section aria-labelledby="chant-himsi" className="bg-maroon-grid">
+    <section aria-labelledby="chant-himsi">
       <div className="relative overflow-hidden bg-maroon-dark">
-        {/* Pola titik geometris super halus */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:20px_20px]"
-        />
-        {/* Aksen garis emas di kiri dan atas */}
-        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gold" />
+        {/* Satu aksen identitas: garis emas tipis di tepi atas */}
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gold/80" />
 
         <div
@@ -49,12 +43,12 @@ export default function ChantBand({ periodLabel }: { periodLabel: string }) {
           }`}
         >
           <div className="space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">
+            <p className="text-xs font-semibold text-white/75">
               Semangat Kabinet {periodLabel}
             </p>
             <h2
               id="chant-himsi"
-              className="font-display text-lg font-extrabold uppercase leading-tight tracking-tight sm:text-xl lg:text-2xl"
+              className="font-display text-lg font-extrabold leading-tight sm:text-xl lg:text-2xl"
             >
               <span className="text-white/90">Red Warriors?</span>{' '}
               <span className="text-gold">Brave. Proud. HIMSI!</span>

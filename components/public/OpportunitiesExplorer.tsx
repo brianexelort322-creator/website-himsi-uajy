@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
   ChevronDown,
   ExternalLink,
   MapPin,
@@ -20,7 +19,7 @@ import { OPPORTUNITY_TYPE_LABEL } from '@/lib/labels';
 import { computeOpportunityStatus } from '@/lib/status';
 import type { Opportunity, OpportunityType } from '@/lib/types';
 import { formatDeadlineDateID } from '@/lib/utils/format';
-import { CARD_ARROW_CLASS, CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 import OpportunityCard from './OpportunityCard';
 
 type TypeFilter = 'semua' | OpportunityType;
@@ -109,7 +108,7 @@ export default function OpportunitiesExplorer({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center justify-between gap-2">
             <div
-              role="tablist"
+              role="group"
               aria-label="Filter tipe peluang"
               className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
             >
@@ -118,8 +117,7 @@ export default function OpportunitiesExplorer({
                 return (
                   <button
                     key={tab.value}
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     type="button"
                     onClick={() => setTypeFilter(tab.value)}
                     className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
@@ -185,9 +183,9 @@ export default function OpportunitiesExplorer({
               <option value="tutup">Status: Tutup</option>
             </select>
 
-            <div className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-border bg-white px-3 text-xs font-semibold text-ink-muted">
+            <p className="px-1 text-xs font-semibold text-ink-muted">
               Urutan: Tenggat Terdekat
-            </div>
+            </p>
           </div>
         </div>
       </div>
@@ -275,11 +273,6 @@ export default function OpportunitiesExplorer({
                           className={buttonClasses('gold', 'md', 'px-5')}
                         >
                           Lihat Detail
-                          <ArrowRight
-                            className={`h-4 w-4 ${CARD_ARROW_CLASS}`}
-                            strokeWidth={2}
-                            aria-hidden="true"
-                          />
                         </Link>
                         {isExternalUrl(spotlight.item.registration_url) && (
                           <a
@@ -323,7 +316,7 @@ export default function OpportunitiesExplorer({
               >
                 <div>
                   <h2 className="text-lg font-bold text-ink">
-                    Arsip (Sudah Tutup) — {archivedItems.length} Item
+                    Arsip (Sudah Tutup): {archivedItems.length} Item
                   </h2>
                   <p className="mt-0.5 text-xs text-ink-muted">
                     Peluang yang telah melewati tenggat pendaftaran otomatis dipindahkan ke arsip.
@@ -354,7 +347,7 @@ export default function OpportunitiesExplorer({
                         </div>
                         <h3 className="text-base font-bold text-ink">{item.title}</h3>
                         <p className="text-xs text-ink-muted">
-                          {item.organizer} — Tenggat {formatDeadlineDateID(item.deadline)}
+                          {item.organizer}, tenggat {formatDeadlineDateID(item.deadline)}
                         </p>
                       </div>
                       <Link
@@ -362,7 +355,6 @@ export default function OpportunitiesExplorer({
                         className="inline-flex min-h-11 w-fit items-center gap-1.5 text-xs font-semibold text-maroon hover:underline"
                       >
                         Lihat Arsip Detail
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                       </Link>
                     </div>
                   ))}

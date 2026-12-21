@@ -39,7 +39,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
       </div>
 
       <div
-        role="tablist"
+        role="group"
         aria-label="Filter divisi pengurus"
         className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto rounded-xl border border-border bg-surface-subtle p-1.5"
       >
@@ -48,11 +48,10 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
           return (
             <button
               key={division}
-              role="tab"
               aria-label={
                 division === 'Semua' ? 'Semua' : `${DIVISION_NAME[division]} (${division})`
               }
-              aria-selected={active}
+              aria-pressed={active}
               type="button"
               onClick={() => setActiveDivision(division)}
               className={`min-h-11 shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
@@ -70,40 +69,31 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
           Belum ada data pengurus untuk divisi ini.
         </div>
       ) : (
-        <div className="group/grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((member) => (
             <article
               key={member.id}
-              className="group/card flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-[opacity,border-color] duration-300 hover:border-maroon/40 group-hover/grid:opacity-[0.78] group-hover/grid:hover:opacity-100 motion-reduce:transition-none"
+              className="group/card flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 hover:border-maroon/40"
             >
               {/* Foto: keadaan normal sedikit desaturated + tint maroon tipis; hover menampilkan warna asli */}
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-subtle">
                 <SmartImage
                   src={member.photo_url}
                   fallback="/images/workshop-uiux.jpg"
-                  alt={`${member.name} — ${member.position}`}
+                  alt={`${member.name}, ${member.position}`}
                   wrapperClassName="absolute inset-0"
+                  className="[filter:saturate(0.75)] transition-[filter] duration-300 ease-out group-hover/card:[filter:none] motion-reduce:transition-none"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out group-hover/card:opacity-0 motion-reduce:transition-none"
-                >
-                  <SmartImage
-                    src={member.photo_url}
-                    fallback="/images/workshop-uiux.jpg"
-                    alt=""
-                    wrapperClassName="absolute inset-0"
-                    className="[filter:saturate(0.75)]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                  <div className="absolute inset-0 bg-maroon/10 mix-blend-multiply" />
-                </div>
+                  className="pointer-events-none absolute inset-0 bg-maroon/10 mix-blend-multiply transition-opacity duration-300 ease-out group-hover/card:opacity-0 motion-reduce:transition-none"
+                />
 
-                {/* Bar info tipis semi-transparan yang meluncur naik saat hover */}
+                {/* Bar info hanya tampil pada perangkat dengan hover */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between gap-2 bg-maroon-dark/75 px-3 py-2.5 text-white backdrop-blur-md transition-[transform,translate] duration-300 ease-out group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-between gap-2 bg-maroon-dark/90 px-3 py-2.5 text-white transition-[transform,translate] duration-300 ease-out group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 motion-reduce:transition-none [@media(hover:hover)]:flex"
                 >
                   {member.instagram_url ? (
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
@@ -115,7 +105,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
                       {member.position}
                     </span>
                   )}
-                  <span className="shrink-0 rounded bg-gold px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-maroon">
+                  <span className="shrink-0 rounded bg-gold px-1.5 py-0.5 text-[10px] font-bold text-maroon">
                     {member.division}
                   </span>
                 </div>

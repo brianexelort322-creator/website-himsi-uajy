@@ -94,7 +94,7 @@ export default async function KontakPage() {
                   <div className="flex min-w-0 items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
                     <div className="min-w-0">
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                      <dt className="text-xs font-semibold text-ink-muted">
                         Email Resmi
                       </dt>
                       <dd className="mt-0.5 truncate text-sm font-semibold text-ink">
@@ -127,7 +127,7 @@ export default async function KontakPage() {
                   <div className="flex min-w-0 items-start gap-3">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
                     <div className="min-w-0">
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                      <dt className="text-xs font-semibold text-ink-muted">
                         WhatsApp Resmi
                       </dt>
                       <dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">
@@ -162,7 +162,7 @@ export default async function KontakPage() {
                 <div className="flex items-start gap-3 py-4">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
                   <div className="min-w-0">
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                    <dt className="text-xs font-semibold text-ink-muted">
                       Jam Layanan Sekretariat
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-ink">
@@ -175,7 +175,7 @@ export default async function KontakPage() {
                 <div className="flex items-start gap-3 py-4">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
                   <div className="min-w-0">
-                    <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                    <dt className="text-xs font-semibold text-ink-muted">
                       Alamat Sekretariat
                     </dt>
                     <dd className="mt-0.5 text-sm leading-relaxed text-ink">{s.address}</dd>
@@ -189,7 +189,7 @@ export default async function KontakPage() {
               className="space-y-4 rounded-2xl border border-border bg-white p-6 sm:p-8"
             >
               <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-maroon">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold text-maroon">
                   <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                   Lokasi Sekretariat
                 </p>
@@ -248,7 +248,7 @@ export default async function KontakPage() {
                   href={s.aspirasi_form_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-bold text-[#3B0000] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-gold-hover motion-reduce:transition-none"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-bold text-status-urgent-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-gold-hover motion-reduce:transition-none"
                 >
                   Isi Form Aspirasi
                   <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />

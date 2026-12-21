@@ -3,50 +3,27 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 
 /**
- * Kepala halaman publik bergaya maroon berlapis:
- * gradasi diagonal, pola titik tipis, glow kanan atas, watermark tipografi,
- * breadcrumb, dan aksen garis emas di tepi bawah.
+ * Kepala halaman publik.
+ * Latar maroon pekat memisahkan judul halaman dari isi (hierarki), dengan satu
+ * garis emas tipis di tepi bawah sebagai aksen identitas HIMSI.
+ * Tanpa pola titik, glow radial, watermark, atau gradasi dekoratif (R-01, R-07, R-13).
  */
 export default function PageHeader({
   title,
   description,
   section,
-  watermark,
   children,
 }: {
   title: string;
   description?: string;
   /** Nama halaman singkat untuk breadcrumb, mis. "Tentang". */
   section?: string;
-  /** Teks watermark opsional; default uppercase dari prop section. */
-  watermark?: string;
   children?: ReactNode;
 }) {
   const crumbLabel = section ?? title;
-  const watermarkText = (watermark ?? section ?? '').toUpperCase();
 
   return (
-    <header className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#630000_0%,#430000_100%)] pb-14 text-white lg:pb-16">
-      {/* Pola titik geometris tipis */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.16)_1.2px,transparent_1.2px)] [background-size:22px_22px]"
-      />
-      {/* Glow radial #8A1C1C di sudut kanan atas */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-28 h-[460px] w-[460px] bg-[radial-gradient(circle,rgba(138,28,28,0.5)_0%,transparent_70%)]"
-      />
-      {/* Watermark tipografi kanan */}
-      {watermarkText && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 select-none whitespace-nowrap font-display text-[clamp(3.5rem,9vw,7.5rem)] font-extrabold uppercase leading-none tracking-tight text-white/[0.09] sm:block lg:right-8"
-        >
-          {watermarkText}
-        </span>
-      )}
-
+    <header className="relative isolate overflow-hidden bg-maroon-dark pb-14 text-white lg:pb-16">
       <div className="relative mx-auto max-w-[1280px] px-5 pt-8 lg:px-8 lg:pt-10">
         <nav aria-label="Breadcrumb" className="animate-fade-up">
           <ol className="flex items-center gap-1.5 text-sm text-white/70">
@@ -82,10 +59,10 @@ export default function PageHeader({
         </div>
       </div>
 
-      {/* Aksen garis emas tipis yang memudar di kedua sisi */}
+      {/* Satu aksen identitas: garis emas tipis di tepi bawah header */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent_0%,rgba(247,207,26,0.9)_50%,transparent_100%)]"
+        className="absolute inset-x-0 bottom-0 h-px bg-gold/90"
       />
     </header>
   );

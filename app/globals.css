@@ -23,6 +23,10 @@
   --color-status-soon: #1e3a5f;
   --color-status-archived: #e7e5e4;
   --color-status-archived-ink: #44403c;
+  --color-status-critical-soft: #fee2e2;
+  --color-status-critical-dark: #7f1d1d;
+  --color-status-critical-tint: #fff5f5;
+  --color-surface-muted: #f0ecea;
 
   --font-display: var(--font-bricolage), 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
@@ -69,6 +73,27 @@
 
   p {
     line-height: 1.6;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {

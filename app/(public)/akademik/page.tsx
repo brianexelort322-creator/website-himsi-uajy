@@ -42,7 +42,7 @@ export default async function AkademikPage() {
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-[transform,translate,border-color] duration-200 hover:-translate-y-1 hover:border-maroon/40"
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-colors duration-200 hover:border-maroon/40"
                 >
                   <div className="space-y-2">
                     <span className="inline-block rounded-md bg-maroon-tint px-2.5 py-0.5 text-xs font-semibold text-maroon">

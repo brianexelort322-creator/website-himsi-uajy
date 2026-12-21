@@ -58,7 +58,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
   return (
     <div className="bg-surface">
       {/* Hero */}
-      <section className="bg-maroon-grid text-white">
+      <section className="border-b border-gold/90 bg-maroon-dark text-white">
         <div className="bg-maroon-dark">
           <div className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
             <Link
@@ -133,7 +133,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
       {/* Konten */}
       <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-10 lg:col-span-8">
+          <div className="order-2 space-y-10 lg:order-1 lg:col-span-8">
             <div>
               <h2 className="text-ink">Gambaran Umum Kegiatan</h2>
               <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-ink-muted">
@@ -214,7 +214,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
           </div>
 
           {/* Panel aksi lengket */}
-          <aside className="lg:col-span-4">
+          <aside className="order-1 lg:order-2 lg:col-span-4">
             <div className="sticky top-24 space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-surface-subtle p-6">
               <h2 className="text-lg font-bold text-ink">Pendaftaran &amp; Panduan</h2>
               <p className="text-sm text-ink-muted">

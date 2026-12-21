@@ -147,7 +147,8 @@ export default function HeroSlideshow() {
                   src={slide.src}
                   alt={isActive ? slide.alt : ''}
                   fill
-                  priority={index === 0}
+                  preload={index === 0}
+                  fetchPriority={index === 0 ? 'high' : undefined}
                   sizes="100vw"
                   className="object-cover object-[50%_80%]"
                 />
@@ -157,12 +158,12 @@ export default function HeroSlideshow() {
         </div>
 
         {/* Overlay gradien maroon: pekat di kiri, terbuka di kanan */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(67,0,0,0.92)_0%,rgba(99,0,0,0.86)_60%,rgba(67,0,0,0.88)_100%)] lg:bg-[linear-gradient(90deg,rgba(67,0,0,0.92)_0%,rgba(99,0,0,0.82)_34%,rgba(99,0,0,0.72)_55%,rgba(99,0,0,0.45)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(67,0,0,0.80)_0%,rgba(99,0,0,0.68)_60%,rgba(67,0,0,0.78)_100%)] lg:bg-[linear-gradient(90deg,rgba(67,0,0,0.92)_0%,rgba(99,0,0,0.82)_34%,rgba(99,0,0,0.72)_55%,rgba(99,0,0,0.45)_100%)]" />
       </div>
 
       {/* Indikator, kontrol jeda, dan keterangan */}
-      <div className="absolute inset-x-0 bottom-0 z-20">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-3 px-5 pb-5 lg:px-8 lg:pb-6">
+      <div className="absolute inset-x-0 bottom-[calc(65px+env(safe-area-inset-bottom))] z-20 lg:bottom-0">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-3 px-5 pb-0 lg:px-8 lg:pb-6">
           <div className="flex items-center" role="group" aria-label="Pilih foto latar hero">
             {HERO_SLIDES.map((slide, index) => {
               const isActive = index === active;
@@ -201,7 +202,7 @@ export default function HeroSlideshow() {
               onClick={() => setUserPaused((value) => !value)}
               aria-label={userPaused ? 'Lanjutkan slideshow foto' : 'Jeda slideshow foto'}
               aria-pressed={userPaused}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-maroon-dark/50 text-white backdrop-blur-sm transition-colors hover:bg-maroon-dark/75"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-maroon-dark/80 text-white transition-colors hover:bg-maroon-dark"
             >
               {userPaused ? (
                 <Play className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -211,7 +212,7 @@ export default function HeroSlideshow() {
             </button>
           )}
 
-          <p className="ml-auto hidden max-w-[45%] truncate rounded-full bg-maroon-dark/45 px-3 py-1.5 text-xs text-white/90 backdrop-blur-sm md:block">
+          <p className="ml-auto hidden max-w-[45%] truncate rounded-full bg-maroon-dark/80 px-3 py-1.5 text-xs text-white/90 md:block">
             {HERO_SLIDES[active]?.caption}
           </p>
         </div>

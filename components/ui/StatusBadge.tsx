@@ -4,7 +4,6 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
-  Sparkles,
 } from 'lucide-react';
 import type { ComputedOpportunityStatus, EventStatus, MerchStatus } from '@/lib/status';
 
@@ -89,7 +88,7 @@ export function MerchStatusBadge({ status }: { status: MerchStatus }) {
   if (status === 'Segera') {
     return (
       <span className={`${BASE} bg-status-soon text-white`}>
-        <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
         Segera
       </span>
     );

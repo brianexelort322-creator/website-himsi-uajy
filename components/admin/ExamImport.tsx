@@ -151,7 +151,7 @@ export default function ExamImport({ importAction }: ExamImportProps) {
       </div>
 
       {result.fileErrors.length > 0 && (
-        <div role="alert" className="space-y-1 rounded-xl border border-status-critical bg-[#FEE2E2] px-3.5 py-3 text-sm font-medium text-status-critical">
+        <div role="alert" className="space-y-1 rounded-xl border border-status-critical bg-status-critical-soft px-3.5 py-3 text-sm font-medium text-status-critical">
           {result.fileErrors.map((message) => (
             <p key={message} className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -171,7 +171,7 @@ export default function ExamImport({ importAction }: ExamImportProps) {
             <span
               className={
                 invalidRows.length > 0
-                  ? 'inline-flex items-center gap-1.5 rounded-full bg-[#FEE2E2] px-3 py-1.5 text-status-critical'
+                  ? 'inline-flex items-center gap-1.5 rounded-full bg-status-critical-soft px-3 py-1.5 text-status-critical'
                   : 'inline-flex items-center gap-1.5 rounded-full bg-status-archived px-3 py-1.5 text-status-archived-ink'
               }
             >
@@ -206,24 +206,24 @@ export default function ExamImport({ importAction }: ExamImportProps) {
                   const d = row.data;
                   const ok = row.errors.length === 0;
                   return (
-                    <tr key={row.line} className={ok ? 'bg-white' : 'bg-[#FFF5F5]'}>
+                    <tr key={row.line} className={ok ? 'bg-white' : 'bg-status-critical-tint'}>
                       <td className="px-3 py-2 tabular-nums text-ink-muted">{row.line}</td>
-                      <td className="px-3 py-2">{String(d.exam_type ?? '—')}</td>
-                      <td className="px-3 py-2">{String(d.course_code ?? '—') || '—'}</td>
-                      <td className="px-3 py-2 font-medium text-ink">{String(d.course_name ?? '—')}</td>
-                      <td className="px-3 py-2">{String(d.class_name ?? '—') || '—'}</td>
-                      <td className="px-3 py-2">{String(d.day ?? '—') || '—'}</td>
+                      <td className="px-3 py-2">{String(d.exam_type ?? '-')}</td>
+                      <td className="px-3 py-2">{String(d.course_code ?? '-') || '-'}</td>
+                      <td className="px-3 py-2 font-medium text-ink">{String(d.course_name ?? '-')}</td>
+                      <td className="px-3 py-2">{String(d.class_name ?? '-') || '-'}</td>
+                      <td className="px-3 py-2">{String(d.day ?? '-') || '-'}</td>
                       <td className="whitespace-nowrap px-3 py-2">
                         {typeof d.exam_date === 'string' && d.exam_date
                           ? formatDateID(d.exam_date)
-                          : '—'}
+                          : '-'}
                       </td>
                       <td className="whitespace-nowrap px-3 py-2">
                         {typeof d.start_time === 'string' && d.start_time
                           ? `${formatTimeID(d.start_time)}–${formatTimeID(String(d.end_time ?? ''))}`
-                          : '—'}
+                          : '-'}
                       </td>
-                      <td className="px-3 py-2">{String(d.room ?? '—') || '—'}</td>
+                      <td className="px-3 py-2">{String(d.room ?? '-') || '-'}</td>
                       <td className="px-3 py-2">
                         {ok ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-status-open-soft px-2 py-0.5 font-semibold text-status-open-ink">
@@ -256,7 +256,7 @@ export default function ExamImport({ importAction }: ExamImportProps) {
       )}
 
       {importError && (
-        <p role="alert" className="rounded-lg border border-status-critical bg-[#FEE2E2] px-3.5 py-2.5 text-sm font-medium text-status-critical">
+        <p role="alert" className="rounded-lg border border-status-critical bg-status-critical-soft px-3.5 py-2.5 text-sm font-medium text-status-critical">
           {importError}
         </p>
       )}

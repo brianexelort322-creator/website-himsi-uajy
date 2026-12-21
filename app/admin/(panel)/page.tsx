@@ -116,7 +116,7 @@ export default async function Page() {
         </div>
       )}
       {isSupabaseConfigured() && anyFailed && (
-        <div role="alert" className="rounded-2xl border border-[#991B1B] bg-[#FEE2E2] px-4 py-3 text-sm font-medium text-[#991B1B]">
+        <div role="alert" className="rounded-2xl border border-status-critical bg-status-critical-soft px-4 py-3 text-sm font-medium text-status-critical">
           Sebagian statistik gagal dimuat. Periksa koneksi Supabase dan kebijakan akses (RLS).
         </div>
       )}
@@ -130,7 +130,7 @@ export default async function Page() {
             <Link
               key={mod}
               href={moduleHref(mod)}
-              className="group flex flex-col rounded-2xl border border-border bg-white p-5 transition-[border-color,transform,translate] duration-150 hover:-translate-y-0.5 hover:border-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="group flex flex-col rounded-2xl border border-border bg-white p-5 transition-colors duration-150 hover:border-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
@@ -150,7 +150,7 @@ export default async function Page() {
                 {hasCount ? (
                   <p className="text-sm text-ink">
                     <span className="text-2xl font-extrabold tabular-nums text-maroon">
-                      {count === null || count === undefined ? '—' : count}
+                      {count === null || count === undefined ? '-' : count}
                     </span>{' '}
                     <span className="text-ink-muted">{COUNT_LABEL[mod]}</span>
                   </p>
