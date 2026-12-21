@@ -85,7 +85,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
             <p className="text-sm font-medium text-white/80">Ditulis oleh {article.author}</p>
           </div>
         </div>
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gold/90" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </header>
 
       <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">

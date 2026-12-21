@@ -71,7 +71,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
   return (
     <div className="bg-surface">
       {/* Hero */}
-      <section className="border-b border-gold/90 bg-maroon-dark text-white">
+      <section className="border-b-[3px] border-gold bg-maroon-dark text-white">
         <div className="bg-maroon-dark">
           <div className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
             <Link

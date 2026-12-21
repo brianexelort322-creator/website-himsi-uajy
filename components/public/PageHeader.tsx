@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 
@@ -24,7 +25,42 @@ export default function PageHeader({
 
   return (
     <header className="relative isolate overflow-hidden bg-maroon-dark pb-14 text-white lg:pb-16">
-      <div className="relative mx-auto max-w-[1280px] px-5 pt-8 lg:px-8 lg:pt-10">
+      {/* Cahaya radial halus di sisi kanan */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 55% 75% at 88% 18%, rgba(244,196,48,0.12) 0%, rgba(244,196,48,0) 62%), radial-gradient(ellipse 45% 65% at 100% 100%, rgba(160,24,38,0.45) 0%, rgba(160,24,38,0) 65%)',
+        }}
+      />
+
+      {/* Pola grid tipis, memudar ke sisi kiri */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.9) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 45%, transparent 85%)',
+          WebkitMaskImage:
+            'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 45%, transparent 85%)',
+        }}
+      />
+
+      {/* Watermark logo HIMSI di sisi kanan (desktop) */}
+      <Image
+        src="/images/logo-himsi.png"
+        alt=""
+        aria-hidden="true"
+        width={326}
+        height={320}
+        sizes="360px"
+        className="pointer-events-none absolute -right-8 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 select-none opacity-[0.07] lg:block xl:w-[380px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 pt-8 lg:px-8 lg:pt-10">
         <nav aria-label="Breadcrumb" className="animate-fade-up">
           <ol className="flex items-center gap-1.5 text-sm text-white/70">
             <li>
@@ -62,7 +98,7 @@ export default function PageHeader({
       {/* Satu aksen identitas: garis emas tipis di tepi bawah header */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-gold/90"
+        className="absolute inset-x-0 bottom-0 h-[3px] bg-gold"
       />
     </header>
   );

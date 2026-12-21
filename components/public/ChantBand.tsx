@@ -9,7 +9,7 @@ export default function ChantBand({ periodLabel }: { periodLabel: string }) {
     <section aria-labelledby="chant-himsi">
       <div className="relative overflow-hidden bg-maroon-dark">
         {/* Satu aksen identitas: garis emas tipis di tepi atas */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gold/80" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
 
         <Reveal className="relative mx-auto flex max-w-[1280px] flex-col items-center gap-2 px-5 py-7 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8 lg:py-8 lg:text-left">
           <div className="space-y-1">
