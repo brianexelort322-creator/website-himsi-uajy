@@ -57,7 +57,7 @@ export default function PageHeader({
         width={326}
         height={320}
         sizes="360px"
-        className="pointer-events-none absolute -right-8 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 select-none opacity-[0.07] lg:block xl:w-[380px]"
+        className="pointer-events-none absolute -right-8 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 select-none opacity-[0.14] lg:block xl:w-[380px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 pt-8 lg:px-8 lg:pt-10">

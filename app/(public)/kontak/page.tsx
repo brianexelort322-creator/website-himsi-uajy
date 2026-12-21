@@ -84,7 +84,7 @@ export default async function KontakPage() {
         section="Kontak"
       />
 
-      <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8">
+      <section className="mx-auto max-w-[1280px] px-5 pb-10 pt-12 lg:px-8 lg:pt-16">
         {/* 1. Card terpadu: kontak resmi (kiri) & media sosial (kanan) */}
         <Reveal>
           <div className="overflow-hidden rounded-2xl border border-border bg-white">
@@ -210,22 +210,22 @@ export default async function KontakPage() {
               {/* Kolom kanan: media sosial resmi */}
               <section
                 aria-labelledby="media-sosial-resmi"
-                className="space-y-4 border-t border-border bg-surface-subtle p-6 sm:p-8 lg:border-t-0 lg:border-l"
+                className="space-y-4 bg-[#6B0F1A] p-6 text-white sm:p-8"
               >
                 <div>
-                  <h2 id="media-sosial-resmi" className="text-xl font-bold text-ink">
+                  <h2 id="media-sosial-resmi" className="text-xl font-bold text-white">
                     Media Sosial Resmi
                   </h2>
-                  <p className="mt-1 text-sm text-ink-muted">
+                  <p className="mt-1 text-sm text-white/75">
                     Lima kanal media sosial resmi HIMSI UAJY.
                   </p>
                 </div>
                 {socialChannels.length === 0 ? (
-                  <p className="rounded-xl border border-border bg-white p-3 text-xs text-ink-muted">
+                  <p className="rounded-xl border border-white/15 bg-white/10 p-3 text-xs text-white/75">
                     Tautan media sosial belum diatur oleh pengurus.
                   </p>
                 ) : (
-                  <div className="divide-y divide-border border-y border-border">
+                  <div className="divide-y divide-white/15 border-y border-white/15">
                     {socialChannels.map((channel) => {
                       return (
                         <a
@@ -233,27 +233,27 @@ export default async function KontakPage() {
                           href={channel.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group relative flex min-h-[4rem] items-center justify-between gap-3 overflow-hidden px-3 py-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-tint/60 motion-reduce:transition-none"
+                          className="group relative flex min-h-[4rem] items-center justify-between gap-3 overflow-hidden px-3 py-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/10 focus-visible:bg-white/10 motion-reduce:transition-none"
                         >
                           <span
                             aria-hidden="true"
-                            className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-gold opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                            className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#F4C430] opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                           />
                           <span className="flex min-w-0 items-center gap-3">
-                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-maroon-tint text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
+                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-white/15 motion-reduce:transition-none">
                               <SocialIcon brand={channel.brand} className="h-4 w-4" />
                             </span>
                             <span className="min-w-0">
-                              <span className="block text-sm font-bold text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon motion-reduce:transition-none">
+                              <span className="block text-sm font-bold text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
                                 {channel.name}
                               </span>
-                              <span className="block truncate text-xs text-ink-muted">
+                              <span className="block truncate text-xs text-white/75">
                                 {channel.handle} · {channel.description}
                               </span>
                             </span>
                           </span>
                           <ExternalLink
-                            className="h-4 w-4 shrink-0 text-ink-muted transition-[transform,translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-maroon motion-reduce:transition-none motion-reduce:transform-none"
+                            className="h-4 w-4 shrink-0 text-white/70 transition-[transform,translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F4C430] group-focus-visible:text-[#F4C430] motion-reduce:transition-none motion-reduce:transform-none"
                             strokeWidth={1.8}
                             aria-hidden="true"
                           />
