@@ -88,59 +88,48 @@ export default async function BeritaPage() {
             </article>
 
             {rest.length > 0 && (
-              <div
-                className={`grid grid-cols-1 gap-6 ${
-                  rest.length === 1
-                    ? 'max-w-md'
-                    : rest.length === 2
-                      ? 'md:grid-cols-2'
-                      : 'md:grid-cols-2 lg:grid-cols-3'
-                }`}
-              >
-                {rest.map((item) => (
-                  <article
-                    key={item.id}
-                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-200 hover:border-maroon/40"
-                  >
-                    <span aria-hidden="true" className="card-accent" />
-                    <Link href={`/berita/${item.slug}`} tabIndex={-1} aria-hidden="true">
-                      <SmartImage
-                        src={item.cover_url}
-                        fallback="/images/workshop-uiux.jpg"
-                        alt=""
-                        wrapperClassName="aspect-video w-full"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
-                    </Link>
-                    <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 font-semibold text-maroon">
-                            {item.category}
-                          </span>
-                          <span className="tabular-nums text-ink-muted">
-                            {formatDeadlineDateID(item.published_at)}
-                          </span>
+              <div className="overflow-hidden rounded-2xl border border-border bg-white">
+                <ol className="divide-y divide-border">
+                  {rest.map((item, index) => (
+                    <li
+                      key={item.id}
+                      className="group relative p-5 transition-colors duration-200 hover:bg-surface-subtle sm:p-6"
+                    >
+                      <span aria-hidden="true" className="card-accent" />
+                      <div className="grid grid-cols-[auto,minmax(0,1fr)] items-start gap-4 sm:grid-cols-[auto,minmax(0,1fr),auto] sm:items-center sm:gap-6">
+                        <span
+                          aria-hidden="true"
+                          className="font-display text-2xl font-extrabold leading-none tabular-nums text-maroon/25 sm:text-3xl"
+                        >
+                          {String(index + 2).padStart(2, '0')}
+                        </span>
+                        <div className="min-w-0 space-y-2">
+                          <div className="flex flex-wrap items-center gap-2 text-xs">
+                            <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 font-semibold text-maroon">
+                              {item.category}
+                            </span>
+                            <span className="tabular-nums text-ink-muted">
+                              {formatDeadlineDateID(item.published_at)}
+                            </span>
+                            <span className="text-ink-muted">oleh {item.author}</span>
+                          </div>
+                          <h3 className={`text-lg font-bold text-ink sm:text-xl ${CARD_TITLE_CLASS}`}>
+                            <Link href={`/berita/${item.slug}`} className="text-inherit">
+                              {item.title}
+                            </Link>
+                          </h3>
+                          <p className="line-clamp-2 text-sm text-ink-muted">{item.excerpt}</p>
                         </div>
-                        <h3 className={`line-clamp-2 text-lg font-bold text-ink ${CARD_TITLE_CLASS}`}>
-                          <Link href={`/berita/${item.slug}`} className="text-inherit">
-                            {item.title}
-                          </Link>
-                        </h3>
-                        <p className="line-clamp-2 text-sm text-ink-muted">{item.excerpt}</p>
-                      </div>
-                      <div className="flex items-center justify-between border-t border-border pt-2">
-                        <span className="text-xs text-ink-muted">{item.author}</span>
                         <Link
                           href={`/berita/${item.slug}`}
-                          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
+                          className="hidden min-h-11 items-center px-1 text-sm font-semibold text-maroon hover:text-maroon-dark sm:inline-flex"
                         >
                           Baca Artikel
                         </Link>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </li>
+                  ))}
+                </ol>
               </div>
             )}
           </>

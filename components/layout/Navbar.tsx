@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useLenis } from 'lenis/react';
 import {
   BookOpen,
   Briefcase,
@@ -40,6 +41,7 @@ function isActivePath(pathname: string, href: string): boolean {
 
 export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
   const pathname = usePathname();
+  const lenis = useLenis();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [chantToast, setChantToast] = useState(false);
@@ -112,12 +114,14 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    lenis?.stop();
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
+      lenis?.start();
       window.removeEventListener('keydown', onKey);
     };
-  }, [drawerOpen]);
+  }, [drawerOpen, lenis]);
 
   // Tutup drawer setiap kali halaman berubah.
   useEffect(() => {
@@ -220,6 +224,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
           <div
             ref={drawerRef}
             tabIndex={-1}
+            data-lenis-prevent
             className="ml-auto flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl outline-none"
             onClick={(e) => e.stopPropagation()}
           >

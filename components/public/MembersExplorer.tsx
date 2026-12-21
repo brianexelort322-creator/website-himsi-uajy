@@ -5,6 +5,7 @@ import { Camera, Users } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import { DIVISION_DESCRIPTION, DIVISION_KEYS, DIVISION_NAME } from '@/lib/labels';
 import type { DivisionKey, Member } from '@/lib/types';
+import FilterResults from './FilterResults';
 
 type DivisionFilter = 'Semua' | DivisionKey;
 
@@ -34,7 +35,9 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
         </div>
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted">
           <Users className="h-4 w-4 text-maroon" strokeWidth={2} aria-hidden="true" />
-          <span className="tabular-nums">{filtered.length} Pengurus Ditampilkan</span>
+          <span aria-live="polite" className="tabular-nums">
+            {filtered.length} Pengurus Ditampilkan
+          </span>
         </div>
       </div>
 
@@ -64,6 +67,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
         })}
       </div>
 
+      <FilterResults resultsKey={activeDivision}>
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-border bg-surface-subtle px-6 py-10 text-center text-sm text-ink-muted">
           Belum ada data pengurus untuk divisi ini.
@@ -138,6 +142,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
           ))}
         </div>
       )}
+      </FilterResults>
     </div>
   );
 }

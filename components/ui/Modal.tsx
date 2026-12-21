@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useLenis } from 'lenis/react';
 
 interface ModalProps {
   open: boolean;
@@ -24,6 +25,7 @@ export default function Modal({
   children,
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const lenis = useLenis();
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
 
@@ -63,18 +65,21 @@ export default function Modal({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    lenis?.stop();
     window.addEventListener('keydown', handleKey);
     return () => {
       document.body.style.overflow = previousOverflow;
+      lenis?.start();
       window.removeEventListener('keydown', handleKey);
       previousFocusRef.current?.focus();
     };
-  }, [open]);
+  }, [open, lenis]);
 
   if (!open) return null;
 
   return (
     <div
+      data-lenis-prevent
       className="animate-fade-up fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
@@ -103,7 +108,9 @@ export default function Modal({
             <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
-        <div className="max-h-[80vh] overflow-y-auto p-6">{children}</div>
+        <div data-lenis-prevent className="max-h-[80vh] overflow-y-auto p-6">
+          {children}
+        </div>
       </div>
     </div>
   );

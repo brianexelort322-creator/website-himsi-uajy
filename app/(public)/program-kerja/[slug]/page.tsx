@@ -12,6 +12,7 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
+import EventSubNav from '@/components/public/EventSubNav';
 import FaqAccordion from '@/components/public/FaqAccordion';
 import SmartImage from '@/components/SmartImage';
 import { buttonClasses } from '@/components/ui/Button';
@@ -54,6 +55,13 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
     isExternalUrl(event.registration_url) ||
     isExternalUrl(event.guidebook_url) ||
     isExternalUrl(event.album_url);
+
+  const subNavItems = [
+    { id: 'gambaran', label: 'Gambaran Umum' },
+    ...(event.branches.length > 0 ? [{ id: 'cabang', label: 'Cabang Lomba' }] : []),
+    ...(event.timeline.length > 0 ? [{ id: 'linimasa', label: 'Linimasa' }] : []),
+    ...(event.faqs.length > 0 ? [{ id: 'faq', label: 'FAQ' }] : []),
+  ];
 
   return (
     <div className="bg-surface">
@@ -130,11 +138,13 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
         </div>
       </section>
 
+      <EventSubNav items={subNavItems} />
+
       {/* Konten */}
       <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="order-2 space-y-10 lg:order-1 lg:col-span-8">
-            <div>
+            <div id="gambaran" className="scroll-mt-32">
               <h2 className="text-ink">Gambaran Umum Kegiatan</h2>
               <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-ink-muted">
                 {event.description}
@@ -142,7 +152,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
             </div>
 
             {event.branches.length > 0 && (
-              <div className="space-y-4">
+              <div id="cabang" className="scroll-mt-32 space-y-4">
                 <h2 className="text-ink">Cabang Lomba</h2>
                 <div
                   className={`grid grid-cols-1 gap-4 ${
@@ -181,7 +191,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
             )}
 
             {event.timeline.length > 0 && (
-              <div className="space-y-4">
+              <div id="linimasa" className="scroll-mt-32 space-y-4">
                 <h2 className="text-ink">Linimasa Pelaksanaan</h2>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {event.timeline.map((step) => (
@@ -206,7 +216,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
             )}
 
             {event.faqs.length > 0 && (
-              <div className="space-y-4">
+              <div id="faq" className="scroll-mt-32 space-y-4">
                 <h2 className="text-ink">Pertanyaan yang Sering Diajukan</h2>
                 <FaqAccordion faqs={event.faqs} />
               </div>

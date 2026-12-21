@@ -20,7 +20,7 @@ import { computeOpportunityStatus } from '@/lib/status';
 import type { Opportunity, OpportunityType } from '@/lib/types';
 import { formatDeadlineDateID } from '@/lib/utils/format';
 import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
-import OpportunityCard from './OpportunityCard';
+import FilterResults from './FilterResults';
 
 type TypeFilter = 'semua' | OpportunityType;
 type StatusFilter = 'semua' | 'buka' | 'segera' | 'tutup';
@@ -204,12 +204,12 @@ export default function OpportunitiesExplorer({
           }
         />
       ) : (
-        <>
+        <FilterResults resultsKey={`${typeFilter}-${statusFilter}`} className="space-y-10">
           {activeItems.length > 0 && (
             <div className="space-y-6">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="text-ink">Tenggat Terdekat</h2>
-                <span className="text-xs font-semibold tabular-nums text-ink-muted">
+                <span aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
                   {activeItems.length} Peluang Aktif
                 </span>
               </div>
@@ -293,14 +293,62 @@ export default function OpportunitiesExplorer({
               )}
 
               {gridItems.length > 0 && (
-                <div
-                  className={`grid grid-cols-1 gap-6 ${
-                    gridItems.length === 1 ? 'max-w-md' : 'md:grid-cols-2 lg:grid-cols-3'
-                  }`}
-                >
-                  {gridItems.map(({ item }) => (
-                    <OpportunityCard key={item.id} opportunity={item} />
-                  ))}
+                <div className="overflow-hidden rounded-2xl border border-border bg-white">
+                  <ol className="divide-y divide-border">
+                    {gridItems.map(({ item, status }, index) => (
+                      <li
+                        key={item.id}
+                        className="group relative p-5 transition-colors duration-200 hover:bg-surface-subtle sm:p-6"
+                      >
+                        <span aria-hidden="true" className="card-accent" />
+                        <div className="grid grid-cols-[auto,minmax(0,1fr)] items-start gap-4 sm:grid-cols-[auto,minmax(0,1fr),auto] sm:items-center sm:gap-6">
+                          <span
+                            aria-hidden="true"
+                            className="font-display text-2xl font-extrabold leading-none tabular-nums text-maroon/25 sm:text-3xl"
+                          >
+                            {String(index + 2).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0 space-y-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 text-xs font-semibold text-maroon">
+                                {OPPORTUNITY_TYPE_LABEL[item.type]}
+                              </span>
+                              <OpportunityStatusBadge status={status} />
+                            </div>
+                            <h3 className={`text-lg font-bold text-ink ${CARD_TITLE_CLASS}`}>
+                              <Link
+                                href={`/peluang/${item.slug}`}
+                                className="text-inherit"
+                              >
+                                {item.title}
+                              </Link>
+                            </h3>
+                            <p className="line-clamp-2 text-sm text-ink-muted">{item.summary}</p>
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
+                              <span className="font-semibold text-ink">{item.organizer}</span>
+                              <span className="tabular-nums">
+                                Tenggat {formatDeadlineDateID(item.deadline)}
+                              </span>
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin
+                                  className="h-3.5 w-3.5 text-maroon"
+                                  strokeWidth={2}
+                                  aria-hidden="true"
+                                />
+                                {item.location}
+                              </span>
+                            </div>
+                          </div>
+                          <Link
+                            href={`/peluang/${item.slug}`}
+                            className="hidden min-h-11 items-center px-1 text-sm font-semibold text-maroon hover:text-maroon-dark sm:inline-flex"
+                          >
+                            Lihat Detail
+                          </Link>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               )}
             </div>
@@ -362,7 +410,7 @@ export default function OpportunitiesExplorer({
               )}
             </div>
           )}
-        </>
+        </FilterResults>
       )}
     </div>
   );

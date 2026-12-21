@@ -12,6 +12,7 @@ import { computeEventStatus, type EventStatus } from '@/lib/status';
 import type { EventCategory, EventItem } from '@/lib/types';
 import { formatEventDateRangeID } from '@/lib/utils/format';
 import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import FilterResults from './FilterResults';
 
 type CategoryFilter = 'Semua' | EventCategory;
 type StatusFilter = 'Semua' | EventStatus;
@@ -104,7 +105,11 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <FilterResults resultsKey={`${category}-${statusFilter}`} className="space-y-4">
+          <p aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
+            {filtered.length} program kerja ditampilkan
+          </p>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {filtered.map(({ event, status }) => (
             <article
               key={event.id}
@@ -167,7 +172,8 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
               </div>
             </article>
           ))}
-        </div>
+          </div>
+        </FilterResults>
       )}
     </div>
   );

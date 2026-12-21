@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FolderOpen } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
+import NewsReadingProgress from '@/components/public/NewsReadingProgress';
 import { buttonClasses } from '@/components/ui/Button';
 import { getNews, getNewsBySlug } from '@/lib/queries/public';
 import { formatDeadlineDateID } from '@/lib/utils/format';
+import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -36,7 +38,12 @@ export default async function BeritaDetailPage({ params }: PageProps) {
   const [article, allNews] = await Promise.all([getNewsBySlug(slug), getNews()]);
   if (!article) notFound();
 
-  const related = allNews.filter((item) => item.id !== article.id).slice(0, 2);
+  const relatedPool = allNews.filter((item) => item.id !== article.id);
+  const sameCategory = relatedPool.filter((item) => item.category === article.category);
+  const related = [
+    ...sameCategory,
+    ...relatedPool.filter((item) => item.category !== article.category),
+  ].slice(0, 3);
   const paragraphs = article.body
     .split(/\n{2,}/)
     .map((part) => part.trim())
@@ -44,6 +51,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-surface">
+      <NewsReadingProgress targetId="article-body" />
       <header className="relative isolate overflow-hidden bg-maroon-dark pb-10 text-white">
         <div className="relative mx-auto max-w-[1280px] px-5 pt-8 lg:px-8">
           <nav aria-label="Jejak halaman" className="flex flex-wrap items-center gap-2 text-xs text-white/70">
@@ -75,7 +83,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
       </header>
 
       <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
-        <article className="mx-auto max-w-[72ch] space-y-6">
+        <article id="article-body" className="mx-auto max-w-[72ch] space-y-6">
 
           <div className="overflow-hidden rounded-2xl border border-border">
             <SmartImage
@@ -121,19 +129,38 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         </article>
 
         {related.length > 0 && (
-          <div className="mx-auto mt-12 max-w-[72ch] space-y-4 border-t border-border pt-8">
+          <div
+            className={`mx-auto mt-12 space-y-4 border-t border-border pt-8 ${
+              related.length >= 3 ? 'max-w-5xl' : 'max-w-3xl'
+            }`}
+          >
             <h2 className="text-xl font-bold text-ink">Artikel Terkait</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div
+              className={`grid grid-cols-1 gap-4 ${
+                related.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'
+              }`}
+            >
               {related.map((item) => (
                 <Link
                   key={item.id}
                   href={`/berita/${item.slug}`}
-                  className="space-y-1.5 rounded-2xl border border-border bg-surface-subtle p-4 transition-colors hover:border-maroon/40"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors hover:border-maroon/40"
                 >
-                  <span className="text-xs font-semibold text-maroon">{item.category}</span>
-                  <h3 className="line-clamp-2 text-sm font-bold text-ink">{item.title}</h3>
-                  <div className="text-xs tabular-nums text-ink-muted">
-                    {formatDeadlineDateID(item.published_at)}
+                  <SmartImage
+                    src={item.cover_url}
+                    fallback="/images/workshop-uiux.jpg"
+                    alt=""
+                    wrapperClassName="aspect-video w-full"
+                    sizes="(max-width: 640px) 100vw, 320px"
+                  />
+                  <div className="flex flex-1 flex-col gap-1.5 p-4">
+                    <span className="text-xs font-semibold text-maroon">{item.category}</span>
+                    <h3 className={`line-clamp-2 text-sm font-bold text-ink ${CARD_TITLE_CLASS}`}>
+                      {item.title}
+                    </h3>
+                    <div className="mt-auto pt-1 text-xs tabular-nums text-ink-muted">
+                      {formatDeadlineDateID(item.published_at)}
+                    </div>
                   </div>
                 </Link>
               ))}

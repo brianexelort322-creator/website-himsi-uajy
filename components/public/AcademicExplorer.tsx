@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/ui/States';
 import { EXAM_DAYS, EXAM_TYPES } from '@/lib/labels';
 import type { ExamDay, ExamSchedule, ExamType } from '@/lib/types';
 import { formatDateID, formatTimeID } from '@/lib/utils/format';
+import FilterResults from './FilterResults';
 
 type DayFilter = 'Semua' | ExamDay;
 
@@ -155,6 +156,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
         </div>
       </div>
 
+      <FilterResults resultsKey={`${examType}-${dayFilter}-${classFilter}`} className="space-y-8">
       {filtered.length === 0 ? (
         <EmptyState
           title="Jadwal ujian tidak ditemukan"
@@ -170,7 +172,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
         />
       ) : (
         <>
-          <p className="text-xs font-semibold tabular-nums text-ink-muted">
+          <p aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
             {filtered.length} jadwal {examType} ditampilkan
           </p>
 
@@ -269,6 +271,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
           </div>
         </>
       )}
+      </FilterResults>
     </div>
   );
 }
