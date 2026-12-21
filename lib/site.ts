@@ -12,9 +12,11 @@ export const SITE_TITLE = 'HIMSI UAJY | Himpunan Mahasiswa Sistem Informasi';
 export const SITE_DESCRIPTION =
   'HIMSI UAJY adalah Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta, Kabinet Red Warriors 2026/2027. Info akademik, program kerja, berita, dan pengembangan mahasiswa.';
 
-export const OG_IMAGE_PATH = '/og-image.png';
-export const OG_IMAGE_ALT =
-  'Logo HIMSI UAJY dengan tulisan HIMPUNAN MAHASISWA SISTEM INFORMASI di atas foto keluarga besar HIMSI UAJY';
+export const OG_IMAGE_PATH = '/og-image-v2.png';
+export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_ALT = 'HIMSI UAJY';
 
 type PageMetadataInput = {
   title: string;
@@ -42,7 +44,14 @@ export function createPageMetadata({
 }: PageMetadataInput): Metadata {
   const images = isUsableImage(image)
     ? [{ url: image, alt: imageAlt ?? title }]
-    : [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: imageAlt ?? OG_IMAGE_ALT }];
+    : [
+        {
+          url: OG_IMAGE_URL,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: imageAlt ?? OG_IMAGE_ALT,
+        },
+      ];
 
   return {
     title,

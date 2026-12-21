@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from 'next/font/google';
 import {
   OG_IMAGE_ALT,
-  OG_IMAGE_PATH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
-  SITE_URL,
 } from '@/lib/site';
 import './globals.css';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -24,7 +25,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL('https://himsiuajy.vercel.app'),
   applicationName: SITE_NAME,
   title: {
     default: SITE_TITLE,
@@ -45,13 +46,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'id_ID',
     siteName: SITE_NAME,
+    url: 'https://himsiuajy.vercel.app',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: OG_IMAGE_PATH,
-        width: 1200,
-        height: 630,
+        url: OG_IMAGE_URL,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
         alt: OG_IMAGE_ALT,
         type: 'image/png',
       },
@@ -61,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [OG_IMAGE_PATH],
+    images: [OG_IMAGE_URL],
   },
   robots: {
     index: true,
