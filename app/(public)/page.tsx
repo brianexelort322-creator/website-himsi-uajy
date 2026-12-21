@@ -35,6 +35,8 @@ import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 
 export const revalidate = 300;
 
+export const metadata = { alternates: { canonical: '/' } };
+
 function isExternalUrl(url: string | null | undefined): boolean {
   return Boolean(url && /^https?:\/\//.test(url));
 }

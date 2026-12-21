@@ -1,10 +1,16 @@
 import PageHeader from '@/components/public/PageHeader';
 import ProgramsExplorer from '@/components/public/ProgramsExplorer';
 import { getEvents } from '@/lib/queries/public';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Program Kerja' };
+export const metadata = createPageMetadata({
+  title: 'Program Kerja',
+  description:
+    'Program kerja dan agenda HIMSI UAJY Kabinet Red Warriors 2026/2027: kompetisi nasional, lokakarya teknologi, dan pengabdian masyarakat.',
+  path: '/program-kerja',
+});
 
 export default async function ProgramKerjaPage() {
   const events = await getEvents();

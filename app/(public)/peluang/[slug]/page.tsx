@@ -15,6 +15,7 @@ import { OPPORTUNITY_TYPE_LABEL } from '@/lib/labels';
 import { getOpportunities, getOpportunityBySlug } from '@/lib/queries/public';
 import { computeOpportunityStatus } from '@/lib/status';
 import { formatDeadlineDateID, formatDeadlineTimeID } from '@/lib/utils/format';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -30,10 +31,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const opportunity = await getOpportunityBySlug(slug);
   if (!opportunity) return { title: 'Pengembangan Tidak Ditemukan' };
-  return {
+  return createPageMetadata({
     title: opportunity.title,
     description: opportunity.summary || opportunity.description.slice(0, 160),
-  };
+    path: `/peluang/${opportunity.slug}`,
+    image: opportunity.poster_url,
+    imageAlt: `Poster ${opportunity.title}`,
+  });
 }
 
 function isExternalUrl(url: string | null | undefined): boolean {

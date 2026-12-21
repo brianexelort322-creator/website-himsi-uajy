@@ -3,7 +3,7 @@
 Dokumen ini adalah ringkasan kondisi proyek untuk sesi AI agent berikutnya.
 Perbarui file ini setiap selesai satu rangkaian perubahan besar.
 
-Terakhir diperbarui: 21 Desember 2026 (setelah commit `2503623`).
+Terakhir diperbarui: 21 Desember 2026 (setelah commit metadata SEO/Open Graph).
 
 ## 1. Ringkasan Proyek & Tech Stack
 
@@ -32,6 +32,7 @@ Terakhir diperbarui: 21 Desember 2026 (setelah commit `2503623`).
 
 Semua sudah di-commit dan di-push ke `origin/main`:
 
+- **Metadata SEO, Open Graph, dan Twitter Card** — `lib/site.ts` (URL situs, judul, deskripsi, helper `createPageMetadata`), `app/layout.tsx` (`metadataBase`, template judul, openGraph, twitter), `public/og-image.png` (1200x630, sekitar 65 KB), `app/robots.ts` (izinkan publik, blokir `/admin` dan `/api`, rujuk sitemap), `app/sitemap.ts` (rute statis + detail berita/program kerja/peluang), metadata lengkap di semua halaman publik termasuk detail. URL situs memakai `NEXT_PUBLIC_SITE_URL` dengan fallback `https://website-himsi-uajy.vercel.app` (didokumentasikan di `.env.example`). Perubahan editorial intro Beranda dibatalkan dan tidak di-commit.
 - `2503623` **Ganti label tampilan Peluang menjadi Pengembangan** — Navbar (desktop, drawer, tab bawah), Footer, judul halaman `/peluang`, metadata `<title>Pengembangan — HIMSI UAJY</title>`, heading dan CTA beranda, filter/empty state, sidebar dan halaman admin `/admin/peluang`, pesan aksi, `lib/admin-nav.ts`, label validasi Zod, deskripsi metadata root. Route `/peluang` tetap.
 - `c3d3929` **Pindahkan seksi dokumentasi ke akhir halaman program kerja** — seksi "Dokumentasi Kegiatan" tampil paling bawah setelah linimasa dan FAQ; urutan sub-navigasi ikut disesuaikan.
 - `40f6c6f` **Pisahkan dokumentasi kegiatan dari panel pendaftaran program kerja** — panel "Pendaftaran & Panduan" hanya tampil jika ada link pendaftaran atau guidebook; link dokumentasi punya kartu dan tombol "Lihat Dokumentasi Kegiatan" sendiri; label/helper text form admin diperjelas.

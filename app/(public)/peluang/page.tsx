@@ -3,10 +3,16 @@ import PageHeader from '@/components/public/PageHeader';
 import OpportunitiesExplorer from '@/components/public/OpportunitiesExplorer';
 import { buttonClasses } from '@/components/ui/Button';
 import { getOpportunities, getSiteSettings } from '@/lib/queries/public';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: { absolute: 'Pengembangan — HIMSI UAJY' } };
+export const metadata = createPageMetadata({
+  title: 'Pengembangan',
+  description:
+    'Kurasi kesempatan lomba, magang, dan rekrutmen terbaru untuk mahasiswa Sistem Informasi UAJY dari HIMSI UAJY.',
+  path: '/peluang',
+});
 
 export default async function PeluangPage() {
   const [opportunities, settings] = await Promise.all([getOpportunities(), getSiteSettings()]);

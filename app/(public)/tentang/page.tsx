@@ -6,10 +6,16 @@ import MembersExplorer from '@/components/public/MembersExplorer';
 import { DIVISION_FOCUS, DIVISION_NAME } from '@/lib/labels';
 import { FALLBACK_SETTINGS } from '@/lib/fallback-data';
 import { getMembers, getSiteSettings } from '@/lib/queries/public';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Tentang' };
+export const metadata = createPageMetadata({
+  title: 'Tentang',
+  description:
+    'Profil, visi, misi, filosofi, dan struktur pengurus HIMSI UAJY, Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta.',
+  path: '/tentang',
+});
 
 const DIVISION_CARDS = [
   { code: 'PSDM', title: DIVISION_NAME.PSDM },

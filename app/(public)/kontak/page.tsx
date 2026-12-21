@@ -12,10 +12,16 @@ import PageHeader from '@/components/public/PageHeader';
 import CopyButton from '@/components/public/CopyButton';
 import SocialIcon from '@/components/ui/SocialIcon';
 import { getSiteSettings } from '@/lib/queries/public';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Kontak' };
+export const metadata = createPageMetadata({
+  title: 'Kontak',
+  description:
+    'Kontak resmi, saluran aspirasi, dan kemitraan HIMSI UAJY Kabinet Red Warriors 2026/2027.',
+  path: '/kontak',
+});
 
 function isExternalUrl(url: string | null | undefined): boolean {
   return Boolean(url && /^https?:\/\//.test(url));

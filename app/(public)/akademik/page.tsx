@@ -2,10 +2,16 @@ import { ExternalLink } from 'lucide-react';
 import AcademicExplorer from '@/components/public/AcademicExplorer';
 import PageHeader from '@/components/public/PageHeader';
 import { getExamSchedules, getImportantLinks } from '@/lib/queries/public';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Akademik' };
+export const metadata = createPageMetadata({
+  title: 'Akademik',
+  description:
+    'Jadwal resmi UTS dan UAS Program Studi Sistem Informasi UAJY beserta pembagian ruang, rentang NPM, dan tautan penting.',
+  path: '/akademik',
+});
 
 export default async function AkademikPage() {
   const [exams, links] = await Promise.all([getExamSchedules(), getImportantLinks()]);

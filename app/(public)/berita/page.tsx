@@ -10,10 +10,16 @@ import { EmptyState } from '@/components/ui/States';
 import { getGalleries, getNews } from '@/lib/queries/public';
 import { formatDateID, formatDeadlineDateID } from '@/lib/utils/format';
 import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Berita' };
+export const metadata = createPageMetadata({
+  title: 'Berita',
+  description:
+    'Berita, prestasi, liputan kegiatan, dan galeri dokumentasi resmi HIMSI UAJY, Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta.',
+  path: '/berita',
+});
 
 export default async function BeritaPage() {
   const [news, galleries] = await Promise.all([getNews(), getGalleries()]);

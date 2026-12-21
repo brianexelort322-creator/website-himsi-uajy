@@ -1,10 +1,16 @@
 import PageHeader from '@/components/public/PageHeader';
 import MerchandiseSection from '@/components/public/MerchandiseSection';
 import { getMerchandise, getSiteSettings } from '@/lib/queries/public';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Merchandise' };
+export const metadata = createPageMetadata({
+  title: 'Merchandise',
+  description:
+    'Katalog merchandise resmi HIMSI UAJY Kabinet Red Warriors 2026/2027, dikelola Divisi Usaha Dana.',
+  path: '/merchandise',
+});
 
 export default async function MerchandisePage() {
   const [items, settings] = await Promise.all([getMerchandise(), getSiteSettings()]);

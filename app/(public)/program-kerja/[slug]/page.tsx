@@ -20,6 +20,7 @@ import { EventStatusBadge } from '@/components/ui/StatusBadge';
 import { getEventBySlug, getEvents } from '@/lib/queries/public';
 import { computeEventStatus } from '@/lib/status';
 import { formatEventDateRangeID } from '@/lib/utils/format';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -35,10 +36,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const event = await getEventBySlug(slug);
   if (!event) return { title: 'Program Kerja Tidak Ditemukan' };
-  return {
+  return createPageMetadata({
     title: event.title,
     description: event.summary || event.description.slice(0, 160),
-  };
+    path: `/program-kerja/${event.slug}`,
+    image: event.poster_url,
+    imageAlt: `Poster ${event.title}`,
+  });
 }
 
 function isExternalUrl(url: string | null | undefined): boolean {

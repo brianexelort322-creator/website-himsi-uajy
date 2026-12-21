@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  OG_IMAGE_ALT,
+  OG_IMAGE_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/lib/site';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -15,17 +23,53 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: 'HIMSI UAJY | Himpunan Mahasiswa Sistem Informasi',
-    template: '%s | HIMSI UAJY',
+    default: SITE_TITLE,
+    template: '%s — HIMSI UAJY',
   },
-  description:
-    'Portal informasi resmi Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta periode 2026/2027: jadwal ujian, pengembangan lomba dan magang, program kerja, berita, dan kontak.',
+  description: SITE_DESCRIPTION,
+  keywords: [
+    'HIMSI UAJY',
+    'Himpunan Mahasiswa Sistem Informasi',
+    'Universitas Atma Jaya Yogyakarta',
+    'Sistem Informasi UAJY',
+    'Kabinet Red Warriors 2026/2027',
+    'HIMSI',
+    'UAJY',
+  ],
   icons: { icon: '/favicon.png' },
+  openGraph: {
+    type: 'website',
+    locale: 'id_ID',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#630000',
+  themeColor: '#6B0F1A',
   width: 'device-width',
   initialScale: 1,
 };

@@ -8,6 +8,7 @@ import { buttonClasses } from '@/components/ui/Button';
 import { getNews, getNewsBySlug } from '@/lib/queries/public';
 import { formatDeadlineDateID } from '@/lib/utils/format';
 import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
+import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -23,10 +24,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = await getNewsBySlug(slug);
   if (!article) return { title: 'Berita Tidak Ditemukan' };
-  return {
+  return createPageMetadata({
     title: article.title,
     description: article.excerpt || article.body.slice(0, 160),
-  };
+    path: `/berita/${article.slug}`,
+    image: article.cover_url,
+    imageAlt: article.title,
+    type: 'article',
+  });
 }
 
 function isExternalUrl(url: string | null | undefined): boolean {
