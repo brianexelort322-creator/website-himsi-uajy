@@ -51,15 +51,15 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
   if (!event) notFound();
 
   const status = computeEventStatus(event.start_date, event.end_date);
-  const hasActions =
-    isExternalUrl(event.registration_url) ||
-    isExternalUrl(event.guidebook_url) ||
-    isExternalUrl(event.album_url);
+  const hasRegistration =
+    isExternalUrl(event.registration_url) || isExternalUrl(event.guidebook_url);
+  const hasDocumentation = isExternalUrl(event.album_url);
 
   const subNavItems = [
     { id: 'gambaran', label: 'Gambaran Umum' },
     ...(event.branches.length > 0 ? [{ id: 'cabang', label: 'Cabang Lomba' }] : []),
     ...(event.timeline.length > 0 ? [{ id: 'linimasa', label: 'Linimasa' }] : []),
+    ...(hasDocumentation ? [{ id: 'dokumentasi', label: 'Dokumentasi' }] : []),
     ...(event.faqs.length > 0 ? [{ id: 'faq', label: 'FAQ' }] : []),
   ];
 
@@ -143,13 +143,46 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
       {/* Konten */}
       <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="order-2 space-y-10 lg:order-1 lg:col-span-8">
+          <div
+            className={`order-2 space-y-10 lg:order-1 ${
+              hasRegistration ? 'lg:col-span-8' : 'lg:col-span-12'
+            }`}
+          >
             <div id="gambaran" className="scroll-mt-32">
               <h2 className="text-ink">Gambaran Umum Kegiatan</h2>
               <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-ink-muted">
                 {event.description}
               </p>
             </div>
+
+            {hasDocumentation && (
+              <div id="dokumentasi" className="scroll-mt-32">
+                <h2 className="text-ink">Dokumentasi Kegiatan</h2>
+                <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-border bg-surface-subtle p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
+                      <FolderOpen className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="text-base font-bold text-ink">Album Dokumentasi Kegiatan</h3>
+                      <p className="text-sm leading-relaxed text-ink-muted">
+                        Lihat foto dan rekaman kegiatan {event.title} melalui tautan resmi panitia.
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href={event.album_url!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={buttonClasses('outline', 'lg', 'w-full sm:w-auto sm:shrink-0')}
+                  >
+                    Lihat Dokumentasi Kegiatan
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="sr-only">(membuka tab baru)</span>
+                  </a>
+                </div>
+              </div>
+            )}
 
             {event.branches.length > 0 && (
               <div id="cabang" className="scroll-mt-32 space-y-4">
@@ -223,16 +256,15 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
             )}
           </div>
 
-          {/* Panel aksi lengket */}
-          <aside className="order-1 lg:order-2 lg:col-span-4">
-            <div className="sticky top-24 space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-surface-subtle p-6">
-              <h2 className="text-lg font-bold text-ink">Pendaftaran &amp; Panduan</h2>
-              <p className="text-sm text-ink-muted">
-                Seluruh berkas pendaftaran dan pengumpulan karya dikelola melalui Google Form resmi
-                panitia HIMSI UAJY.
-              </p>
+          {/* Panel pendaftaran lengket: hanya tampil bila ada tautan pendaftaran atau guidebook */}
+          {hasRegistration && (
+            <aside className="order-1 lg:order-2 lg:col-span-4">
+              <div className="sticky top-24 space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-surface-subtle p-6">
+                <h2 className="text-lg font-bold text-ink">Pendaftaran &amp; Panduan</h2>
+                <p className="text-sm text-ink-muted">
+                  Tautan pendaftaran dan guidebook resmi panitia HIMSI UAJY.
+                </p>
 
-              {hasActions ? (
                 <div className="flex flex-col gap-3 pt-1">
                   {isExternalUrl(event.registration_url) && (
                     <a
@@ -259,27 +291,10 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
                       <span className="sr-only">(membuka tab baru)</span>
                     </a>
                   )}
-                  {isExternalUrl(event.album_url) && (
-                    <a
-                      href={event.album_url!}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={buttonClasses('outline', 'lg', 'w-full')}
-                    >
-                      <FolderOpen className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                      Lihat Dokumentasi
-                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-                      <span className="sr-only">(membuka tab baru)</span>
-                    </a>
-                  )}
                 </div>
-              ) : (
-                <p className="rounded-xl border border-border bg-white p-3 text-xs text-ink-muted">
-                  Tautan pendaftaran dan panduan belum tersedia untuk kegiatan ini.
-                </p>
-              )}
-            </div>
-          </aside>
+              </div>
+            </aside>
+          )}
         </div>
       </section>
     </div>
