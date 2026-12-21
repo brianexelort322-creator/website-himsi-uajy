@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ExternalLink, Link2, MapPin } from 'lucide-react';
 import HimsiLogo from '@/components/ui/HimsiLogo';
 import SocialIcon from '@/components/ui/SocialIcon';
+import Reveal from '@/components/public/Reveal';
 import type { SiteSettings } from '@/lib/types';
 
 const QUICK_LINKS = [
@@ -38,7 +39,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
         <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Merek */}
-            <div className="space-y-4 lg:col-span-4">
+            <Reveal className="space-y-4 lg:col-span-4">
               <div className="flex items-center gap-3">
                 <HimsiLogo variant="light" src={s.logo_url} className="h-11 w-11" />
                 <div>
@@ -74,10 +75,10 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.8} aria-hidden="true" />
                 <span>{s.address}</span>
               </div>
-            </div>
+            </Reveal>
 
             {/* Tautan cepat */}
-            <div className="space-y-3 lg:col-span-3">
+            <Reveal delay={100} className="space-y-3 lg:col-span-3">
               <p className="font-sans text-sm font-bold text-gold">Tautan Cepat</p>
               <ul className="space-y-1 text-sm text-white">
                 {QUICK_LINKS.map((item) => (
@@ -91,10 +92,10 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
 
             {/* Kanal resmi */}
-            <div className="space-y-3 lg:col-span-3">
+            <Reveal delay={100} className="space-y-3 lg:col-span-3">
               <p className="font-sans text-sm font-bold text-gold">Kanal Resmi</p>
               <ul className="space-y-1 text-sm text-white">
                 {socialChannels.map((channel) => {
@@ -122,10 +123,10 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
                   );
                 })}
               </ul>
-            </div>
+            </Reveal>
 
             {/* Layanan */}
-            <div className="space-y-3 lg:col-span-2">
+            <Reveal delay={200} className="space-y-3 lg:col-span-2">
               <p className="font-sans text-sm font-bold text-gold">Layanan</p>
               <div className="flex flex-col gap-2.5">
                 <a
@@ -148,7 +149,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
                   <span className="sr-only">(membuka tab baru)</span>
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Signature chant resmi HIMSI UAJY */}

@@ -334,6 +334,7 @@ export default async function HomePage() {
       {spotlight && (
         <section className="border-y border-border bg-surface-subtle">
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
+            <Reveal>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-ink">Pengembangan dengan Tenggat Terdekat</h2>
@@ -346,7 +347,9 @@ export default async function HomePage() {
                 Semua Pengembangan
               </Link>
             </div>
+            </Reveal>
 
+            <Reveal>
             <article className="group relative mb-6 overflow-hidden rounded-2xl border border-border bg-white">
               <span aria-hidden="true" className="card-accent" />
               <div className="grid grid-cols-1 md:grid-cols-12">
@@ -424,6 +427,7 @@ export default async function HomePage() {
                 </div>
               </div>
             </article>
+            </Reveal>
 
             {gridOpps.length > 0 && (
               <div
@@ -435,8 +439,10 @@ export default async function HomePage() {
                       : 'md:grid-cols-2 lg:grid-cols-3'
                 }`}
               >
-                {gridOpps.map(({ item }) => (
-                  <OpportunityCard key={item.id} opportunity={item} />
+                {gridOpps.map(({ item }, index) => (
+                  <Reveal key={item.id} delay={index * 100} className="h-full [&>*]:h-full">
+                    <OpportunityCard opportunity={item} />
+                  </Reveal>
                 ))}
               </div>
             )}
@@ -447,6 +453,7 @@ export default async function HomePage() {
       {/* Program kerja & event unggulan */}
       {mainEvent && (
         <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
+          <Reveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-ink">Program Kerja &amp; Event Unggulan</h2>
@@ -461,13 +468,13 @@ export default async function HomePage() {
               Semua Program Kerja
             </Link>
           </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <article
-              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40 ${
-                secondaryEvents.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
-              }`}
+            <Reveal
+              className={secondaryEvents.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}
             >
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40">
               <Link
                 href={`/program-kerja/${mainEvent.slug}`}
                 className="relative block"
@@ -529,14 +536,13 @@ export default async function HomePage() {
                 </div>
               </div>
             </article>
+            </Reveal>
 
             {secondaryEvents.length > 0 && (
               <div className="flex flex-col gap-6 lg:col-span-5">
-                {secondaryEvents.map((event) => (
-                  <article
-                    key={event.id}
-                    className="flex flex-col rounded-2xl border border-border bg-white p-5 transition-colors hover:border-maroon/40"
-                  >
+                {secondaryEvents.map((event, index) => (
+                  <Reveal key={event.id} delay={100 + index * 100}>
+                  <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-5 transition-colors hover:border-maroon/40">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 text-xs font-semibold text-maroon">
@@ -574,6 +580,7 @@ export default async function HomePage() {
                       </Link>
                     </div>
                   </article>
+                  </Reveal>
                 ))}
               </div>
             )}
@@ -585,6 +592,7 @@ export default async function HomePage() {
       {latestNews.length > 0 && (
         <section className="border-t border-border bg-surface-subtle">
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
+            <Reveal>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-ink">Berita &amp; Dokumentasi Terbaru</h2>
@@ -599,6 +607,7 @@ export default async function HomePage() {
                 Semua Berita
               </Link>
             </div>
+            </Reveal>
 
             <div
               className={`grid grid-cols-1 gap-6 ${
@@ -609,11 +618,9 @@ export default async function HomePage() {
                     : 'md:grid-cols-3'
               }`}
             >
-              {latestNews.map((item) => (
-                <article
-                  key={item.id}
-                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-200 hover:border-maroon/40"
-                >
+              {latestNews.map((item, index) => (
+                <Reveal key={item.id} delay={index * 100} className="h-full">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-200 hover:border-maroon/40">
                   <span aria-hidden="true" className="card-accent" />
                   <Link href={`/berita/${item.slug}`} tabIndex={-1} aria-hidden="true">
                     <SmartImage
@@ -649,6 +656,7 @@ export default async function HomePage() {
                     </Link>
                   </div>
                 </article>
+                </Reveal>
               ))}
             </div>
           </div>
