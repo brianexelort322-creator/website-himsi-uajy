@@ -47,18 +47,18 @@ export default async function KontakPage() {
       brand: 'instagram' as const,
     },
     {
-      name: 'Facebook',
-      handle: s.facebook_handle,
-      description: 'Halaman resmi & pengumuman organisasi',
-      href: s.facebook_url,
-      brand: 'facebook' as const,
+      name: 'TikTok',
+      handle: '@himsi.uajy',
+      description: 'Konten kreatif & keseharian himpunan',
+      href: 'https://www.tiktok.com/@himsi.uajy?is_from_webapp=1&sender_device=pc',
+      brand: 'tiktok' as const,
     },
     {
-      name: 'WhatsApp',
-      handle: s.whatsapp_number,
-      description: 'Chat langsung dengan pengurus',
-      href: s.whatsapp_url,
-      brand: 'whatsapp' as const,
+      name: 'LinkedIn',
+      handle: 'HIMSI UAJY',
+      description: 'Profil organisasi & jejaring profesional',
+      href: 'https://www.linkedin.com/company/himsi-uajy?originalSubdomain=id',
+      brand: 'linkedin' as const,
     },
     {
       name: 'YouTube',
@@ -66,6 +66,13 @@ export default async function KontakPage() {
       description: 'Dokumentasi & aftermovie kegiatan',
       href: s.youtube_url,
       brand: 'youtube' as const,
+    },
+    {
+      name: 'Facebook',
+      handle: s.facebook_handle,
+      description: 'Halaman resmi & pengumuman organisasi',
+      href: s.facebook_url,
+      brand: 'facebook' as const,
     },
   ].filter((channel) => channel.handle && isExternalUrl(channel.href));
 
@@ -121,12 +128,19 @@ export default async function KontakPage() {
                       </div>
                     </div>
                     {officialEmail && (
-                      <div className="flex items-center gap-2 pl-7 sm:pl-0">
+                      <div className="flex flex-wrap items-center gap-2 pl-7 sm:pl-0">
                         <CopyButton
                           value={officialEmail}
                           label="Salin alamat email resmi HIMSI UAJY"
                           toastLabel="Alamat email resmi disalin"
                         />
+                        <a
+                          href={mailtoHref}
+                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-maroon bg-white px-4 py-2 text-sm font-semibold text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-tint motion-reduce:transition-none"
+                        >
+                          <Mail className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                          Kirim Email
+                        </a>
                       </div>
                     )}
                   </div>
@@ -156,7 +170,7 @@ export default async function KontakPage() {
                         <a
                           href={s.whatsapp_url}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-dark motion-reduce:transition-none"
                         >
                           Chat WhatsApp
@@ -203,7 +217,7 @@ export default async function KontakPage() {
                     Media Sosial Resmi
                   </h2>
                   <p className="mt-1 text-sm text-ink-muted">
-                    Empat kanal komunikasi resmi HIMSI UAJY.
+                    Lima kanal media sosial resmi HIMSI UAJY.
                   </p>
                 </div>
                 {socialChannels.length === 0 ? (
@@ -211,7 +225,7 @@ export default async function KontakPage() {
                     Tautan media sosial belum diatur oleh pengurus.
                   </p>
                 ) : (
-                  <div className="flex flex-col gap-2.5">
+                  <div className="divide-y divide-border border-y border-border">
                     {socialChannels.map((channel) => {
                       return (
                         <a
@@ -219,11 +233,14 @@ export default async function KontakPage() {
                           href={channel.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group relative flex min-h-[4.5rem] items-center justify-between gap-3 overflow-hidden rounded-xl border border-border bg-white px-3.5 py-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/30 motion-reduce:transition-none"
+                          className="group relative flex min-h-[4rem] items-center justify-between gap-3 overflow-hidden px-3 py-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-tint/60 motion-reduce:transition-none"
                         >
-                          <span aria-hidden="true" className="card-accent" />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-gold opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                          />
                           <span className="flex min-w-0 items-center gap-3">
-                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-maroon-tint text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
+                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-maroon-tint text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon group-hover:text-white motion-reduce:transition-none">
                               <SocialIcon brand={channel.brand} className="h-4 w-4" />
                             </span>
                             <span className="min-w-0">
@@ -236,7 +253,7 @@ export default async function KontakPage() {
                             </span>
                           </span>
                           <ExternalLink
-                            className="h-4 w-4 shrink-0 text-ink-muted transition-[transform,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                            className="h-4 w-4 shrink-0 text-ink-muted transition-[transform,translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-maroon motion-reduce:transition-none motion-reduce:transform-none"
                             strokeWidth={1.8}
                             aria-hidden="true"
                           />
@@ -268,8 +285,8 @@ export default async function KontakPage() {
                   Sampaikan saran terkait perkuliahan, fasilitas laboratorium, maupun program kerja
                   HIMSI UAJY secara langsung dan terstruktur.
                 </p>
-                <div className="mt-3 flex items-start gap-2 rounded-xl border border-border bg-white p-3 text-xs text-ink-muted">
-                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
+                <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-muted">
+                  <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-maroon" strokeWidth={1.9} aria-hidden="true" />
                   <span>
                     Catatan privasi: situs ini tidak menyimpan data aspirasi. Seluruh isian formulir
                     dikelola aman melalui Google Form resmi HIMSI UAJY.
@@ -281,7 +298,7 @@ export default async function KontakPage() {
                   <a
                     href={s.aspirasi_form_url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-bold text-status-urgent-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-gold-hover motion-reduce:transition-none lg:w-auto"
                   >
                     Isi Form Aspirasi
@@ -335,7 +352,7 @@ export default async function KontakPage() {
                   <a
                     href={s.whatsapp_url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-dark motion-reduce:transition-none"
                   >
                     <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
@@ -371,7 +388,7 @@ export default async function KontakPage() {
                 <a
                   href={s.maps_url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-lg border border-maroon bg-white px-4 py-2 text-sm font-semibold text-maroon transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-maroon-tint motion-reduce:transition-none"
                 >
                   Buka di Google Maps
