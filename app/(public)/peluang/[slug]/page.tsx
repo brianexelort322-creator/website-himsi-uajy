@@ -8,6 +8,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import CopyLinkButton from '@/components/public/CopyLinkButton';
+import Reveal from '@/components/public/Reveal';
 import SmartImage from '@/components/SmartImage';
 import { buttonClasses } from '@/components/ui/Button';
 import { OpportunityStatusBadge } from '@/components/ui/StatusBadge';
@@ -84,7 +85,7 @@ export default async function PeluangDetailPage({ params }: PageProps) {
 
       <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-border">
               <SmartImage
                 src={opportunity.poster_url}
@@ -95,9 +96,9 @@ export default async function PeluangDetailPage({ params }: PageProps) {
                 priority
               />
             </div>
-          </div>
+          </Reveal>
 
-          <div className="space-y-6 lg:col-span-7">
+          <Reveal delay={100} className="space-y-6 lg:col-span-7">
 
             {status.archived && (
               <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-subtle p-4 text-sm text-ink-muted">
@@ -175,7 +176,7 @@ export default async function PeluangDetailPage({ params }: PageProps) {
 
               {registrationExternal && <CopyLinkButton url={opportunity.registration_url} />}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import AcademicExplorer from '@/components/public/AcademicExplorer';
 import PageHeader from '@/components/public/PageHeader';
+import Reveal from '@/components/public/Reveal';
 import { getExamSchedules, getImportantLinks } from '@/lib/queries/public';
 import { createPageMetadata } from '@/lib/site';
 
@@ -29,6 +30,7 @@ export default async function AkademikPage() {
 
         {links.length > 0 && (
           <div className="space-y-5 border-t border-border pt-8">
+            <Reveal>
             <div>
               <h2 className="text-ink">Tautan Penting Program Studi</h2>
               <p className="mt-1 text-sm text-ink-muted">
@@ -36,19 +38,20 @@ export default async function AkademikPage() {
                 Informasi.
               </p>
             </div>
+            </Reveal>
 
             <div
               className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
                 links.length >= 3 ? 'lg:grid-cols-4' : links.length === 2 ? 'lg:grid-cols-2' : ''
               }`}
             >
-              {links.map((link) => (
+              {links.map((link, index) => (
+                <Reveal key={link.id} delay={(index % 3) * 100} className="h-full">
                 <a
-                  key={link.id}
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-colors duration-200 hover:border-maroon/40"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-colors duration-200 hover:border-maroon/40"
                 >
                   <div className="space-y-2">
                     <span className="inline-block rounded-md bg-maroon-tint px-2.5 py-0.5 text-xs font-semibold text-maroon">
@@ -65,6 +68,7 @@ export default async function AkademikPage() {
                     <span className="sr-only">(membuka tab baru)</span>
                   </div>
                 </a>
+                </Reveal>
               ))}
             </div>
           </div>

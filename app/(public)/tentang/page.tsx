@@ -3,6 +3,7 @@ import { Award, Compass, Layers, Target } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
 import ChantBand from '@/components/public/ChantBand';
 import MembersExplorer from '@/components/public/MembersExplorer';
+import Reveal from '@/components/public/Reveal';
 import { DIVISION_FOCUS, DIVISION_NAME } from '@/lib/labels';
 import { FALLBACK_SETTINGS } from '@/lib/fallback-data';
 import { getMembers, getSiteSettings } from '@/lib/queries/public';
@@ -50,7 +51,7 @@ export default async function TentangPage() {
 
       {/* Identitas lembaga */}
       <section className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-8 lg:pt-12">
-        <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+        <Reveal className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
           <div className="flex shrink-0 items-center gap-4">
             <Image
               src="/images/logo-himsi.png"
@@ -73,21 +74,21 @@ export default async function TentangPage() {
             <strong className="font-semibold text-ink">Program Studi Sistem Informasi</strong>,
             Fakultas Teknologi Industri, Universitas Atma Jaya Yogyakarta.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Visi, misi, dan filosofi */}
       <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-white p-6 sm:p-8 lg:col-span-6">
+          <Reveal className="space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
               <Compass className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
             <h2 className="text-2xl text-ink">Visi Kepengurusan</h2>
             <p className="leading-relaxed text-ink-muted">{visionText}</p>
-          </div>
+          </Reveal>
 
-          <div className="space-y-4 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-6 sm:p-8 lg:col-span-6">
+          <Reveal delay={100} className="space-y-4 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
               <Target className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
             </div>
@@ -100,10 +101,10 @@ export default async function TentangPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8 md:flex-row md:items-center">
+        <Reveal delay={200} className="mt-6 flex flex-col gap-6 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8 md:flex-row md:items-center">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-maroon text-gold">
             <Award className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
           </div>
@@ -111,7 +112,7 @@ export default async function TentangPage() {
             <h3 className="text-lg font-bold text-ink">Filosofi {s.cabinet_name}</h3>
             <p className="max-w-4xl text-sm text-ink-muted sm:text-base">{philosophyText}</p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Pita chant resmi HIMSI UAJY */}
@@ -119,7 +120,7 @@ export default async function TentangPage() {
 
       {/* Bagan struktur organisasi */}
       <section className="border-y border-border bg-surface-subtle">
-        <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
+        <Reveal className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
           <div className="mb-8 max-w-2xl">
             <h2 className="text-ink">Struktur Organisasi {s.period_label}</h2>
             <p className="mt-1 text-sm text-ink-muted">
@@ -179,7 +180,7 @@ export default async function TentangPage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Daftar pengurus per divisi */}

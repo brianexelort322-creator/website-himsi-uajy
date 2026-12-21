@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FolderOpen } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import NewsReadingProgress from '@/components/public/NewsReadingProgress';
+import Reveal from '@/components/public/Reveal';
 import { buttonClasses } from '@/components/ui/Button';
 import { getNews, getNewsBySlug } from '@/lib/queries/public';
 import { formatDeadlineDateID } from '@/lib/utils/format';
@@ -101,6 +102,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
             />
           </div>
 
+          <Reveal>
           <div className="space-y-4 text-base leading-relaxed text-ink">
             {paragraphs.length > 0 ? (
               paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)
@@ -108,9 +110,10 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               <p className="text-ink-muted">Isi berita belum tersedia.</p>
             )}
           </div>
+          </Reveal>
 
           {isExternalUrl(article.album_url) && (
-            <div className="pt-2">
+            <Reveal delay={100} className="pt-2">
               <a
                 href={article.album_url!}
                 target="_blank"
@@ -122,15 +125,15 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                 <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                 <span className="sr-only">(membuka tab baru)</span>
               </a>
-            </div>
+            </Reveal>
           )}
 
-          <div className="pt-4">
+          <Reveal delay={100} className="pt-4">
             <Link href="/berita" className={buttonClasses('outline', 'md')}>
               <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Kembali ke Daftar Berita
             </Link>
-          </div>
+          </Reveal>
         </article>
 
         {related.length > 0 && (
@@ -139,17 +142,19 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               related.length >= 3 ? 'max-w-5xl' : 'max-w-3xl'
             }`}
           >
+            <Reveal>
             <h2 className="text-xl font-bold text-ink">Artikel Terkait</h2>
+            </Reveal>
             <div
               className={`grid grid-cols-1 gap-4 ${
                 related.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'
               }`}
             >
-              {related.map((item) => (
+              {related.map((item, index) => (
+                <Reveal key={item.id} delay={(index % 3) * 100} className="h-full">
                 <Link
-                  key={item.id}
                   href={`/berita/${item.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors hover:border-maroon/40"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors hover:border-maroon/40"
                 >
                   <SmartImage
                     src={item.cover_url}
@@ -168,6 +173,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                     </div>
                   </div>
                 </Link>
+                </Reveal>
               ))}
             </div>
           </div>

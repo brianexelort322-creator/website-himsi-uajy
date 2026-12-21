@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Info, MapPin, RotateCcw } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
+import Reveal from '@/components/public/Reveal';
 import { buttonClasses } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
 import { EventStatusBadge } from '@/components/ui/StatusBadge';
@@ -42,6 +43,7 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
 
   return (
     <div className="space-y-8">
+      <Reveal>
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-subtle p-3 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
@@ -83,6 +85,7 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
           </select>
         </div>
       </div>
+      </Reveal>
 
       {filtered.length === 0 ? (
         <EmptyState
@@ -110,10 +113,10 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
             {filtered.length} program kerja ditampilkan
           </p>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filtered.map(({ event, status }) => (
+          {filtered.map(({ event, status }, index) => (
+            <Reveal key={event.id} delay={(index % 3) * 100} className="h-full">
             <article
-              key={event.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
             >
               <Link
                 href={`/program-kerja/${event.slug}`}
@@ -171,6 +174,7 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
           </div>
         </FilterResults>

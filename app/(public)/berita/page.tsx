@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
 import SmartImage from '@/components/SmartImage';
+import Reveal from '@/components/public/Reveal';
 import { EmptyState } from '@/components/ui/States';
 import { getGalleries, getNews } from '@/lib/queries/public';
 import { formatDateID, formatDeadlineDateID } from '@/lib/utils/format';
@@ -42,6 +43,7 @@ export default async function BeritaPage() {
           />
         ) : (
           <>
+            <Reveal>
             <article className="group relative overflow-hidden rounded-2xl border border-border bg-white">
               <span aria-hidden="true" className="card-accent" />
               <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -92,6 +94,7 @@ export default async function BeritaPage() {
                 </div>
               </div>
             </article>
+            </Reveal>
 
             {rest.length > 0 && (
               <div className="overflow-hidden rounded-2xl border border-border bg-white">
@@ -102,6 +105,7 @@ export default async function BeritaPage() {
                       className="group relative p-5 transition-colors duration-200 hover:bg-surface-subtle sm:p-6"
                     >
                       <span aria-hidden="true" className="card-accent" />
+                      <Reveal delay={(index % 3) * 100}>
                       <div className="grid grid-cols-[auto,minmax(0,1fr)] items-start gap-4 sm:grid-cols-[auto,minmax(0,1fr),auto] sm:items-center sm:gap-6">
                         <span
                           aria-hidden="true"
@@ -133,6 +137,7 @@ export default async function BeritaPage() {
                           Baca Artikel
                         </Link>
                       </div>
+                      </Reveal>
                     </li>
                   ))}
                 </ol>
@@ -144,6 +149,7 @@ export default async function BeritaPage() {
         {/* Galeri dokumentasi eksternal */}
         {galleries.length > 0 && (
           <div className="space-y-6 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8">
+            <Reveal>
             <div>
               <h2 className="text-ink">Galeri Dokumentasi Resmi</h2>
               <p className="mt-1 text-sm text-ink-muted">
@@ -151,6 +157,7 @@ export default async function BeritaPage() {
                 resmi HIMSI UAJY.
               </p>
             </div>
+            </Reveal>
 
             <div
               className={`grid grid-cols-1 gap-5 ${
@@ -161,13 +168,13 @@ export default async function BeritaPage() {
                     : 'md:grid-cols-2 lg:grid-cols-3'
               }`}
             >
-              {galleries.map((album) => (
+              {galleries.map((album, index) => (
+                <Reveal key={album.id} delay={(index % 3) * 100} className="h-full">
                 <a
-                  key={album.id}
                   href={album.external_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/30"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/30"
                 >
                   <span aria-hidden="true" className="card-accent" />
                   <div className="relative">
@@ -211,6 +218,7 @@ export default async function BeritaPage() {
                     <span className="sr-only">(membuka tab baru)</span>
                   </div>
                 </a>
+                </Reveal>
               ))}
             </div>
           </div>

@@ -1,47 +1,17 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
+import Reveal from '@/components/public/Reveal';
 
 /**
  * Pita chant resmi HIMSI UAJY: latar maroon gelap, pola geometris tipis,
- * aksen garis emas, dan fade-up ringan saat masuk viewport.
+ * aksen garis emas, dan fade-up ringan saat masuk viewport lewat Reveal.
  */
 export default function ChantBand({ periodLabel }: { periodLabel: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section aria-labelledby="chant-himsi">
       <div className="relative overflow-hidden bg-maroon-dark">
         {/* Satu aksen identitas: garis emas tipis di tepi atas */}
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gold/80" />
 
-        <div
-          ref={ref}
-          className={`relative mx-auto flex max-w-[1280px] flex-col items-center gap-2 px-5 py-7 text-center transition-[transform,translate,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8 lg:py-8 lg:text-left ${
-            visible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-          }`}
-        >
+        <Reveal className="relative mx-auto flex max-w-[1280px] flex-col items-center gap-2 px-5 py-7 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8 lg:py-8 lg:text-left">
           <div className="space-y-1">
             <p className="text-xs font-semibold text-white/75">
               Semangat Kabinet {periodLabel}
@@ -58,7 +28,7 @@ export default function ChantBand({ periodLabel }: { periodLabel: string }) {
             Satu suara, satu langkah: berani mengambil peran, bangga pada prodi Sistem Informasi,
             dan berkarya nyata untuk HIMSI UAJY.
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

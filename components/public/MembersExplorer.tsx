@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Camera, Users } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
+import Reveal from '@/components/public/Reveal';
 import { DIVISION_DESCRIPTION, DIVISION_KEYS, DIVISION_NAME } from '@/lib/labels';
 import type { DivisionKey, Member } from '@/lib/types';
 import FilterResults from './FilterResults';
@@ -24,6 +25,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
 
   return (
     <div>
+      <Reveal>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-ink">Daftar Pengurus Kabinet</h2>
@@ -40,7 +42,9 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
           </span>
         </div>
       </div>
+      </Reveal>
 
+      <Reveal delay={100}>
       <div
         role="group"
         aria-label="Filter divisi pengurus"
@@ -66,6 +70,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
           );
         })}
       </div>
+      </Reveal>
 
       <FilterResults resultsKey={activeDivision}>
       {filtered.length === 0 ? (
@@ -74,10 +79,10 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filtered.map((member) => (
+          {filtered.map((member, index) => (
+            <Reveal key={member.id} delay={(index % 3) * 100} className="h-full">
             <article
-              key={member.id}
-              className="group/card flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 hover:border-maroon/40"
+              className="group/card flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 hover:border-maroon/40"
             >
               {/* Foto: keadaan normal sedikit desaturated + tint maroon tipis; hover menampilkan warna asli */}
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-subtle">
@@ -139,6 +144,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       )}

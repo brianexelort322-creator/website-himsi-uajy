@@ -9,6 +9,7 @@ import {
   SITE_URL,
 } from '@/lib/site';
 import './globals.css';
+import ScrollToTop from '@/components/ScrollToTop';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -82,7 +83,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${bricolage.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-surface text-ink antialiased">{children}</body>
+      <body className="min-h-screen bg-surface text-ink antialiased">
+        <ScrollToTop />
+        {children}
+      </body>
     </html>
   );
 }

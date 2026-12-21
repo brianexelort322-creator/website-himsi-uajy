@@ -28,6 +28,10 @@ function ScrollSync() {
   useEffect(() => {
     if (!lenis) return;
     const frame = window.requestAnimationFrame(() => {
+      // Reset posisi Lenis ke atas saat rute berubah (kecuali menuju anchor #...).
+      if (!window.location.hash) {
+        lenis.scrollTo(0, { immediate: true, force: true });
+      }
       lenis.resize();
       ScrollTrigger.refresh();
     });

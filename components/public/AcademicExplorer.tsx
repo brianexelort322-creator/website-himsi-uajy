@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/ui/States';
 import { EXAM_DAYS, EXAM_TYPES } from '@/lib/labels';
 import type { ExamDay, ExamSchedule, ExamType } from '@/lib/types';
 import { formatDateID, formatTimeID } from '@/lib/utils/format';
+import Reveal from '@/components/public/Reveal';
 import FilterResults from './FilterResults';
 
 type DayFilter = 'Semua' | ExamDay;
@@ -63,6 +64,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
 
   return (
     <div className="space-y-8">
+      <Reveal>
       <div className="space-y-4 rounded-2xl border border-border bg-surface-subtle p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative max-w-xl flex-1">
@@ -155,6 +157,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
           </div>
         </div>
       </div>
+      </Reveal>
 
       <FilterResults resultsKey={`${examType}-${dayFilter}-${classFilter}`} className="space-y-8">
       {filtered.length === 0 ? (
@@ -177,6 +180,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
           </p>
 
           {/* Tabel desktop */}
+          <Reveal>
           <div className="hidden overflow-hidden rounded-2xl border border-border bg-white md:block">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
@@ -223,12 +227,13 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
               </table>
             </div>
           </div>
+          </Reveal>
 
           {/* Kartu ponsel */}
           <div className="grid grid-cols-1 gap-3 md:hidden">
-            {filtered.map((exam) => (
+            {filtered.map((exam, index) => (
+              <Reveal key={exam.id} delay={(index % 3) * 100}>
               <article
-                key={exam.id}
                 className="space-y-3 rounded-2xl border border-border bg-white p-4"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -267,6 +272,7 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
                   </span>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         </>

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import EventSubNav from '@/components/public/EventSubNav';
 import FaqAccordion from '@/components/public/FaqAccordion';
+import Reveal from '@/components/public/Reveal';
 import SmartImage from '@/components/SmartImage';
 import { buttonClasses } from '@/components/ui/Button';
 import { EventStatusBadge } from '@/components/ui/StatusBadge';
@@ -152,16 +153,20 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
               hasRegistration ? 'lg:col-span-8' : 'lg:col-span-12'
             }`}
           >
+            <Reveal>
             <div id="gambaran" className="scroll-mt-32">
               <h2 className="text-ink">Gambaran Umum Kegiatan</h2>
               <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-ink-muted">
                 {event.description}
               </p>
             </div>
+            </Reveal>
 
             {event.branches.length > 0 && (
               <div id="cabang" className="scroll-mt-32 space-y-4">
+                <Reveal>
                 <h2 className="text-ink">Cabang Lomba</h2>
+                </Reveal>
                 <div
                   className={`grid grid-cols-1 gap-4 ${
                     event.branches.length === 1
@@ -171,10 +176,10 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
                         : 'sm:grid-cols-2 lg:grid-cols-3'
                   }`}
                 >
-                  {event.branches.map((branch) => (
+                  {event.branches.map((branch, index) => (
+                    <Reveal key={branch.id} delay={(index % 3) * 100} className="h-full">
                     <div
-                      key={branch.id}
-                      className="space-y-3 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-5"
+                      className="h-full space-y-3 rounded-2xl border border-border border-t-4 border-t-maroon bg-white p-5"
                     >
                       <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
                         <Trophy className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
@@ -193,6 +198,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
                         <div className="font-semibold text-maroon">{branch.prize}</div>
                       </div>
                     </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -200,12 +206,14 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
 
             {event.timeline.length > 0 && (
               <div id="linimasa" className="scroll-mt-32 space-y-4">
+                <Reveal>
                 <h2 className="text-ink">Linimasa Pelaksanaan</h2>
+                </Reveal>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {event.timeline.map((step) => (
+                  {event.timeline.map((step, index) => (
+                    <Reveal key={step.id} delay={(index % 3) * 100} className="h-full">
                     <div
-                      key={step.id}
-                      className="space-y-2 rounded-2xl border border-border bg-surface-subtle p-5"
+                      className="h-full space-y-2 rounded-2xl border border-border bg-surface-subtle p-5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-maroon text-xs font-bold tabular-nums text-gold">
@@ -218,6 +226,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
                       <h3 className="text-base font-bold text-ink">{step.title}</h3>
                       <p className="text-sm text-ink-muted">{step.description}</p>
                     </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -226,11 +235,14 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
             {event.faqs.length > 0 && (
               <div id="faq" className="scroll-mt-32 space-y-4">
                 <h2 className="text-ink">Pertanyaan yang Sering Diajukan</h2>
+                <Reveal delay={100}>
                 <FaqAccordion faqs={event.faqs} />
+                </Reveal>
               </div>
             )}
 
             {hasDocumentation && (
+              <Reveal>
               <div id="dokumentasi" className="scroll-mt-32">
                 <h2 className="text-ink">Dokumentasi Kegiatan</h2>
                 <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-border bg-surface-subtle p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -257,6 +269,7 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
                   </a>
                 </div>
               </div>
+              </Reveal>
             )}
           </div>
 

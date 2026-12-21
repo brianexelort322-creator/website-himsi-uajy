@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ExternalLink, Ruler } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
+import Reveal from '@/components/public/Reveal';
 import Modal from '@/components/ui/Modal';
 import { MerchStatusBadge } from '@/components/ui/StatusBadge';
 import type { MerchStatus } from '@/lib/status';
@@ -29,12 +30,12 @@ export default function MerchandiseSection({ items }: { items: MerchandiseItem[]
   return (
     <>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const status = getMerchStatus(item);
           return (
+            <Reveal key={item.id} delay={(index % 3) * 100} className="h-full">
             <article
-              key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
             >
               <div className="relative">
                 <SmartImage
@@ -109,6 +110,7 @@ export default function MerchandiseSection({ items }: { items: MerchandiseItem[]
                 </div>
               </div>
             </article>
+            </Reveal>
           );
         })}
       </div>

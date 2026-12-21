@@ -12,6 +12,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
+import Reveal from '@/components/public/Reveal';
 import { buttonClasses } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
 import { OpportunityStatusBadge } from '@/components/ui/StatusBadge';
@@ -104,6 +105,7 @@ export default function OpportunitiesExplorer({
   return (
     <div className="space-y-10">
       {/* Bilah filter terpadu */}
+      <Reveal>
       <div className="rounded-2xl border border-border bg-surface-subtle p-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center justify-between gap-2">
@@ -189,6 +191,7 @@ export default function OpportunitiesExplorer({
           </div>
         </div>
       </div>
+      </Reveal>
 
       {activeItems.length === 0 && archivedItems.length === 0 ? (
         <EmptyState
@@ -207,14 +210,17 @@ export default function OpportunitiesExplorer({
         <FilterResults resultsKey={`${typeFilter}-${statusFilter}`} className="space-y-10">
           {activeItems.length > 0 && (
             <div className="space-y-6">
+              <Reveal>
               <div className="flex items-center justify-between gap-4">
                 <h2 className="text-ink">Tenggat Terdekat</h2>
                 <span aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
                   {activeItems.length} Pengembangan Aktif
                 </span>
               </div>
+              </Reveal>
 
               {spotlight && (
+                <Reveal>
                 <article className="group relative overflow-hidden rounded-2xl border border-border bg-white">
                   <span aria-hidden="true" className="card-accent" />
                   <div className="grid grid-cols-1 md:grid-cols-12">
@@ -290,6 +296,7 @@ export default function OpportunitiesExplorer({
                     </div>
                   </div>
                 </article>
+                </Reveal>
               )}
 
               {gridItems.length > 0 && (
@@ -301,6 +308,7 @@ export default function OpportunitiesExplorer({
                         className="group relative p-5 transition-colors duration-200 hover:bg-surface-subtle sm:p-6"
                       >
                         <span aria-hidden="true" className="card-accent" />
+                        <Reveal delay={(index % 3) * 100}>
                         <div className="grid grid-cols-[auto,minmax(0,1fr)] items-start gap-4 sm:grid-cols-[auto,minmax(0,1fr),auto] sm:items-center sm:gap-6">
                           <span
                             aria-hidden="true"
@@ -346,6 +354,7 @@ export default function OpportunitiesExplorer({
                             Lihat Detail
                           </Link>
                         </div>
+                        </Reveal>
                       </li>
                     ))}
                   </ol>
@@ -355,6 +364,7 @@ export default function OpportunitiesExplorer({
           )}
 
           {archivedItems.length > 0 && (
+            <Reveal>
             <div className="rounded-2xl border border-border bg-surface-subtle p-5 sm:p-6">
               <button
                 type="button"
@@ -409,6 +419,7 @@ export default function OpportunitiesExplorer({
                 </div>
               )}
             </div>
+            </Reveal>
           )}
         </FilterResults>
       )}

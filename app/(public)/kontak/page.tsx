@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
 import CopyButton from '@/components/public/CopyButton';
+import Reveal from '@/components/public/Reveal';
 import SocialIcon from '@/components/ui/SocialIcon';
 import { getSiteSettings } from '@/lib/queries/public';
 import { createPageMetadata } from '@/lib/site';
@@ -80,6 +81,7 @@ export default async function KontakPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Kolom kiri: kontak resmi & lokasi sekretariat */}
           <div className="space-y-6 lg:col-span-7">
+            <Reveal>
             <section
               aria-labelledby="kontak-resmi"
               className="overflow-hidden rounded-2xl border border-border bg-white p-6 sm:p-8"
@@ -189,7 +191,9 @@ export default async function KontakPage() {
                 </div>
               </dl>
             </section>
+            </Reveal>
 
+            <Reveal delay={100}>
             <section
               aria-labelledby="lokasi-sekretariat"
               className="space-y-4 rounded-2xl border border-border bg-white p-6 sm:p-8"
@@ -232,10 +236,12 @@ export default async function KontakPage() {
                 </a>
               )}
             </section>
+            </Reveal>
           </div>
 
           {/* Kolom kanan: aspirasi & media sosial */}
           <div className="space-y-6 lg:col-span-5">
+            <Reveal delay={100}>
             <section
               id="aspirasi"
               aria-labelledby="saluran-aspirasi"
@@ -273,7 +279,9 @@ export default async function KontakPage() {
                 </span>
               </div>
             </section>
+            </Reveal>
 
+            <Reveal delay={200}>
             <section
               aria-labelledby="media-sosial-resmi"
               className="space-y-4 rounded-2xl border border-border bg-white p-6"
@@ -327,10 +335,12 @@ export default async function KontakPage() {
                 </div>
               )}
             </section>
+            </Reveal>
           </div>
         </div>
 
         {/* Strip kemitraan full-width */}
+        <Reveal>
         <section
           aria-labelledby="kemitraan-studi-banding"
           className="mt-6 rounded-2xl border border-border bg-white p-5 sm:p-6"
@@ -377,6 +387,7 @@ export default async function KontakPage() {
             </div>
           </div>
         </section>
+        </Reveal>
       </section>
     </div>
   );
