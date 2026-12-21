@@ -219,7 +219,7 @@ export const opportunitySchema = z.object({
   id: idField,
   slug: slugField,
   title: requiredText('Judul', 160, 3),
-  type: enumField(['lomba', 'magang', 'open_recruitment'] as const, 'Jenis peluang'),
+  type: enumField(['lomba', 'magang', 'open_recruitment'] as const, 'Jenis pengembangan'),
   organizer: optionalText(120),
   summary: optionalText(500),
   description: requiredText('Deskripsi', 5000, 10),

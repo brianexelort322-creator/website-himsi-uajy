@@ -8,7 +8,7 @@ import type { SiteSettings } from '@/lib/types';
 const QUICK_LINKS = [
   { href: '/tentang', label: 'Tentang & Kepengurusan' },
   { href: '/program-kerja', label: 'Program Kerja & T-ArtS 4.0' },
-  { href: '/peluang', label: 'Peluang Lomba & Magang' },
+  { href: '/peluang', label: 'Pengembangan Lomba & Magang' },
   { href: '/akademik', label: 'Jadwal Ujian & Akademik' },
   { href: '/berita', label: 'Berita & Dokumentasi' },
   { href: '/kontak', label: 'Kontak Resmi' },

@@ -53,7 +53,7 @@ const MODULE_DESCRIPTION: Partial<Record<AdminModule, string>> = {
 
 const COUNT_LABEL: Partial<Record<AdminModule, string>> = {
   pengumuman: 'pengumuman',
-  peluang: 'peluang',
+  peluang: 'pengembangan',
   'program-kerja': 'program kerja',
   berita: 'berita',
   pengurus: 'pengurus',

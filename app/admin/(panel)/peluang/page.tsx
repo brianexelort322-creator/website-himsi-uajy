@@ -19,7 +19,7 @@ const fields: FieldDef[] = [
   { name: 'slug', label: 'Slug URL', type: 'text', required: true, placeholder: 'uiux-design-challenge-2026', hint: 'Huruf kecil, angka, dan tanda hubung. Dipakai di /peluang/slug.' },
   {
     name: 'type',
-    label: 'Jenis peluang',
+    label: 'Jenis pengembangan',
     type: 'select',
     required: true,
     options: [
@@ -34,7 +34,7 @@ const fields: FieldDef[] = [
   { name: 'registration_url', label: 'Tautan pendaftaran', type: 'url', placeholder: 'https://forms.gle/...' },
   { name: 'location', label: 'Lokasi', type: 'text', placeholder: 'Daring / Yogyakarta' },
   { name: 'fee', label: 'Biaya', type: 'text', placeholder: 'Gratis / Rp75.000 / tim' },
-  { name: 'summary', label: 'Ringkasan', type: 'textarea', rows: 2, placeholder: 'Ringkasan singkat untuk kartu peluang.' },
+  { name: 'summary', label: 'Ringkasan', type: 'textarea', rows: 2, placeholder: 'Ringkasan singkat untuk kartu pengembangan.' },
   { name: 'description', label: 'Deskripsi lengkap', type: 'textarea', rows: 4, required: true, hint: 'Pisahkan paragraf dengan baris kosong.' },
   { name: 'benefits', label: 'Manfaat / keuntungan', type: 'textarea', rows: 3, hint: 'Satu manfaat per baris (atau pisahkan dengan koma).' },
   { name: 'poster_url', label: 'Poster', type: 'image', folder: 'peluang', aspectClass: 'aspect-[4/3]' },
@@ -49,9 +49,9 @@ export default async function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <CrudManager
-        title="Peluang"
-        description="Kelola informasi lomba, magang, dan open recruitment. Status peluang dihitung otomatis dari tenggat."
-        addLabel="Tambah Peluang"
+        title="Pengembangan"
+        description="Kelola informasi lomba, magang, dan open recruitment. Status pengembangan dihitung otomatis dari tenggat."
+        addLabel="Tambah Pengembangan"
         rows={rows}
         columns={columns}
         fields={fields}
@@ -62,8 +62,8 @@ export default async function Page() {
         saveAction={saveOpportunity}
         deleteAction={deleteOpportunity}
         loadError={error}
-        emptyTitle="Belum ada peluang"
-        emptyDescription="Tambahkan lomba, magang, atau open recruitment agar tampil di halaman Peluang."
+        emptyTitle="Belum ada pengembangan"
+        emptyDescription="Tambahkan lomba, magang, atau open recruitment agar tampil di halaman Pengembangan."
       />
     </div>
   );

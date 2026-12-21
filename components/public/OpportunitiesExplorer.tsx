@@ -109,7 +109,7 @@ export default function OpportunitiesExplorer({
           <div className="flex items-center justify-between gap-2">
             <div
               role="group"
-              aria-label="Filter tipe peluang"
+              aria-label="Filter tipe pengembangan"
               className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
             >
               {TYPE_TABS.map((tab) => {
@@ -166,7 +166,7 @@ export default function OpportunitiesExplorer({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari judul atau penyelenggara..."
-                aria-label="Cari peluang"
+                aria-label="Cari pengembangan"
                 className="min-h-11 w-full rounded-lg border border-border bg-white pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted sm:w-56"
               />
             </div>
@@ -174,7 +174,7 @@ export default function OpportunitiesExplorer({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              aria-label="Filter status peluang"
+              aria-label="Filter status pengembangan"
               className="min-h-11 rounded-lg border border-border bg-white px-3 py-1.5 text-sm font-medium text-ink"
             >
               <option value="semua">Status: Semua</option>
@@ -192,7 +192,7 @@ export default function OpportunitiesExplorer({
 
       {activeItems.length === 0 && archivedItems.length === 0 ? (
         <EmptyState
-          title="Tidak ada peluang yang cocok"
+          title="Tidak ada pengembangan yang cocok"
           description="Coba kata kunci lain atau kembalikan filter tipe dan status ke Semua."
           action={
             hasFilter ? (
@@ -210,7 +210,7 @@ export default function OpportunitiesExplorer({
               <div className="flex items-center justify-between gap-4">
                 <h2 className="text-ink">Tenggat Terdekat</h2>
                 <span aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
-                  {activeItems.length} Peluang Aktif
+                  {activeItems.length} Pengembangan Aktif
                 </span>
               </div>
 
@@ -367,7 +367,7 @@ export default function OpportunitiesExplorer({
                     Arsip (Sudah Tutup): {archivedItems.length} Item
                   </h2>
                   <p className="mt-0.5 text-xs text-ink-muted">
-                    Peluang yang telah melewati tenggat pendaftaran otomatis dipindahkan ke arsip.
+                    Info pengembangan yang telah melewati tenggat pendaftaran otomatis dipindahkan ke arsip.
                   </p>
                 </div>
                 <ChevronDown

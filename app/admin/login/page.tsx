@@ -44,7 +44,7 @@ export default async function AdminLoginPage() {
             Ruang Kelola Informasi Resmi.
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
-            Satu tempat bagi pengurus untuk memperbarui berita, program kerja, peluang, dan
+            Satu tempat bagi pengurus untuk memperbarui berita, program kerja, pengembangan, dan
             jadwal akademik HIMSI UAJY.
           </p>
         </div>

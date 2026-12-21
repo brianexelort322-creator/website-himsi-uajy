@@ -3,7 +3,7 @@ import type { AdminModule } from '@/lib/roles';
 export const MODULE_LABEL: Record<AdminModule, string> = {
   ringkasan: 'Ringkasan',
   pengumuman: 'Pengumuman',
-  peluang: 'Peluang',
+  peluang: 'Pengembangan',
   'program-kerja': 'Program Kerja',
   berita: 'Berita',
   pengurus: 'Pengurus',

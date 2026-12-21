@@ -14,8 +14,8 @@ export async function saveOpportunity(formData: FormData): Promise<ActionResult>
       tags: [CACHE_TAGS.opportunities],
       paths: ['/admin/peluang', '/peluang', '/'],
       labels: {
-        created: 'Peluang berhasil ditambahkan.',
-        updated: 'Peluang berhasil diperbarui.',
+        created: 'Pengembangan berhasil ditambahkan.',
+        updated: 'Pengembangan berhasil diperbarui.',
       },
     },
     formData,
@@ -29,7 +29,7 @@ export async function deleteOpportunity(formData: FormData): Promise<ActionResul
       module: 'peluang',
       tags: [CACHE_TAGS.opportunities],
       paths: ['/admin/peluang', '/peluang', '/'],
-      label: 'Peluang',
+      label: 'Pengembangan',
     },
     formData,
   );

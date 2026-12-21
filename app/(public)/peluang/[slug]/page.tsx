@@ -29,7 +29,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const opportunity = await getOpportunityBySlug(slug);
-  if (!opportunity) return { title: 'Peluang Tidak Ditemukan' };
+  if (!opportunity) return { title: 'Pengembangan Tidak Ditemukan' };
   return {
     title: opportunity.title,
     description: opportunity.summary || opportunity.description.slice(0, 160),
@@ -59,7 +59,7 @@ export default async function PeluangDetailPage({ params }: PageProps) {
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            Kembali ke Daftar Peluang
+            Kembali ke Daftar Pengembangan
           </Link>
 
           <div className="mt-5 max-w-3xl space-y-3">
@@ -99,7 +99,7 @@ export default async function PeluangDetailPage({ params }: PageProps) {
               <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-subtle p-4 text-sm text-ink-muted">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-maroon" strokeWidth={2} aria-hidden="true" />
                 <span>
-                  Pendaftaran untuk peluang ini sudah ditutup pada{' '}
+                  Pendaftaran untuk pengembangan ini sudah ditutup pada{' '}
                   <span className="font-semibold tabular-nums text-ink">
                     {formatDeadlineDateID(opportunity.deadline)} {formatDeadlineTimeID(opportunity.deadline)}
                   </span>

@@ -6,7 +6,7 @@ import { getOpportunities, getSiteSettings } from '@/lib/queries/public';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Peluang' };
+export const metadata = { title: { absolute: 'Pengembangan — HIMSI UAJY' } };
 
 export default async function PeluangPage() {
   const [opportunities, settings] = await Promise.all([getOpportunities(), getSiteSettings()]);
@@ -16,13 +16,13 @@ export default async function PeluangPage() {
   return (
     <div className="bg-surface">
       <PageHeader
-        title="Peluang Lomba, Magang & Rekrutmen"
-        description="Kurasi kesempatan pengembangan karier dan kompetisi terbaru bagi mahasiswa Sistem Informasi UAJY."
-        section="Peluang"
+        title="Pengembangan Lomba, Magang & Rekrutmen"
+        description="Kurasi kesempatan karier, kompetisi, dan rekrutmen terbaru bagi mahasiswa Sistem Informasi UAJY."
+        section="Pengembangan"
       >
         {submitIsExternal && (
           <a href={submitUrl} target="_blank" rel="noreferrer" className={buttonClasses('gold', 'lg')}>
-            Kirim Info Lomba/Magang
+            Kirim Info Pengembangan
             <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             <span className="sr-only">(membuka tab baru)</span>
           </a>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | HIMSI UAJY',
   },
   description:
-    'Portal informasi resmi Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta periode 2026/2027: jadwal ujian, peluang lomba dan magang, program kerja, berita, dan kontak.',
+    'Portal informasi resmi Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta periode 2026/2027: jadwal ujian, pengembangan lomba dan magang, program kerja, berita, dan kontak.',
   icons: { icon: '/favicon.png' },
 };
 

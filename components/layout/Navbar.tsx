@@ -21,7 +21,7 @@ const NAV_ITEMS = [
   { href: '/', label: 'Beranda' },
   { href: '/tentang', label: 'Tentang' },
   { href: '/program-kerja', label: 'Program Kerja' },
-  { href: '/peluang', label: 'Peluang' },
+  { href: '/peluang', label: 'Pengembangan' },
   { href: '/akademik', label: 'Akademik' },
   { href: '/berita', label: 'Berita' },
   { href: '/kontak', label: 'Kontak' },
@@ -29,7 +29,7 @@ const NAV_ITEMS = [
 
 const BOTTOM_TABS = [
   { href: '/', label: 'Beranda', icon: Home },
-  { href: '/peluang', label: 'Peluang', icon: Briefcase },
+  { href: '/peluang', label: 'Pengembangan', icon: Briefcase },
   { href: '/akademik', label: 'Akademik', icon: BookOpen },
   { href: '/berita', label: 'Berita', icon: Newspaper },
 ] as const;

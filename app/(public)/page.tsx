@@ -67,7 +67,7 @@ export default async function HomePage() {
   const gridOpps = activeOpportunities.slice(1);
 
   const heroStats = [
-    { label: 'Peluang aktif', value: openOpportunities.length },
+    { label: 'Pengembangan aktif', value: openOpportunities.length },
     { label: 'Program kerja', value: events.length },
     { label: 'Berita & prestasi', value: news.length },
   ].filter((stat) => stat.value > 0);
@@ -150,7 +150,7 @@ export default async function HomePage() {
 
               <div className="animate-fade-up animate-delay-4 flex flex-wrap items-center gap-3">
                 <Link href="/peluang" className={buttonClasses('gold', 'lg', 'px-6')}>
-                  Jelajahi Peluang
+                  Jelajahi Pengembangan
                   <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
                 </Link>
                 <Link href="/program-kerja" className={buttonClasses('outline-light', 'lg', 'px-6')}>
@@ -334,14 +334,14 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-ink">Peluang dengan Tenggat Terdekat</h2>
+                <h2 className="text-ink">Pengembangan dengan Tenggat Terdekat</h2>
                 <p className="mt-1 text-sm text-ink-muted">
                   Lomba teknologi, program magang industri, dan rekrutmen terbuka yang sedang
                   berlangsung.
                 </p>
               </div>
               <Link href="/peluang" className={buttonClasses('outline', 'md')}>
-                Semua Peluang
+                Semua Pengembangan
               </Link>
             </div>
 
@@ -404,7 +404,7 @@ export default async function HomePage() {
                       href={`/peluang/${spotlight.item.slug}`}
                       className={buttonClasses('gold', 'md', 'px-5')}
                     >
-                      Lihat Detail Peluang
+                      Lihat Detail Pengembangan
                     </Link>
                     {isExternalUrl(spotlight.item.registration_url) && (
                       <a
@@ -657,7 +657,7 @@ export default async function HomePage() {
         <section className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8">
           <EmptyState
             title="Konten beranda sedang disiapkan"
-            description="Pengurus HIMSI UAJY belum menayangkan pengumuman, peluang, program kerja, atau berita. Silakan kembali lagi nanti."
+            description="Pengurus HIMSI UAJY belum menayangkan pengumuman, info pengembangan, program kerja, atau berita. Silakan kembali lagi nanti."
           />
         </section>
       )}
