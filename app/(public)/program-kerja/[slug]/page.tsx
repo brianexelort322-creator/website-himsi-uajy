@@ -59,8 +59,8 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
     { id: 'gambaran', label: 'Gambaran Umum' },
     ...(event.branches.length > 0 ? [{ id: 'cabang', label: 'Cabang Lomba' }] : []),
     ...(event.timeline.length > 0 ? [{ id: 'linimasa', label: 'Linimasa' }] : []),
-    ...(hasDocumentation ? [{ id: 'dokumentasi', label: 'Dokumentasi' }] : []),
     ...(event.faqs.length > 0 ? [{ id: 'faq', label: 'FAQ' }] : []),
+    ...(hasDocumentation ? [{ id: 'dokumentasi', label: 'Dokumentasi' }] : []),
   ];
 
   return (
@@ -155,35 +155,6 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
               </p>
             </div>
 
-            {hasDocumentation && (
-              <div id="dokumentasi" className="scroll-mt-32">
-                <h2 className="text-ink">Dokumentasi Kegiatan</h2>
-                <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-border bg-surface-subtle p-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-start gap-3">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
-                      <FolderOpen className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-                    </span>
-                    <div className="space-y-1">
-                      <h3 className="text-base font-bold text-ink">Album Dokumentasi Kegiatan</h3>
-                      <p className="text-sm leading-relaxed text-ink-muted">
-                        Lihat foto dan rekaman kegiatan {event.title} melalui tautan resmi panitia.
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href={event.album_url!}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={buttonClasses('outline', 'lg', 'w-full sm:w-auto sm:shrink-0')}
-                  >
-                    Lihat Dokumentasi Kegiatan
-                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-                    <span className="sr-only">(membuka tab baru)</span>
-                  </a>
-                </div>
-              </div>
-            )}
-
             {event.branches.length > 0 && (
               <div id="cabang" className="scroll-mt-32 space-y-4">
                 <h2 className="text-ink">Cabang Lomba</h2>
@@ -252,6 +223,35 @@ export default async function ProgramKerjaDetailPage({ params }: PageProps) {
               <div id="faq" className="scroll-mt-32 space-y-4">
                 <h2 className="text-ink">Pertanyaan yang Sering Diajukan</h2>
                 <FaqAccordion faqs={event.faqs} />
+              </div>
+            )}
+
+            {hasDocumentation && (
+              <div id="dokumentasi" className="scroll-mt-32">
+                <h2 className="text-ink">Dokumentasi Kegiatan</h2>
+                <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-border bg-surface-subtle p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
+                      <FolderOpen className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="text-base font-bold text-ink">Album Dokumentasi Kegiatan</h3>
+                      <p className="text-sm leading-relaxed text-ink-muted">
+                        Lihat foto dan rekaman kegiatan {event.title} melalui tautan resmi panitia.
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href={event.album_url!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={buttonClasses('outline', 'lg', 'w-full sm:w-auto sm:shrink-0')}
+                  >
+                    Lihat Dokumentasi Kegiatan
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="sr-only">(membuka tab baru)</span>
+                  </a>
+                </div>
               </div>
             )}
           </div>
