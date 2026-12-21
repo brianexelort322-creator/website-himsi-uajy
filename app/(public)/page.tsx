@@ -124,7 +124,7 @@ export default async function HomePage() {
   return (
     <div className="bg-surface">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-maroon text-white">
+      <section className="relative isolate overflow-hidden border-b-[3px] border-gold bg-maroon text-white">
         <HeroSlideshow />
         <HeroTextFx className="relative z-10 mx-auto flex min-h-[520px] max-w-[1280px] items-center px-5 pb-40 pt-8 lg:min-h-[600px] lg:px-8 lg:pb-28 lg:pt-16">
           <div className="w-full space-y-5 lg:max-w-[58%] lg:space-y-7">

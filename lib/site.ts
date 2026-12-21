@@ -14,7 +14,7 @@ export const SITE_DESCRIPTION =
 
 export const OG_IMAGE_PATH = '/og-image.png';
 export const OG_IMAGE_ALT =
-  'Logo HIMSI UAJY dengan tulisan HIMSI UAJY, Himpunan Mahasiswa Sistem Informasi, Kabinet Red Warriors 2026/2027';
+  'Logo HIMSI UAJY dengan tulisan HIMPUNAN MAHASISWA SISTEM INFORMASI di atas foto keluarga besar HIMSI UAJY';
 
 type PageMetadataInput = {
   title: string;
