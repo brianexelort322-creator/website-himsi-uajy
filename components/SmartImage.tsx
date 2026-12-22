@@ -15,6 +15,8 @@ interface SmartImageProps {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** Atur "lazy" untuk gambar yang berada di slide tersembunyi. */
+  loading?: 'eager' | 'lazy';
 }
 
 function isAllowedRemote(src: string): boolean {
@@ -33,6 +35,7 @@ export default function SmartImage({
   className,
   sizes = '(max-width: 768px) 100vw, 50vw',
   priority = false,
+  loading,
 }: SmartImageProps) {
   const initial = src && isAllowedRemote(src) ? src : fallback;
   const [current, setCurrent] = useState(initial);
@@ -54,6 +57,7 @@ export default function SmartImage({
         alt={alt}
         fill
         sizes={sizes}
+        loading={loading}
         preload={priority}
         fetchPriority={priority ? 'high' : undefined}
         className={cn('object-cover', className)}

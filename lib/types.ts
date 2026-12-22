@@ -180,6 +180,8 @@ export interface Member {
   division: DivisionKey;
   batch: string;
   photo_url: string | null;
+  /** Foto non-formal opsional (kolom nullable photo_nonformal_url). */
+  photo_nonformal_url?: string | null;
   instagram_url: string | null;
   sort_order: number;
   is_active: boolean;
