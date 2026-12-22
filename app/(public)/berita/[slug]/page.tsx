@@ -10,7 +10,6 @@ import ShareArticleButton from '@/components/public/ShareArticleButton';
 import { buttonClasses } from '@/components/ui/Button';
 import { getNews, getNewsBySlug } from '@/lib/queries/public';
 import { formatDeadlineDateID } from '@/lib/utils/format';
-import { CARD_TITLE_CLASS } from '@/lib/utils/motion';
 import { createPageMetadata } from '@/lib/site';
 
 export const revalidate = 300;
@@ -165,7 +164,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                       <div className="min-w-0">
                         <span className="text-xs font-semibold text-maroon">{item.category}</span>
                         <h3
-                          className={`line-clamp-2 text-sm font-bold text-ink transition-colors group-hover:text-maroon ${CARD_TITLE_CLASS}`}
+                          className={`line-clamp-2 text-sm font-bold text-ink transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:translate3d(0,0,0)] group-hover:[transform:translate3d(4px,0,0)] group-hover:text-maroon motion-reduce:transition-none motion-reduce:transform-none motion-reduce:group-hover:[transform:none]`}
                         >
                           {item.title}
                         </h3>
