@@ -61,7 +61,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
     <div className="bg-surface">
       <NewsReadingProgress targetId="article-body" />
       <header className="relative isolate overflow-hidden bg-maroon-dark pb-10 text-white">
-        <div className="relative mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-6 pt-8 lg:px-12">
           <nav aria-label="Jejak halaman" className="flex flex-wrap items-center gap-2 text-xs text-white/70">
             <Link href="/" className="inline-flex min-h-11 items-center font-medium hover:text-gold">
               Beranda
@@ -90,18 +90,16 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </header>
 
-      <div className="mx-auto max-w-6xl items-start px-4 py-8 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
-        <article id="article-body" className="min-w-0 space-y-6 lg:col-span-8">
-          <div className="overflow-hidden rounded-2xl border border-border">
-            <SmartImage
-              src={article.cover_url}
-              fallback="/images/workshop-uiux.jpg"
-              alt={article.title}
-              wrapperClassName="aspect-[16/9] w-full"
-              sizes="(max-width: 1024px) 100vw, 768px"
-              priority
-            />
-          </div>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12 lg:px-12 lg:py-12">
+        <article id="article-body" className="min-w-0 space-y-6">
+          <SmartImage
+            src={article.cover_url}
+            fallback="/images/workshop-uiux.jpg"
+            alt={article.title}
+            wrapperClassName="aspect-[16/9] w-full overflow-hidden rounded-2xl"
+            sizes="(max-width: 1024px) 100vw, 820px"
+            priority
+          />
 
           <Reveal>
             <NewsBody body={article.body} />
@@ -131,7 +129,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
           </Reveal>
         </article>
 
-        <aside className="mt-10 space-y-6 lg:col-span-4 lg:mt-0 lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl border border-border bg-white p-5">
             <h2 className="text-base font-bold text-ink">Info Artikel</h2>
             <dl className="mt-3 space-y-3 border-b border-border pb-4 text-sm">
