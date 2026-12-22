@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   title: {
     default: SITE_TITLE,
-    template: '%s — HIMSI UAJY',
+    template: '%s · HIMSI UAJY',
   },
   description: SITE_DESCRIPTION,
   keywords: [
