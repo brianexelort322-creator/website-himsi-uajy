@@ -134,17 +134,17 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
         className={cn(
           'sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-200',
           scrolled
-            ? 'border-border bg-white shadow-[0_8px_24px_-16px_rgba(67,0,0,0.3)]'
-            : 'border-transparent bg-white/95',
+            ? 'border-neutral-100 bg-white shadow-[0_8px_24px_-16px_rgba(67,0,0,0.3)]'
+            : 'border-neutral-100 bg-white/95',
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-5 lg:h-[72px] lg:gap-8 lg:px-8">
           {/* Kiri: logo HIMSI + nama lengkap organisasi */}
           <Link
             href="/"
             onClick={handleLogoClick}
             aria-label="Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta, kembali ke beranda"
-            className="group flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {/* Wrapper logo: sheen sweep + micro tilt saat hover */}
             <span className="relative inline-flex shrink-0 overflow-hidden rounded-xl">
@@ -170,8 +170,8 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
             </span>
           </Link>
 
-          {/* Tengah: 7 tautan desktop, seimbang di tengah header */}
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 lg:flex">
+          {/* Kanan: 7 tautan desktop, rata kanan sejajar konten Hero */}
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-8">
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
@@ -180,7 +180,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'group/nav relative inline-flex min-h-11 items-center rounded-lg px-2 py-2 text-[13px] font-semibold transition-colors duration-200 hover:text-maroon xl:px-3.5 xl:text-sm',
+                    'group/nav relative inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-1.5 py-2 text-[13px] font-semibold transition-colors duration-200 hover:text-maroon xl:px-3 xl:text-sm',
                     active ? 'text-maroon' : 'text-ink-muted',
                   )}
                 >
@@ -188,7 +188,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute bottom-1 left-2 right-2 h-[2px] origin-left rounded-full bg-gold transition-[transform,scale] duration-[250ms] ease-out group-hover/nav:scale-x-100 group-focus-visible/nav:scale-x-100 motion-reduce:transition-none xl:left-3.5 xl:right-3.5',
+                      'absolute bottom-1 left-1.5 right-1.5 h-[2px] origin-left rounded-full bg-gold transition-[transform,scale] duration-[250ms] ease-out group-hover/nav:scale-x-100 group-focus-visible/nav:scale-x-100 motion-reduce:transition-none xl:left-3 xl:right-3',
                       active ? 'scale-x-100' : 'scale-x-0',
                     )}
                   />
@@ -198,7 +198,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
           </nav>
 
           {/* Kanan: menu ponsel (akses pengurus tidak dipajang di header publik) */}
-          <div className="flex items-center justify-end gap-2 lg:justify-self-end">
+          <div className="flex shrink-0 items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
