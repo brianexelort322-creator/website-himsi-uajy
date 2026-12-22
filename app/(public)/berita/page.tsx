@@ -107,26 +107,7 @@ export default async function BeritaPage() {
                       <span aria-hidden="true" className="card-accent" />
                       <Reveal delay={(index % 3) * 100}>
                       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
-                        {item.cover_url && item.cover_url.trim().length > 0 ? (
-                          <SmartImage
-                            src={item.cover_url}
-                            fallback="/images/workshop-uiux.jpg"
-                            alt=""
-                            wrapperClassName="aspect-[16/10] w-full shrink-0 rounded-xl lg:order-last lg:w-64 xl:w-72"
-                            sizes="(max-width: 1024px) 100vw, 288px"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div
-                            aria-hidden="true"
-                            className="flex aspect-[16/10] w-full shrink-0 items-center justify-center rounded-xl bg-maroon-tint lg:order-last lg:w-64 xl:w-72"
-                          >
-                            <span className="font-display text-sm font-extrabold tracking-widest text-maroon/40">
-                              HIMSI
-                            </span>
-                          </div>
-                        )}
-                        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
+                        <div className="flex min-w-0 flex-1 items-start gap-4 sm:gap-6">
                           <span
                             aria-hidden="true"
                             className="font-display text-2xl font-extrabold leading-none tabular-nums text-maroon/25 sm:text-3xl"
@@ -149,14 +130,33 @@ export default async function BeritaPage() {
                               </Link>
                             </h3>
                             <p className="line-clamp-2 text-sm text-ink-muted">{item.excerpt}</p>
+                            <Link
+                              href={`/berita/${item.slug}`}
+                              className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-maroon hover:text-maroon-dark"
+                            >
+                              Baca Artikel
+                            </Link>
                           </div>
-                          <Link
-                            href={`/berita/${item.slug}`}
-                            className="hidden min-h-11 shrink-0 items-center px-1 text-sm font-semibold text-maroon hover:text-maroon-dark sm:inline-flex"
-                          >
-                            Baca Artikel
-                          </Link>
                         </div>
+                        {item.cover_url && item.cover_url.trim().length > 0 ? (
+                          <SmartImage
+                            src={item.cover_url}
+                            fallback="/images/workshop-uiux.jpg"
+                            alt=""
+                            wrapperClassName="order-first aspect-[16/10] w-full shrink-0 rounded-xl lg:order-none lg:w-64 xl:w-72"
+                            sizes="(max-width: 1024px) 100vw, 288px"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            aria-hidden="true"
+                            className="order-first flex aspect-[16/10] w-full shrink-0 items-center justify-center rounded-xl bg-maroon-tint lg:order-none lg:w-64 xl:w-72"
+                          >
+                            <span className="font-display text-sm font-extrabold tracking-widest text-maroon/40">
+                              HIMSI
+                            </span>
+                          </div>
+                        )}
                       </div>
                       </Reveal>
                     </li>
