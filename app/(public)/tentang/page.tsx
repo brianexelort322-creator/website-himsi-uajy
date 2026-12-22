@@ -116,7 +116,7 @@ export default async function TentangPage() {
       </section>
 
       {/* Pita chant resmi HIMSI UAJY */}
-      <ChantBand periodLabel={s.period_label} />
+      <ChantBand />
 
       {/* Bagan struktur organisasi */}
       <section className="border-y border-border bg-surface-subtle">
