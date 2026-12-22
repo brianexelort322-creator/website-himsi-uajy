@@ -12,6 +12,7 @@ import {
 } from '@/lib/site';
 import './globals.css';
 import ScrollToTop from '@/components/ScrollToTop';
+import FloatingMascot from '@/components/FloatingMascot';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -134,6 +135,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-surface text-ink antialiased">
         <ScrollToTop />
         {children}
+        <FloatingMascot />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
