@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink, FolderOpen } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import NewsReadingProgress from '@/components/public/NewsReadingProgress';
 import Reveal from '@/components/public/Reveal';
+import NewsBody from '@/components/public/NewsBody';
 import { buttonClasses } from '@/components/ui/Button';
 import { getNews, getNewsBySlug } from '@/lib/queries/public';
 import { formatDeadlineDateID } from '@/lib/utils/format';
@@ -50,10 +51,6 @@ export default async function BeritaDetailPage({ params }: PageProps) {
     ...sameCategory,
     ...relatedPool.filter((item) => item.category !== article.category),
   ].slice(0, 3);
-  const paragraphs = article.body
-    .split(/\n{2,}/)
-    .map((part) => part.trim())
-    .filter(Boolean);
 
   return (
     <div className="bg-surface">
@@ -103,13 +100,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
           </div>
 
           <Reveal>
-          <div className="space-y-4 text-base leading-relaxed text-ink">
-            {paragraphs.length > 0 ? (
-              paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)
-            ) : (
-              <p className="text-ink-muted">Isi berita belum tersedia.</p>
-            )}
-          </div>
+            <NewsBody body={article.body} />
           </Reveal>
 
           {isExternalUrl(article.album_url) && (

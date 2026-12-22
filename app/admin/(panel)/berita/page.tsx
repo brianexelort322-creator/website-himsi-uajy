@@ -35,7 +35,7 @@ const newsFields: FieldDef[] = [
     hint: 'Tampil paling atas di /berita dengan badge Artikel Utama. Hanya satu artikel yang bisa dipin.',
   },
   { name: 'excerpt', label: 'Ringkasan', type: 'textarea', rows: 2, placeholder: 'Ringkasan yang tampil di daftar berita.' },
-  { name: 'body', label: 'Isi berita', type: 'textarea', rows: 10, required: true, hint: 'Teks biasa. Pisahkan paragraf dengan baris kosong.' },
+  { name: 'body', label: 'Isi berita', type: 'textarea', rows: 10, required: true, toolbar: true, hint: 'Pisahkan paragraf dengan baris kosong.' },
   { name: 'cover_url', label: 'Gambar sampul', type: 'image', folder: 'berita', aspectClass: 'aspect-[16/9]' },
   { name: 'album_url', label: 'Tautan album dokumentasi', type: 'url', placeholder: 'https://drive.google.com/...', hint: 'Opsional.' },
 ];

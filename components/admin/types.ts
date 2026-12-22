@@ -43,4 +43,6 @@ export interface FieldDef {
   aspectClass?: string;
   fallbackPreview?: string;
   rows?: number;
+  /** Tampilkan toolbar format (B, I, List, Subjudul) untuk field textarea. */
+  toolbar?: boolean;
 }

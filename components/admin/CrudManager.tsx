@@ -10,6 +10,7 @@ import { EmptyState } from '@/components/ui/States';
 import { Switch } from '@/components/ui/Switch';
 import { useToast } from '@/components/ui/Toast';
 import ImageUploader from '@/components/admin/ImageUploader';
+import NewsBodyEditor from '@/components/admin/NewsBodyEditor';
 import SmartImage from '@/components/SmartImage';
 import type { ActionResult } from '@/lib/admin/result';
 import type { AdminRow, ColumnDef, FieldDef } from '@/components/admin/types';
@@ -313,6 +314,23 @@ export default function CrudManager({
               {error}
             </p>
           )}
+        </div>
+      );
+    }
+
+    if (field.type === 'textarea' && field.toolbar) {
+      return (
+        <div key={field.name} className={fullClass}>
+          <NewsBodyEditor
+            label={field.label}
+            value={typeof value === 'string' ? value : ''}
+            onChange={(next) => setValue(field.name, next)}
+            hint={field.hint}
+            error={error}
+            placeholder={field.placeholder}
+            rows={field.rows ?? 4}
+            required={field.required}
+          />
         </div>
       );
     }
