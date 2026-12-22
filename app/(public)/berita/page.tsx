@@ -106,36 +106,57 @@ export default async function BeritaPage() {
                     >
                       <span aria-hidden="true" className="card-accent" />
                       <Reveal delay={(index % 3) * 100}>
-                      <div className="grid grid-cols-[auto,minmax(0,1fr)] items-start gap-4 sm:grid-cols-[auto,minmax(0,1fr),auto] sm:items-center sm:gap-6">
-                        <span
-                          aria-hidden="true"
-                          className="font-display text-2xl font-extrabold leading-none tabular-nums text-maroon/25 sm:text-3xl"
-                        >
-                          {String(index + 2).padStart(2, '0')}
-                        </span>
-                        <div className="min-w-0 space-y-2">
-                          <div className="flex flex-wrap items-center gap-2 text-xs">
-                            <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 font-semibold text-maroon">
-                              {item.category}
+                      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
+                        {item.cover_url && item.cover_url.trim().length > 0 ? (
+                          <SmartImage
+                            src={item.cover_url}
+                            fallback="/images/workshop-uiux.jpg"
+                            alt=""
+                            wrapperClassName="aspect-[16/10] w-full shrink-0 rounded-xl lg:order-last lg:w-64 xl:w-72"
+                            sizes="(max-width: 1024px) 100vw, 288px"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            aria-hidden="true"
+                            className="flex aspect-[16/10] w-full shrink-0 items-center justify-center rounded-xl bg-maroon-tint lg:order-last lg:w-64 xl:w-72"
+                          >
+                            <span className="font-display text-sm font-extrabold tracking-widest text-maroon/40">
+                              HIMSI
                             </span>
-                            <span className="tabular-nums text-ink-muted">
-                              {formatDeadlineDateID(item.published_at)}
-                            </span>
-                            <span className="text-ink-muted">oleh {item.author}</span>
                           </div>
-                          <h3 className={`text-lg font-bold text-ink sm:text-xl ${CARD_TITLE_CLASS}`}>
-                            <Link href={`/berita/${item.slug}`} className="text-inherit">
-                              {item.title}
-                            </Link>
-                          </h3>
-                          <p className="line-clamp-2 text-sm text-ink-muted">{item.excerpt}</p>
+                        )}
+                        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
+                          <span
+                            aria-hidden="true"
+                            className="font-display text-2xl font-extrabold leading-none tabular-nums text-maroon/25 sm:text-3xl"
+                          >
+                            {String(index + 2).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0 flex-1 space-y-2">
+                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                              <span className="rounded-md bg-maroon-tint px-2.5 py-0.5 font-semibold text-maroon">
+                                {item.category}
+                              </span>
+                              <span className="tabular-nums text-ink-muted">
+                                {formatDeadlineDateID(item.published_at)}
+                              </span>
+                              <span className="text-ink-muted">oleh {item.author}</span>
+                            </div>
+                            <h3 className={`text-lg font-bold text-ink sm:text-xl ${CARD_TITLE_CLASS}`}>
+                              <Link href={`/berita/${item.slug}`} className="text-inherit">
+                                {item.title}
+                              </Link>
+                            </h3>
+                            <p className="line-clamp-2 text-sm text-ink-muted">{item.excerpt}</p>
+                          </div>
+                          <Link
+                            href={`/berita/${item.slug}`}
+                            className="hidden min-h-11 shrink-0 items-center px-1 text-sm font-semibold text-maroon hover:text-maroon-dark sm:inline-flex"
+                          >
+                            Baca Artikel
+                          </Link>
                         </div>
-                        <Link
-                          href={`/berita/${item.slug}`}
-                          className="hidden min-h-11 items-center px-1 text-sm font-semibold text-maroon hover:text-maroon-dark sm:inline-flex"
-                        >
-                          Baca Artikel
-                        </Link>
                       </div>
                       </Reveal>
                     </li>
