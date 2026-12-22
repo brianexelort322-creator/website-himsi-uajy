@@ -5,7 +5,6 @@ import {
   PlayCircle,
 } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
-import ScrollFadeSection from '@/components/ScrollFadeSection';
 import SmartImage from '@/components/SmartImage';
 import Reveal from '@/components/public/Reveal';
 import { EmptyState } from '@/components/ui/States';
@@ -36,7 +35,7 @@ export default async function BeritaPage() {
         section="Berita"
       />
 
-      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] space-y-12 px-5 py-10 lg:px-8">
+      <section className="mx-auto max-w-[1280px] space-y-12 px-5 py-10 lg:px-8">
         {!featured ? (
           <EmptyState
             title="Belum ada berita"
@@ -245,7 +244,7 @@ export default async function BeritaPage() {
             </div>
           </div>
         )}
-      </ScrollFadeSection>
+      </section>
     </div>
   );
 }

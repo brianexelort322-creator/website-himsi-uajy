@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import ScrollFadeSection from '@/components/ScrollFadeSection';
 
 /**
  * Kepala halaman publik.
@@ -24,7 +23,6 @@ export default function PageHeader({
   const crumbLabel = section ?? title;
 
   return (
-    <ScrollFadeSection>
     <header className="relative isolate overflow-hidden pb-14 text-white lg:pb-16">
       {/* Gradasi dasar maroon + glow emas lembut di sisi kanan */}
       <div
@@ -115,6 +113,5 @@ export default function PageHeader({
         className="absolute inset-x-0 bottom-0 h-[3px] bg-[#F4C430]"
       />
     </header>
-    </ScrollFadeSection>
   );
 }

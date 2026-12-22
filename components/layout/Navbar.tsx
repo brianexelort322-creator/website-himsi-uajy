@@ -75,7 +75,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
 
   useEffect(() => {
     const onScroll = () => {
-      const next = window.scrollY > 40;
+      const next = window.scrollY > 8;
       setScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
@@ -135,20 +135,13 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 w-full transition-[padding] duration-300 ease-out',
+          'sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-200',
           scrolled
-            ? 'pt-3'
-            : 'border-b border-neutral-100 bg-white/95',
+            ? 'border-neutral-100 bg-white shadow-[0_8px_24px_-16px_rgba(67,0,0,0.3)]'
+            : 'border-neutral-100 bg-white/95',
         )}
       >
-        <div
-          className={cn(
-            'mx-auto flex items-center justify-between transition-all duration-300 ease-out',
-            scrolled
-              ? 'h-14 w-[calc(100%-2rem)] max-w-[95vw] gap-5 rounded-full border border-neutral-200/80 bg-white/95 px-5 shadow-lg shadow-black/5 lg:h-16 lg:w-fit lg:max-w-[95vw] lg:gap-6 lg:px-6'
-              : 'h-20 w-full max-w-[1440px] gap-8 px-6 lg:px-12',
-          )}
-        >
+        <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-12">
           {/* Kiri: logo HIMSI + nama lengkap organisasi */}
           <Link
             href="/"
@@ -160,17 +153,14 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
             <span className="relative inline-flex shrink-0 overflow-hidden rounded-xl">
               <HimsiLogo
                 src={logoUrl}
-                className={cn(
-                  'object-contain transition-[transform,rotate,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none',
-                  scrolled ? 'h-9 w-9' : 'h-11 w-11 lg:h-12 lg:w-12',
-                )}
+                className="h-11 w-11 object-contain transition-[transform,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none lg:h-12 lg:w-12"
               />
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-[160%] skew-x-[-20deg] bg-[linear-gradient(105deg,transparent_20%,rgba(255,255,255,0.55)_45%,rgba(247,207,26,0.4)_55%,transparent_80%)] transition-[transform,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[160%] motion-reduce:hidden"
               />
             </span>
-            <span className={cn('min-w-0 flex-col', scrolled ? 'hidden' : 'flex')}>
+            <span className="flex min-w-0 flex-col">
               <span className="hidden whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon [@media(min-width:1024px)_and_(max-width:1279px)]:hidden! sm:inline lg:text-base">
                 Himpunan Mahasiswa Sistem Informasi
               </span>
@@ -184,13 +174,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
           </Link>
 
           {/* Kanan: 7 tautan desktop, rata kanan sejajar konten Hero */}
-          <nav
-            aria-label="Navigasi utama"
-            className={cn(
-              'hidden items-center whitespace-nowrap lg:flex',
-              scrolled ? 'gap-5 lg:gap-6' : 'gap-6 xl:gap-8',
-            )}
-          >
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-8">
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
