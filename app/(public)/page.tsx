@@ -147,16 +147,20 @@ export default async function HomePage() {
               </h1>
 
               <p className="animate-fade-up animate-delay-3 max-w-xl text-base leading-relaxed text-white sm:text-lg">
-                {s.hero_subtitle}
+                {s.hero_subtitle.replace(/UAJY-\s*sekaligus/g, 'UAJY, sekaligus')}
               </p>
 
               <div className="animate-fade-up animate-delay-4 flex flex-wrap items-center gap-3">
-                <Link href="/peluang" className={buttonClasses('gold', 'lg', 'px-6')}>
-                  Jelajahi Pengembangan
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                </Link>
-                <Link href="/program-kerja" className={buttonClasses('outline-light', 'lg', 'px-6')}>
+                <Link href="/program-kerja" className={buttonClasses('gold', 'lg', 'group px-6')}>
                   Lihat Program Kerja
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link href="/tentang" className={buttonClasses('outline-light', 'lg', 'px-6')}>
+                  Kenali HIMSI UAJY
                 </Link>
               </div>
 
