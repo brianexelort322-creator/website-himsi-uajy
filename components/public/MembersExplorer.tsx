@@ -85,27 +85,7 @@ export default function MembersExplorer({ members }: { members: Member[] }) {
               className="group/card flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 hover:border-maroon/40"
             >
               {/* Foto: slider formal → non-formal (bila ada); tanpa auto-slide */}
-              <MemberPhotoSlider member={member}>
-                {/* Bar info hanya tampil pada perangkat dengan hover */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden translate-y-full items-center justify-between gap-2 bg-maroon-dark/90 px-3 py-2.5 text-white transition-[transform,translate] duration-300 ease-out group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 motion-reduce:transition-none [@media(hover:hover)]:flex"
-                >
-                  {member.instagram_url ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
-                      <Camera className="h-4 w-4" strokeWidth={1.9} />
-                      Instagram
-                    </span>
-                  ) : (
-                    <span className="truncate text-xs font-medium text-white/95">
-                      {member.position}
-                    </span>
-                  )}
-                  <span className="shrink-0 rounded bg-gold px-1.5 py-0.5 text-[10px] font-bold text-maroon">
-                    {member.division}
-                  </span>
-                </div>
-              </MemberPhotoSlider>
+              <MemberPhotoSlider member={member} />
 
               <div className="space-y-1 p-4">
                 <div className="flex items-center justify-between gap-2">

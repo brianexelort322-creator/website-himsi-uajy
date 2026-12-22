@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode, type TouchEvent } from 'react';
+import { useRef, useState, type TouchEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import { cn } from '@/lib/utils/cn';
@@ -18,13 +18,7 @@ function isUsablePhoto(src?: string | null): src is string {
  * pengurus punya foto non-formal, mengaktifkan geser (swipe) atau kontrol
  * panah/titik. Tanpa auto-slide.
  */
-export default function MemberPhotoSlider({
-  member,
-  children,
-}: {
-  member: Member;
-  children?: ReactNode;
-}) {
+export default function MemberPhotoSlider({ member }: { member: Member }) {
   const nonformal = isUsablePhoto(member.photo_nonformal_url)
     ? member.photo_nonformal_url
     : null;
@@ -150,7 +144,6 @@ export default function MemberPhotoSlider({
         </>
       )}
 
-      {children}
     </div>
   );
 }
