@@ -92,7 +92,7 @@ export default function MemberPhotoSlider({
               fallback={photoIndex === 0 ? FALLBACK_PHOTO : photos[0]?.src || FALLBACK_PHOTO}
               alt={photo.alt}
               wrapperClassName="absolute inset-0"
-              className="object-cover object-top [filter:saturate(0.75)] transition-[filter] duration-300 ease-out group-hover/card:[filter:none] motion-reduce:transition-none"
+              className="object-cover object-top"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               loading={photoIndex === 0 ? undefined : 'lazy'}
             />
@@ -100,10 +100,10 @@ export default function MemberPhotoSlider({
         ))}
       </div>
 
-      {/* Tint maroon tipis; hover menampilkan warna asli */}
+      {/* Tint maroon tipis; hover menampilkan warna asli (tanpa mix-blend agar hemat compositing) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-maroon/10 mix-blend-multiply transition-opacity duration-300 ease-out group-hover/card:opacity-0 motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-0 bg-maroon/15 transition-opacity duration-300 ease-out group-hover/card:opacity-0 motion-reduce:transition-none"
       />
 
       {hasSlider && (

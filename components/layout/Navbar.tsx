@@ -74,7 +74,10 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const next = window.scrollY > 8;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -154,7 +157,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-[160%] skew-x-[-20deg] bg-[linear-gradient(105deg,transparent_20%,rgba(255,255,255,0.55)_45%,rgba(247,207,26,0.4)_55%,transparent_80%)] transition-[transform,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:translate-x-[160%] motion-reduce:hidden"
+                className="pointer-events-none absolute inset-0 -translate-x-[160%] skew-x-[-20deg] bg-[linear-gradient(105deg,transparent_20%,rgba(255,255,255,0.55)_45%,rgba(247,207,26,0.4)_55%,transparent_80%)] transition-[transform,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[160%] motion-reduce:hidden"
               />
             </span>
             <span className="flex min-w-0 flex-col">

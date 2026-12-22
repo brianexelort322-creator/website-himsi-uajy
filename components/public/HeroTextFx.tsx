@@ -51,14 +51,42 @@ export default function HeroTextFx({
     };
 
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    mq.addEventListener('change', onScroll);
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
+
+    // Listener scroll hanya aktif selama hero terlihat agar tidak ada kerja per frame saat scroll jauh di bawah.
+    let attached = false;
+    const attach = () => {
+      if (attached) return;
+      attached = true;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      mq.addEventListener('change', onScroll);
+    };
+    const detach = () => {
+      if (!attached) return;
+      attached = false;
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       mq.removeEventListener('change', onScroll);
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) attach();
+          else detach();
+        },
+        { rootMargin: '80px 0px' },
+      );
+      observer.observe(section);
+    } else {
+      attach();
+    }
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      detach();
       reset();
     };
   }, []);
