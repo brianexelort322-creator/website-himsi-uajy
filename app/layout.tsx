@@ -8,6 +8,7 @@ import {
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
+  SITE_URL,
 } from '@/lib/site';
 import './globals.css';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -23,6 +24,45 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
   display: 'swap',
 });
+
+const LOGO_URL = `${SITE_URL}/images/logo-himsi-512.png`;
+
+const SOCIAL_URLS = [
+  'https://instagram.com/himsi.uajy',
+  'https://www.tiktok.com/@himsi.uajy?is_from_webapp=1&sender_device=pc',
+  'https://www.linkedin.com/company/himsi-uajy?originalSubdomain=id',
+  'https://youtube.com/@himsiuajy7005',
+  'https://facebook.com/himsi.uajy',
+];
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: 'Himpunan Mahasiswa Sistem Informasi UAJY',
+      url: SITE_URL,
+      inLanguage: 'id-ID',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      alternateName: 'Himpunan Mahasiswa Sistem Informasi UAJY',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: LOGO_URL,
+        width: 512,
+        height: 512,
+      },
+      sameAs: SOCIAL_URLS,
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://himsiuajy.vercel.app'),
@@ -41,7 +81,13 @@ export const metadata: Metadata = {
     'HIMSI',
     'UAJY',
   ],
-  icons: { icon: '/favicon.png' },
+  icons: {
+    icon: [
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
@@ -70,7 +116,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   verification: {
-    google: "XIIOU032-GVO2pLJLbqdoRhA9VMHO_WS8KtBT9oBVVo",
+    google: 'XIIOU032-GVO2pLJLbqdoRhA9VMHO_WS8KtBT9oBVVo',
   },
 };
 
@@ -88,6 +134,10 @@ export default function RootLayout({
       <body className="min-h-screen bg-surface text-ink antialiased">
         <ScrollToTop />
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </body>
     </html>
   );
