@@ -125,7 +125,7 @@ export default async function HomePage() {
     <div className="bg-surface">
       {/* Hero */}
       <section className="relative isolate overflow-hidden border-b-[3px] border-gold bg-maroon text-white">
-        <HeroSlideshow />
+        <HeroSlideshow>
         <HeroTextFx className="relative z-10 mx-auto flex min-h-[520px] max-w-[1280px] items-center px-5 pb-40 pt-8 lg:min-h-[600px] lg:px-8 lg:pb-28 lg:pt-16">
           <div className="w-full space-y-5 lg:max-w-[58%] lg:space-y-7">
               <p className="animate-fade-up animate-delay-1 inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[11px] font-bold text-status-urgent-ink sm:text-xs">
@@ -183,6 +183,7 @@ export default async function HomePage() {
               )}
           </div>
         </HeroTextFx>
+        </HeroSlideshow>
       </section>
 
       {/* Spanduk Open Recruitment (hanya bila sakelar admin aktif) */}

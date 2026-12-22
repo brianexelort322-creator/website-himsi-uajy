@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Pause, Play } from 'lucide-react';
+import { Eye, EyeOff, Pause, Play } from 'lucide-react';
 
 interface HeroSlide {
   src: string;
@@ -35,7 +35,7 @@ const HERO_SLIDES: HeroSlide[] = [
 
 const SLIDE_DURATION_MS = 5500;
 
-export default function HeroSlideshow() {
+export default function HeroSlideshow({ children }: { children?: React.ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const remainingRef = useRef(SLIDE_DURATION_MS);
@@ -43,6 +43,7 @@ export default function HeroSlideshow() {
   const [userPaused, setUserPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [runId, setRunId] = useState(0);
+  const [hideHeroContent, setHideHeroContent] = useState(false);
 
   // Slideshow hanya berhenti lewat tombol jeda pengguna, bukan saat kursor di atas foto.
   const paused = userPaused;
@@ -154,7 +155,7 @@ export default function HeroSlideshow() {
   };
 
   return (
-    <div ref={rootRef} className="absolute inset-0 overflow-hidden [contain:paint]">
+    <div ref={rootRef} className="relative overflow-hidden [contain:paint]">
       {/* Lapisan belakang: foto + overlay maroon, bergerak 0.35x kecepatan scroll */}
       <div
         ref={bgRef}
@@ -186,7 +187,21 @@ export default function HeroSlideshow() {
         </div>
 
         {/* Overlay gradien maroon: pekat di kiri, terbuka di kanan */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(67,0,0,0.80)_0%,rgba(99,0,0,0.68)_60%,rgba(67,0,0,0.78)_100%)] lg:bg-[linear-gradient(90deg,rgba(67,0,0,0.92)_0%,rgba(99,0,0,0.82)_34%,rgba(99,0,0,0.72)_55%,rgba(99,0,0,0.45)_100%)]" />
+        <div
+          className={`absolute inset-0 bg-[linear-gradient(180deg,rgba(67,0,0,0.80)_0%,rgba(99,0,0,0.68)_60%,rgba(67,0,0,0.78)_100%)] transition-opacity duration-300 motion-reduce:transition-none lg:bg-[linear-gradient(90deg,rgba(67,0,0,0.92)_0%,rgba(99,0,0,0.82)_34%,rgba(99,0,0,0.72)_55%,rgba(99,0,0,0.45)_100%)] ${
+            hideHeroContent ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+      </div>
+
+      {/* Teks hero: disembunyikan saat mode foto penuh aktif */}
+      <div
+        aria-hidden={hideHeroContent || undefined}
+        className={`relative h-full transition-opacity duration-300 motion-reduce:transition-none ${
+          hideHeroContent ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
+        {children}
       </div>
 
       {/* Indikator, kontrol jeda, dan keterangan */}
@@ -239,6 +254,25 @@ export default function HeroSlideshow() {
               )}
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => setHideHeroContent((value) => !value)}
+            aria-label={
+              hideHeroContent ? 'Tampilkan kembali teks hero' : 'Tampilkan foto penuh'
+            }
+            aria-pressed={hideHeroContent}
+            title={
+              hideHeroContent ? 'Tampilkan kembali teks hero' : 'Tampilkan foto penuh'
+            }
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-maroon-dark/80 text-white transition-colors hover:bg-maroon-dark"
+          >
+            {hideHeroContent ? (
+              <Eye className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <EyeOff className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            )}
+          </button>
 
           <p className="ml-auto hidden max-w-[45%] truncate rounded-full bg-maroon-dark/80 px-3 py-1.5 text-xs text-white/90 md:block">
             {HERO_SLIDES[active]?.caption}
