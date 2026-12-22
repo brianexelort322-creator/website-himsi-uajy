@@ -90,7 +90,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
+      <div className="mx-auto max-w-6xl items-start px-4 py-8 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
         <article id="article-body" className="min-w-0 space-y-6 lg:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-border">
             <SmartImage
@@ -143,7 +143,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
               ))}
             </dl>
             <div className="pt-4">
-              <ShareArticleButton title={article.title} />
+              <ShareArticleButton />
             </div>
           </div>
 
@@ -161,7 +161,7 @@ export default async function BeritaDetailPage({ params }: PageProps) {
                         src={item.cover_url}
                         fallback="/images/workshop-uiux.jpg"
                         alt=""
-                        wrapperClassName="h-16 w-20 shrink-0 rounded-lg"
+                        wrapperClassName="aspect-[16/10] w-20 shrink-0 rounded-lg"
                         sizes="80px"
                       />
                       <div className="min-w-0">
