@@ -30,41 +30,57 @@ export function renderInline(text: string): ReactNode[] {
 
 const SUBHEADING_CLASS = 'mt-8 mb-2 text-lg font-semibold text-neutral-900 first:mt-0';
 const LIST_ITEM_PATTERN = /^[-*]\s+/;
+const BOLD_SUBHEADING_PATTERN = /^\*\*([^*\n]{1,80})\*\*$/;
 
-function Block({ block }: { block: string }) {
+type Item = { kind: 'p'; text: string } | { kind: 'h3'; text: string } | { kind: 'ul'; items: string[] };
+
+/** Pecah satu blok (antar baris kosong) menjadi paragraf, subjudul, dan daftar. */
+function parseBlock(block: string): Item[] {
   const lines = block.split('\n');
-  const nonEmpty = lines.filter((line) => line.trim().length > 0);
+  const items: Item[] = [];
+  let paragraph: string[] = [];
+  let list: string[] = [];
 
-  if (nonEmpty.length > 0 && nonEmpty.every((line) => LIST_ITEM_PATTERN.test(line.trim()))) {
-    return (
-      <ul className="list-disc space-y-1.5 pl-5">
-        {nonEmpty.map((line, index) => (
-          <li key={index}>{renderInline(line.trim().replace(LIST_ITEM_PATTERN, ''))}</li>
-        ))}
-      </ul>
-    );
+  const flushParagraph = () => {
+    if (paragraph.length === 0) return;
+    items.push({ kind: 'p', text: paragraph.join('\n') });
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (list.length === 0) return;
+    items.push({ kind: 'ul', items: list });
+    list = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList();
+      flushParagraph();
+      continue;
+    }
+    if (LIST_ITEM_PATTERN.test(line)) {
+      flushParagraph();
+      list.push(line.replace(LIST_ITEM_PATTERN, ''));
+      continue;
+    }
+    flushList();
+    if (line.startsWith('## ')) {
+      flushParagraph();
+      items.push({ kind: 'h3', text: line.slice(3).trim() });
+      continue;
+    }
+    const bold = BOLD_SUBHEADING_PATTERN.exec(line);
+    if (bold && line.length <= 90) {
+      flushParagraph();
+      items.push({ kind: 'h3', text: bold[1] ?? '' });
+      continue;
+    }
+    paragraph.push(line);
   }
-
-  const firstLine = nonEmpty[0] ?? '';
-  const first = firstLine.trim();
-  if (first.startsWith('## ')) {
-    const heading = first.slice(3).trim();
-    const rest = lines.slice(lines.indexOf(firstLine) + 1).join('\n').trim();
-    return (
-      <>
-        <h3 className={SUBHEADING_CLASS}>{renderInline(heading)}</h3>
-        {rest && <p className="whitespace-pre-line">{renderInline(rest)}</p>}
-      </>
-    );
-  }
-
-  // Baris pendek yang seluruhnya di-bold dianggap subjudul.
-  const boldSubheading = /^\*\*([^*\n]{1,80})\*\*$/.exec(block.trim());
-  if (boldSubheading && !block.includes('\n')) {
-    return <h3 className={SUBHEADING_CLASS}>{boldSubheading[1]}</h3>;
-  }
-
-  return <p className="whitespace-pre-line">{renderInline(block)}</p>;
+  flushList();
+  flushParagraph();
+  return items;
 }
 
 export default function NewsBody({ body }: { body: string }) {
@@ -79,9 +95,32 @@ export default function NewsBody({ body }: { body: string }) {
 
   return (
     <div className="space-y-5 text-[15.5px] leading-[1.8] text-neutral-700 md:text-base">
-      {blocks.map((block, index) => (
-        <Block key={index} block={block} />
-      ))}
+      {blocks.map((block, blockIndex) =>
+        parseBlock(block).map((item, index) => {
+          const key = `${blockIndex}-${index}`;
+          if (item.kind === 'h3') {
+            return (
+              <h3 key={key} className={SUBHEADING_CLASS}>
+                {renderInline(item.text)}
+              </h3>
+            );
+          }
+          if (item.kind === 'ul') {
+            return (
+              <ul key={key} className="list-disc space-y-1.5 pl-5">
+                {item.items.map((line, i) => (
+                  <li key={i}>{renderInline(line)}</li>
+                ))}
+              </ul>
+            );
+          }
+          return (
+            <p key={key} className="whitespace-pre-line">
+              {renderInline(item.text)}
+            </p>
+          );
+        }),
+      )}
     </div>
   );
 }

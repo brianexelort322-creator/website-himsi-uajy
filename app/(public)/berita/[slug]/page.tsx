@@ -6,6 +6,7 @@ import SmartImage from '@/components/SmartImage';
 import NewsReadingProgress from '@/components/public/NewsReadingProgress';
 import Reveal from '@/components/public/Reveal';
 import NewsBody from '@/components/public/NewsBody';
+import ShareArticleButton from '@/components/public/ShareArticleButton';
 import { buttonClasses } from '@/components/ui/Button';
 import { getNews, getNewsBySlug } from '@/lib/queries/public';
 import { formatDeadlineDateID } from '@/lib/utils/format';
@@ -45,18 +46,22 @@ export default async function BeritaDetailPage({ params }: PageProps) {
   const [article, allNews] = await Promise.all([getNewsBySlug(slug), getNews()]);
   if (!article) notFound();
 
-  const relatedPool = allNews.filter((item) => item.id !== article.id);
-  const sameCategory = relatedPool.filter((item) => item.category === article.category);
-  const related = [
-    ...sameCategory,
-    ...relatedPool.filter((item) => item.category !== article.category),
-  ].slice(0, 3);
+  const others = allNews
+    .filter((item) => item.id !== article.id)
+    .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
+  const otherNews = others.slice(0, 3);
+
+  const infoRows: { label: string; value: string }[] = [
+    { label: 'Kategori', value: article.category },
+    { label: 'Tanggal', value: formatDeadlineDateID(article.published_at) },
+    { label: 'Penulis', value: article.author || 'HIMSI UAJY' },
+  ];
 
   return (
     <div className="bg-surface">
       <NewsReadingProgress targetId="article-body" />
       <header className="relative isolate overflow-hidden bg-maroon-dark pb-10 text-white">
-        <div className="relative mx-auto max-w-[1280px] px-5 pt-8 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
           <nav aria-label="Jejak halaman" className="flex flex-wrap items-center gap-2 text-xs text-white/70">
             <Link href="/" className="inline-flex min-h-11 items-center font-medium hover:text-gold">
               Beranda
@@ -85,16 +90,15 @@ export default async function BeritaDetailPage({ params }: PageProps) {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </header>
 
-      <div className="mx-auto max-w-[1280px] px-5 py-8 lg:px-8 lg:py-12">
-        <article id="article-body" className="mx-auto max-w-[72ch] space-y-6">
-
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
+        <article id="article-body" className="min-w-0 space-y-6 lg:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-border">
             <SmartImage
               src={article.cover_url}
               fallback="/images/workshop-uiux.jpg"
               alt={article.title}
-              wrapperClassName="aspect-video w-full"
-              sizes="(max-width: 768px) 100vw, 720px"
+              wrapperClassName="aspect-[16/9] w-full"
+              sizes="(max-width: 1024px) 100vw, 768px"
               priority
             />
           </div>
@@ -127,48 +131,64 @@ export default async function BeritaDetailPage({ params }: PageProps) {
           </Reveal>
         </article>
 
-        {related.length > 0 && (
-          <div
-            className={`mx-auto mt-12 space-y-4 border-t border-border pt-8 ${
-              related.length >= 3 ? 'max-w-5xl' : 'max-w-3xl'
-            }`}
-          >
-            <Reveal>
-            <h2 className="text-xl font-bold text-ink">Artikel Terkait</h2>
-            </Reveal>
-            <div
-              className={`grid grid-cols-1 gap-4 ${
-                related.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'
-              }`}
-            >
-              {related.map((item, index) => (
-                <Reveal key={item.id} delay={(index % 3) * 100} className="h-full">
-                <Link
-                  href={`/berita/${item.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors hover:border-maroon/40"
-                >
-                  <SmartImage
-                    src={item.cover_url}
-                    fallback="/images/workshop-uiux.jpg"
-                    alt=""
-                    wrapperClassName="aspect-video w-full"
-                    sizes="(max-width: 640px) 100vw, 320px"
-                  />
-                  <div className="flex flex-1 flex-col gap-1.5 p-4">
-                    <span className="text-xs font-semibold text-maroon">{item.category}</span>
-                    <h3 className={`line-clamp-2 text-sm font-bold text-ink ${CARD_TITLE_CLASS}`}>
-                      {item.title}
-                    </h3>
-                    <div className="mt-auto pt-1 text-xs tabular-nums text-ink-muted">
-                      {formatDeadlineDateID(item.published_at)}
-                    </div>
-                  </div>
-                </Link>
-                </Reveal>
+        <aside className="mt-10 space-y-6 lg:col-span-4 lg:mt-0 lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-2xl border border-border bg-white p-5">
+            <h2 className="text-base font-bold text-ink">Info Artikel</h2>
+            <dl className="mt-3 space-y-3 border-b border-border pb-4 text-sm">
+              {infoRows.map((row) => (
+                <div key={row.label} className="flex items-start justify-between gap-4">
+                  <dt className="text-ink-muted">{row.label}</dt>
+                  <dd className="text-right font-semibold text-ink">{row.value}</dd>
+                </div>
               ))}
+            </dl>
+            <div className="pt-4">
+              <ShareArticleButton title={article.title} />
             </div>
           </div>
-        )}
+
+          {otherNews.length > 0 && (
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-bold text-ink">Berita Lainnya</h2>
+              <ul className="mt-3 divide-y divide-border">
+                {otherNews.map((item) => (
+                  <li key={item.id} className="py-3 first:pt-0 last:pb-0">
+                    <Link
+                      href={`/berita/${item.slug}`}
+                      className="group flex items-start gap-3"
+                    >
+                      <SmartImage
+                        src={item.cover_url}
+                        fallback="/images/workshop-uiux.jpg"
+                        alt=""
+                        wrapperClassName="h-16 w-20 shrink-0 rounded-lg"
+                        sizes="80px"
+                      />
+                      <div className="min-w-0">
+                        <span className="text-xs font-semibold text-maroon">{item.category}</span>
+                        <h3
+                          className={`line-clamp-2 text-sm font-bold text-ink transition-colors group-hover:text-maroon ${CARD_TITLE_CLASS}`}
+                        >
+                          {item.title}
+                        </h3>
+                        <div className="mt-1 text-xs tabular-nums text-ink-muted">
+                          {formatDeadlineDateID(item.published_at)}
+                        </div>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/berita"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-dark"
+              >
+                Lihat semua berita
+                <ArrowLeft className="h-4 w-4 rotate-180" strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+        </aside>
       </div>
     </div>
   );
