@@ -47,7 +47,7 @@ export default async function Page() {
   const { rows, error } = await fetchAdminRows('opportunities', ['pinned', false], ['deadline', true]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <CrudManager
         title="Pengembangan"
         description="Kelola informasi lomba, magang, dan open recruitment. Status pengembangan dihitung otomatis dari tenggat."

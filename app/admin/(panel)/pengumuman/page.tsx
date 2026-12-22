@@ -28,7 +28,7 @@ export default async function Page() {
   const { rows, error } = await fetchAdminRows('announcements', ['pinned', false], ['published_at', false]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <CrudManager
         title="Pengumuman"
         description="Kelola pengumuman yang tampil di beranda. Pengumuman tersemat muncul paling atas."

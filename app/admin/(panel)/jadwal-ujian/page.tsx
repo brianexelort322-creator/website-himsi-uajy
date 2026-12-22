@@ -74,7 +74,7 @@ export default async function Page() {
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-10">
       <CrudManager
         title="Jadwal Ujian"
         description="Kelola jadwal UTS/UAS yang tampil di halaman Akademik. Tambah manual per baris atau impor banyak sekaligus lewat CSV."

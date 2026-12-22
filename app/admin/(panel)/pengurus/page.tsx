@@ -39,7 +39,7 @@ export default async function Page() {
   const { rows, error } = await fetchAdminRows('members', ['division', true], ['sort_order', true]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <CrudManager
         title="Pengurus"
         description="Kelola daftar pengurus per divisi yang tampil di halaman Tentang."

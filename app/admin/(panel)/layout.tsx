@@ -19,13 +19,15 @@ export default async function AdminPanelLayout({
 
   return (
     <ToastProvider>
-      <div className="flex min-h-screen bg-surface-subtle">
+      <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-surface-subtle lg:flex-row">
         <AdminSidebar
           role={profile.role}
           fullName={profile.fullName}
           signOut={signOutAction}
         />
-        <div className="min-w-0 flex-1">{children}</div>
+        <main className="min-w-0 w-full flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8">
+          {children}
+        </main>
       </div>
     </ToastProvider>
   );

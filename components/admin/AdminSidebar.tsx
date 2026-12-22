@@ -160,7 +160,7 @@ export default function AdminSidebar({ role, fullName, signOut }: AdminSidebarPr
   return (
     <>
       {/* Bilah atas ponsel */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-white px-4 lg:hidden">
+      <div className="sticky top-0 z-40 flex h-14 w-full shrink-0 items-center justify-between border-b border-border bg-white px-4 lg:hidden">
         <div className="flex items-center gap-2">
           <HimsiLogo className="h-8 w-8" />
           <span className="text-sm font-bold text-maroon">Panel Admin HIMSI</span>

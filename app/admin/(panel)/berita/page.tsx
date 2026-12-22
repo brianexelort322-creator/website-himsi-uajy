@@ -70,7 +70,7 @@ export default async function Page() {
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-10">
       <CrudManager
         title="Berita"
         description="Kelola berita dan rilis pers HIMSI UAJY. Berita tayang tampil di halaman Berita dan beranda."

@@ -389,9 +389,9 @@ export default function CrudManager({
   const deleteLabel = deleteTarget ? String(deleteTarget[labelKey] ?? 'data ini') : '';
 
   return (
-    <section aria-labelledby={`judul-${title.replace(/\s+/g, '-').toLowerCase()}`} className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
+    <section aria-labelledby={`judul-${title.replace(/\s+/g, '-').toLowerCase()}`} className="min-w-0 space-y-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <Heading
             id={`judul-${title.replace(/\s+/g, '-').toLowerCase()}`}
             className={cn(

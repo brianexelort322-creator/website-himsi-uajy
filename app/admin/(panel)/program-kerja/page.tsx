@@ -145,7 +145,7 @@ export default async function Page() {
     null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl">
       <CrudManager
         title="Program Kerja"
         description="Kelola program kerja, cabang lomba, linimasa, dan FAQ. Setiap program tampil di halaman Program Kerja."

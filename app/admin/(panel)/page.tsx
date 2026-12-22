@@ -86,9 +86,9 @@ export default async function Page() {
   const anyFailed = countModules.some((mod) => counts[mod] === null || counts[mod] === undefined);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-tight text-ink">Ringkasan</h1>
           <p className="mt-1 text-sm text-ink-muted">
             Halo, <span className="font-semibold text-ink">{profile.fullName}</span> · {ROLE_LABEL[profile.role]}.
@@ -121,7 +121,7 @@ export default async function Page() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {modules.map((mod) => {
           const Icon = MODULE_ICON[mod];
           const count = counts[mod];
