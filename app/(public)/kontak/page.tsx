@@ -9,6 +9,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
+import ScrollFadeSection from '@/components/ScrollFadeSection';
 import CopyButton from '@/components/public/CopyButton';
 import Reveal from '@/components/public/Reveal';
 import SocialIcon from '@/components/ui/SocialIcon';
@@ -84,7 +85,7 @@ export default async function KontakPage() {
         section="Kontak"
       />
 
-      <section className="mx-auto max-w-[1280px] px-5 pb-10 pt-12 lg:px-8 lg:pt-16">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 pb-10 pt-12 lg:px-8 lg:pt-16">
         {/* 1. Card terpadu: kontak resmi (kiri) & media sosial (kanan) */}
         <Reveal>
           <div className="overflow-hidden rounded-2xl border border-border bg-white">
@@ -411,7 +412,7 @@ export default async function KontakPage() {
             )}
           </section>
         </Reveal>
-      </section>
+      </ScrollFadeSection>
     </div>
   );
 }

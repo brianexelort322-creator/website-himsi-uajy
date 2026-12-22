@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import AcademicExplorer from '@/components/public/AcademicExplorer';
 import PageHeader from '@/components/public/PageHeader';
+import ScrollFadeSection from '@/components/ScrollFadeSection';
 import Reveal from '@/components/public/Reveal';
 import { getExamSchedules, getImportantLinks } from '@/lib/queries/public';
 import { createPageMetadata } from '@/lib/site';
@@ -25,7 +26,7 @@ export default async function AkademikPage() {
         section="Akademik"
       />
 
-      <section className="mx-auto max-w-[1280px] space-y-10 px-5 py-10 lg:px-8">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] space-y-10 px-5 py-10 lg:px-8">
         <AcademicExplorer exams={exams} />
 
         {links.length > 0 && (
@@ -73,7 +74,7 @@ export default async function AkademikPage() {
             </div>
           </div>
         )}
-      </section>
+      </ScrollFadeSection>
     </div>
   );
 }

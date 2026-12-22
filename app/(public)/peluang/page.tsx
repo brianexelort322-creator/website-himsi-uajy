@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
+import ScrollFadeSection from '@/components/ScrollFadeSection';
 import OpportunitiesExplorer from '@/components/public/OpportunitiesExplorer';
 import { buttonClasses } from '@/components/ui/Button';
 import { getOpportunities, getSiteSettings } from '@/lib/queries/public';
@@ -35,9 +36,9 @@ export default async function PeluangPage() {
         )}
       </PageHeader>
 
-      <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8">
         <OpportunitiesExplorer opportunities={opportunities} />
-      </section>
+      </ScrollFadeSection>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import PageHeader from '@/components/public/PageHeader';
+import ScrollFadeSection from '@/components/ScrollFadeSection';
 import ProgramsExplorer from '@/components/public/ProgramsExplorer';
 import { getEvents } from '@/lib/queries/public';
 import { createPageMetadata } from '@/lib/site';
@@ -23,9 +24,9 @@ export default async function ProgramKerjaPage() {
         section="Program Kerja"
       />
 
-      <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8">
         <ProgramsExplorer events={events} />
-      </section>
+      </ScrollFadeSection>
     </div>
   );
 }

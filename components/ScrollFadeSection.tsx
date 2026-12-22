@@ -1,24 +1,28 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ElementType, type ReactNode } from 'react';
 
 const MIN_OPACITY = 0.25;
+/** Fraksi tinggi viewport: fade baru mulai setelah tepi atas section melewati batas ini. */
+const START_RATIO = 0.08;
 
 /**
- * Bungkus satu blok/section halaman publik agar opacity-nya turun bertahap
- * (1 -> 0.25) saat blok mulai keluar lewat atas layar, lalu kembali ke 1 saat
+ * Bungkus satu section konten halaman publik agar opacity-nya turun bertahap
+ * (1 -> 0.25) setelah section melewati tepi atas layar, lalu kembali ke 1 saat
  * scroll ke atas. Hanya mengubah style.opacity langsung lewat requestAnimationFrame
  * (tanpa setState), dengan listener scroll { passive: true } yang hanya aktif
- * saat blok terlihat. Nonaktif saat prefers-reduced-motion.
+ * saat section terlihat. Nonaktif saat prefers-reduced-motion.
  */
 export default function ScrollFadeSection({
   children,
   className,
+  as: Tag = 'div',
 }: {
   children: ReactNode;
   className?: string;
+  as?: ElementType;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -38,11 +42,13 @@ export default function ScrollFadeSection({
         return;
       }
       const rect = el.getBoundingClientRect();
-      const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
-      if (progress <= 0) {
+      const start = window.innerHeight * START_RATIO;
+      const passed = -rect.top - start;
+      if (passed <= 0) {
         reset();
         return;
       }
+      const progress = Math.min(passed / Math.max(rect.height - start, 1), 1);
       el.style.opacity = String(1 - (1 - MIN_OPACITY) * progress);
     };
 
@@ -52,7 +58,7 @@ export default function ScrollFadeSection({
 
     update();
 
-    // Listener scroll hanya aktif selama blok terlihat agar tidak ada kerja per frame saat scroll jauh di bawah.
+    // Listener scroll hanya aktif selama section terlihat agar tidak ada kerja per frame saat scroll jauh di bawah.
     let attached = false;
     const attach = () => {
       if (attached) return;
@@ -60,6 +66,8 @@ export default function ScrollFadeSection({
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
       mq.addEventListener('change', onScroll);
+      // Hitung ulang saat section kembali terlihat tanpa menunggu event scroll berikutnya.
+      onScroll();
     };
     const detach = () => {
       if (!attached) return;
@@ -92,8 +100,8 @@ export default function ScrollFadeSection({
   }, []);
 
   return (
-    <div ref={ref} className={className} style={{ willChange: 'opacity' }}>
+    <Tag ref={ref} className={className}>
       {children}
-    </div>
+    </Tag>
   );
 }

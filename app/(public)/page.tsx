@@ -14,6 +14,7 @@ import SmartImage from '@/components/SmartImage';
 import HeroSlideshow from '@/components/public/HeroSlideshow';
 import HeroTextFx from '@/components/public/HeroTextFx';
 import Reveal from '@/components/public/Reveal';
+import ScrollFadeSection from '@/components/ScrollFadeSection';
 import { buttonClasses } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
 import { EventStatusBadge, OpportunityStatusBadge } from '@/components/ui/StatusBadge';
@@ -187,7 +188,7 @@ export default async function HomePage() {
 
       {/* Spanduk Open Recruitment (hanya bila sakelar admin aktif) */}
       {s.show_oprec_banner && s.oprec_title && (
-        <section className="mx-auto max-w-[1280px] px-5 pt-14 lg:px-8 lg:pt-20">
+        <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 pt-14 lg:px-8 lg:pt-20">
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl bg-maroon-dark p-6 text-white sm:p-8">
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gold/90" />
@@ -229,12 +230,12 @@ export default async function HomePage() {
               </div>
             </div>
           </Reveal>
-        </section>
+        </ScrollFadeSection>
       )}
 
       {/* Pengumuman tersemat */}
       {pinned && (
-        <section>
+        <ScrollFadeSection as="section">
           <Reveal className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -331,12 +332,12 @@ export default async function HomePage() {
             )}
           </div>
           </Reveal>
-        </section>
+        </ScrollFadeSection>
       )}
 
       {/* Tenggat terdekat */}
       {spotlight && (
-        <section className="border-y border-border bg-surface-subtle">
+        <ScrollFadeSection as="section" className="border-y border-border bg-surface-subtle">
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
             <Reveal>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -451,12 +452,12 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-        </section>
+        </ScrollFadeSection>
       )}
 
       {/* Program kerja & event unggulan */}
       {mainEvent && (
-        <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
+        <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
           <Reveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -589,12 +590,12 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-        </section>
+        </ScrollFadeSection>
       )}
 
       {/* Berita terbaru */}
       {latestNews.length > 0 && (
-        <section className="border-t border-border bg-surface-subtle">
+        <ScrollFadeSection as="section" className="border-t border-border bg-surface-subtle">
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
             <Reveal>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -664,16 +665,16 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-        </section>
+        </ScrollFadeSection>
       )}
 
       {!hasContent && (
-        <section className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8">
+        <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8">
           <EmptyState
             title="Konten beranda sedang disiapkan"
             description="Pengurus HIMSI UAJY belum menayangkan pengumuman, info pengembangan, program kerja, atau berita. Silakan kembali lagi nanti."
           />
-        </section>
+        </ScrollFadeSection>
       )}
     </div>
   );

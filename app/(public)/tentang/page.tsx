@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Award, Compass, Layers, Target } from 'lucide-react';
 import PageHeader from '@/components/public/PageHeader';
+import ScrollFadeSection from '@/components/ScrollFadeSection';
 import ChantBand from '@/components/public/ChantBand';
 import MembersExplorer from '@/components/public/MembersExplorer';
 import Reveal from '@/components/public/Reveal';
@@ -50,7 +51,7 @@ export default async function TentangPage() {
       />
 
       {/* Identitas lembaga */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-8 lg:pt-12">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-8 lg:pt-12">
         <Reveal className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
           <div className="flex shrink-0 items-center gap-4">
             <Image
@@ -75,10 +76,10 @@ export default async function TentangPage() {
             Fakultas Teknologi Industri, Universitas Atma Jaya Yogyakarta.
           </p>
         </Reveal>
-      </section>
+      </ScrollFadeSection>
 
       {/* Visi, misi, dan filosofi */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 py-10 lg:px-8 lg:py-14">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Reveal className="space-y-4 rounded-2xl border border-border border-t-4 border-t-gold bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-maroon-tint text-maroon">
@@ -113,13 +114,13 @@ export default async function TentangPage() {
             <p className="max-w-4xl text-sm text-ink-muted sm:text-base">{philosophyText}</p>
           </div>
         </Reveal>
-      </section>
+      </ScrollFadeSection>
 
       {/* Pita chant resmi HIMSI UAJY */}
       <ChantBand periodLabel={s.period_label} />
 
       {/* Bagan struktur organisasi */}
-      <section className="border-y border-border bg-surface-subtle">
+      <ScrollFadeSection as="section" className="border-y border-border bg-surface-subtle">
         <Reveal className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
           <div className="mb-8 max-w-2xl">
             <h2 className="text-ink">Struktur Organisasi {s.period_label}</h2>
@@ -181,12 +182,12 @@ export default async function TentangPage() {
             </div>
           </div>
         </Reveal>
-      </section>
+      </ScrollFadeSection>
 
       {/* Daftar pengurus per divisi */}
-      <section className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
+      <ScrollFadeSection as="section" className="mx-auto max-w-[1280px] px-5 py-12 lg:px-8 lg:py-16">
         <MembersExplorer members={members} />
-      </section>
+      </ScrollFadeSection>
     </div>
   );
 }
