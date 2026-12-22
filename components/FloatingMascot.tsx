@@ -5,13 +5,11 @@ import { usePathname } from 'next/navigation';
 
 /**
  * Maskot Elang Jawa mengambang di pojok kanan bawah.
- * Berfungsi sebagai tombol kembali ke atas. Tersembunyi di /admin
- * dan saat posisi scroll masih di bagian paling atas.
+ * Berfungsi sebagai tombol kembali ke atas. Tersembunyi di /admin.
  */
 export default function FloatingMascot() {
   const pathname = usePathname();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -20,13 +18,6 @@ export default function FloatingMascot() {
     update();
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 200);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -41,20 +32,16 @@ export default function FloatingMascot() {
 
   if (pathname?.startsWith('/admin')) return null;
 
-  const shown = visible && !pathname?.startsWith('/admin');
-
   return (
     <button
       type="button"
       aria-label="Kembali ke atas"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className={`fixed bottom-5 right-5 z-40 rounded-full transition-[opacity,transform] duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon ${
-        shown ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
-      }`}
+      className="fixed bottom-5 right-5 z-40 rounded-full transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
     >
       <video
         ref={videoRef}
-        src="/videos/maskot_elang.mp4"
+        src="/videos/maskot_elang2.mp4"
         autoPlay={!reducedMotion}
         loop
         muted
@@ -63,7 +50,7 @@ export default function FloatingMascot() {
         disablePictureInPicture
         aria-hidden="true"
         tabIndex={-1}
-        className="h-16 w-16 object-contain mix-blend-multiply sm:h-20 sm:w-20 md:h-24 md:w-24"
+        className="h-20 w-20 object-contain mix-blend-multiply sm:h-24 sm:w-24 md:h-28 md:w-28"
       />
     </button>
   );
