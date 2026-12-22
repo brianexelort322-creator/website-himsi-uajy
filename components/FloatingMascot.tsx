@@ -21,8 +21,7 @@ export default function FloatingMascot() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/maskot_elang2.webp"
-        alt=""
+        src="/images/maskot_elang_final.webp"        alt=""
         width={160}
         height={160}
         aria-hidden="true"
