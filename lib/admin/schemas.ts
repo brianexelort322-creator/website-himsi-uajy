@@ -308,6 +308,7 @@ export const memberSchema = z.object({
   division: enumField(DIVISION_KEYS, 'Divisi'),
   batch: optionalText(40),
   photo_url: imageField,
+  photo_nonformal_url: imageField,
   instagram_url: optionalUrlField,
   sort_order: intField('Urutan', 0, 999),
   is_active: boolField,

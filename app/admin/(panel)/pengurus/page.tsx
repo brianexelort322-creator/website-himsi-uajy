@@ -7,6 +7,7 @@ import { deleteMember, saveMember } from './actions';
 
 const columns: ColumnDef[] = [
   { key: 'photo_url', label: 'Foto', type: 'image' },
+  { key: 'photo_nonformal_url', label: 'Foto non-formal', type: 'image' },
   { key: 'name', label: 'Nama' },
   { key: 'position', label: 'Jabatan' },
   { key: 'division', label: 'Divisi', type: 'badge' },
@@ -31,6 +32,7 @@ const fields: FieldDef[] = [
   { name: 'instagram_url', label: 'Tautan Instagram', type: 'url', placeholder: 'https://instagram.com/username', hint: 'Opsional.' },
   { name: 'sort_order', label: 'Urutan tampil', type: 'number', hint: 'Angka kecil tampil lebih dulu di dalam divisi.' },
   { name: 'photo_url', label: 'Foto pengurus', type: 'image', folder: 'pengurus', aspectClass: 'aspect-[3/4]', fallbackPreview: '/images/workshop-uiux.jpg' },
+  { name: 'photo_nonformal_url', label: 'Foto non-formal', type: 'image', folder: 'pengurus', aspectClass: 'aspect-[3/4]', fallbackPreview: '/images/workshop-uiux.jpg', hint: 'Opsional. Tampil sebagai slide kedua di kartu pengurus halaman Tentang.' },
   { name: 'is_active', label: 'Tampilkan sebagai pengurus aktif', type: 'switch', hint: 'Matikan untuk menyembunyikan dari halaman Tentang.' },
 ];
 
