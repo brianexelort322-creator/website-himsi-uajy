@@ -66,7 +66,7 @@ const STRUCTURED_DATA = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://himsiuajy.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
     default: SITE_TITLE,
@@ -87,13 +87,14 @@ export const metadata: Metadata = {
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
+    shortcut: [{ url: '/icon-192.png', type: 'image/png' }],
     apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
     siteName: SITE_NAME,
-    url: 'https://himsiuajy.vercel.app',
+    url: `${SITE_URL}/`,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
