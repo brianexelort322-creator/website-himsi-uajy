@@ -17,7 +17,7 @@ export default function FloatingMascot() {
       type="button"
       aria-label="Kembali ke atas"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-5 right-5 z-40 rounded-full transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
+      className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-5 z-40 rounded-full transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon lg:bottom-5"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
