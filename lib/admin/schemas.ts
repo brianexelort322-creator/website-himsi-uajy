@@ -282,6 +282,7 @@ export const newsSchema = z.object({
   album_url: optionalUrlField,
   author: optionalText(100),
   is_published: boolField,
+  is_featured: boolField,
   published_at: datetimeField,
 });
 

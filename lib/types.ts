@@ -157,6 +157,7 @@ export interface NewsItem {
   album_url: string | null;
   author: string;
   is_published: boolean;
+  is_featured?: boolean;
   published_at: string;
 }
 

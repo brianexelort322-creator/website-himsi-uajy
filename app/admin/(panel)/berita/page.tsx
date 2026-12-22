@@ -11,6 +11,7 @@ const newsColumns: ColumnDef[] = [
   { key: 'category', label: 'Kategori', type: 'badge' },
   { key: 'author', label: 'Penulis' },
   { key: 'is_published', label: 'Status', type: 'boolean', boolLabels: ['Tayang', 'Draf'] },
+  { key: 'is_featured', label: 'Utama', type: 'boolean', boolLabels: ['Utama', '-'] },
   { key: 'published_at', label: 'Tanggal Terbit', type: 'datetime' },
 ];
 
@@ -27,6 +28,12 @@ const newsFields: FieldDef[] = [
   { name: 'author', label: 'Penulis', type: 'text', placeholder: 'Divisi KOMINFO HIMSI' },
   { name: 'published_at', label: 'Tanggal terbit', type: 'datetime', required: true, hint: 'Waktu setempat (WIB).' },
   { name: 'is_published', label: 'Tayangkan di situs', type: 'switch', hint: 'Matikan untuk menyimpan sebagai draf.' },
+  {
+    name: 'is_featured',
+    label: 'Jadikan Artikel Utama (Pin di atas)',
+    type: 'switch',
+    hint: 'Tampil paling atas di /berita dengan badge Artikel Utama. Hanya satu artikel yang bisa dipin.',
+  },
   { name: 'excerpt', label: 'Ringkasan', type: 'textarea', rows: 2, placeholder: 'Ringkasan yang tampil di daftar berita.' },
   { name: 'body', label: 'Isi berita', type: 'textarea', rows: 10, required: true, hint: 'Teks biasa. Pisahkan paragraf dengan baris kosong.' },
   { name: 'cover_url', label: 'Gambar sampul', type: 'image', folder: 'berita', aspectClass: 'aspect-[16/9]' },
@@ -83,6 +90,7 @@ export default async function Page() {
           is_published: true,
           published_at: new Date().toISOString(),
           author: 'Divisi KOMINFO HIMSI',
+          is_featured: false,
         }}
         searchKeys={['title', 'slug', 'category', 'author']}
         searchPlaceholder="Cari judul, slug, atau kategori…"

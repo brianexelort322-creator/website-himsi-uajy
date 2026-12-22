@@ -24,8 +24,8 @@ export const metadata = createPageMetadata({
 
 export default async function BeritaPage() {
   const [news, galleries] = await Promise.all([getNews(), getGalleries()]);
-  const featured = news[0] ?? null;
-  const rest = news.slice(1);
+  const featured = news.find((item) => item.is_featured) ?? news[0] ?? null;
+  const rest = featured ? news.filter((item) => item.id !== featured.id) : [];
 
   return (
     <div className="bg-surface">

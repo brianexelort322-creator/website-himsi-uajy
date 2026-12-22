@@ -17,6 +17,15 @@ export async function saveNews(formData: FormData): Promise<ActionResult> {
         created: 'Berita berhasil ditambahkan.',
         updated: 'Berita berhasil diperbarui.',
       },
+      afterSave: async (sb, id, payload) => {
+        if (!payload.is_featured) return;
+        const { error } = await sb
+          .from('news')
+          .update({ is_featured: false })
+          .neq('id', id)
+          .eq('is_featured', true);
+        if (error) throw error;
+      },
     },
     formData,
   );
