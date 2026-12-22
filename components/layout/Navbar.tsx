@@ -138,19 +138,19 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
             : 'border-neutral-100 bg-white/95',
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-5 lg:h-[72px] lg:gap-8 lg:px-8">
+        <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-12">
           {/* Kiri: logo HIMSI + nama lengkap organisasi */}
           <Link
             href="/"
             onClick={handleLogoClick}
             aria-label="Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta, kembali ke beranda"
-            className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg py-1 pr-0 text-left sm:pr-2 transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {/* Wrapper logo: sheen sweep + micro tilt saat hover */}
             <span className="relative inline-flex shrink-0 overflow-hidden rounded-xl">
               <HimsiLogo
                 src={logoUrl}
-                className="h-10 w-10 transition-[transform,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none sm:h-11 sm:w-11 lg:h-9 lg:w-9 xl:h-11 xl:w-11"
+                className="h-11 w-11 object-contain transition-[transform,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none lg:h-12 lg:w-12"
               />
               <span
                 aria-hidden="true"
@@ -158,13 +158,13 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
               />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="whitespace-nowrap text-[11px] font-bold leading-[1.2] tracking-tight text-maroon max-[430px]:hidden sm:text-[13px] lg:text-[length:clamp(9px,0.78vw,12px)]">
+              <span className="hidden whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon [@media(min-width:1024px)_and_(max-width:1279px)]:hidden! sm:inline lg:text-base">
                 Himpunan Mahasiswa Sistem Informasi
               </span>
-              <span className="hidden whitespace-nowrap text-xs font-bold leading-tight tracking-tight text-maroon max-[430px]:inline">
+              <span className="inline whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon [@media(min-width:1024px)_and_(max-width:1279px)]:inline! sm:hidden lg:text-base">
                 HIMSI UAJY
               </span>
-              <span className="whitespace-nowrap text-[10px] font-medium leading-tight text-ink-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none sm:text-[11px] lg:text-[length:clamp(8px,0.72vw,11px)]">
+              <span className="whitespace-nowrap text-xs font-medium leading-tight text-neutral-600 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none lg:text-[13px]">
                 Universitas Atma Jaya Yogyakarta
               </span>
             </span>
@@ -180,7 +180,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'group/nav relative inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-1.5 py-2 text-[13px] font-semibold transition-colors duration-200 hover:text-maroon xl:px-3 xl:text-sm',
+                    'group/nav relative inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-1.5 py-2 text-[15px] font-medium transition-colors duration-200 hover:text-maroon',
                     active ? 'text-maroon' : 'text-ink-muted',
                   )}
                 >
@@ -188,7 +188,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute bottom-1 left-1.5 right-1.5 h-[2px] origin-left rounded-full bg-gold transition-[transform,scale] duration-[250ms] ease-out group-hover/nav:scale-x-100 group-focus-visible/nav:scale-x-100 motion-reduce:transition-none xl:left-3 xl:right-3',
+                      'absolute bottom-1 left-1.5 right-1.5 h-[2px] origin-left rounded-full bg-gold transition-[transform,scale] duration-[250ms] ease-out group-hover/nav:scale-x-100 group-focus-visible/nav:scale-x-100 motion-reduce:transition-none',
                       active ? 'scale-x-100' : 'scale-x-0',
                     )}
                   />
