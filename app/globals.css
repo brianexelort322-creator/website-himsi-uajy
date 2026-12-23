@@ -403,14 +403,14 @@
     opacity: var(--snow-opacity, 0.45);
   }
   50% {
-    transform: translate3d(var(--snow-drift, 14px), 300px, 0);
+    transform: translate3d(var(--snow-drift, 14px), 55vh, 0);
     opacity: var(--snow-opacity, 0.45);
   }
   90% {
     opacity: var(--snow-opacity, 0.45);
   }
   100% {
-    transform: translate3d(calc(var(--snow-drift, 14px) * -0.6), 660px, 0);
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.6), 112vh, 0);
     opacity: 0;
   }
 }

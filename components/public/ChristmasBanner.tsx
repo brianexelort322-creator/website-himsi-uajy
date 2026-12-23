@@ -40,7 +40,7 @@ export default function ChristmasBanner() {
         <Snowflake className="hidden h-3.5 w-3.5 shrink-0 text-gold sm:block" strokeWidth={1.8} aria-hidden="true" />
         <p className="text-center text-[11px] font-medium leading-snug tracking-wide text-white/95 sm:text-xs md:text-[13px]">
           <Star className="mr-1 inline h-3 w-3 text-gold sm:hidden" strokeWidth={1.8} aria-hidden="true" />
-          Selamat Hari Natal 2026 &amp; Menyongsong Tahun Baru 2027 &mdash; HIMSI UAJY
+          Selamat Hari Natal 2026 &amp; Tahun Baru 2027
           <Star className="ml-1 inline h-3 w-3 text-gold sm:hidden" strokeWidth={1.8} aria-hidden="true" />
         </p>
         <button
