@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Info, MapPin, RotateCcw } from 'lucide-react';
+import { Calendar, Info, MapPin, RotateCcw, Star } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import Reveal from '@/components/public/Reveal';
 import { buttonClasses } from '@/components/ui/Button';
@@ -26,10 +26,17 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
 
   const withStatus = useMemo(
     () =>
-      events.map((event) => ({
-        event,
-        status: computeEventStatus(event.start_date, event.end_date),
-      })),
+      [...events]
+        .sort((a, b) => {
+          const featured = Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured));
+          if (featured !== 0) return featured;
+          if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
+          return a.start_date.localeCompare(b.start_date);
+        })
+        .map((event) => ({
+          event,
+          status: computeEventStatus(event.start_date, event.end_date),
+        })),
     [events],
   );
 
@@ -44,11 +51,11 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
   return (
     <div className="space-y-8">
       <Reveal>
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-subtle p-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-subtle p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
         <div
           role="group"
           aria-label="Filter kategori program kerja"
-          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
+          className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1 sm:pb-0"
         >
           {CATEGORY_TABS.map((item) => {
             const active = category === item;
@@ -68,15 +75,15 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
           })}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <label htmlFor="event-status-filter" className="text-xs font-semibold text-ink-muted">
+        <div className="flex w-full items-center gap-2 border-t border-border pt-3 sm:w-auto sm:shrink-0 sm:border-t-0 sm:pt-0">
+          <label htmlFor="event-status-filter" className="shrink-0 text-xs font-semibold text-ink-muted">
             Status
           </label>
           <select
             id="event-status-filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-            className="min-h-11 rounded-lg border border-border bg-white px-3 py-1.5 text-sm font-medium text-ink"
+            className="min-h-11 w-full flex-1 rounded-lg border border-border bg-white px-3 py-1.5 text-sm font-medium text-ink sm:w-auto sm:min-w-[10rem]"
           >
             <option value="Semua">Semua Status</option>
             <option value="Akan Datang">Akan Datang</option>
@@ -112,11 +119,15 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
           <p aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
             {filtered.length} program kerja ditampilkan
           </p>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map(({ event, status }, index) => (
             <Reveal key={event.id} delay={(index % 3) * 100} className="h-full">
             <article
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-maroon/40"
+              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                event.is_featured
+                  ? 'border-amber-400/80 shadow-lg shadow-amber-900/10 ring-1 ring-amber-400/70 hover:border-amber-500'
+                  : 'border-border shadow-none hover:border-maroon/40'
+              }`}
             >
               <Link
                 href={`/program-kerja/${event.slug}`}
@@ -128,12 +139,18 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
                   src={event.poster_url}
                   fallback="/images/tarts-stage.jpg"
                   alt=""
-                  wrapperClassName="aspect-[4/3] w-full"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  wrapperClassName="aspect-[16/10] w-full"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
+                {event.is_featured && (
+                  <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-xs font-bold text-ink shadow-sm ring-1 ring-amber-500/40">
+                    <Star className="h-3.5 w-3.5 fill-amber-900 text-amber-900" strokeWidth={2} aria-hidden="true" />
+                    Unggulan
+                  </span>
+                )}
                 <span aria-hidden="true" className="card-accent card-accent-bottom" />
               </Link>
-              <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+              <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-md bg-maroon-tint px-2.5 py-1 text-xs font-semibold text-maroon">
@@ -153,18 +170,18 @@ export default function ProgramsExplorer({ events }: { events: EventItem[] }) {
                       <span>{event.note}</span>
                     </p>
                   )}
-                  <div className="flex flex-wrap gap-4 pt-1 text-xs text-ink-muted">
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-xs text-ink-muted">
                     <span className="inline-flex items-center gap-1.5 tabular-nums">
-                      <Calendar className="h-4 w-4 text-maroon" strokeWidth={1.8} aria-hidden="true" />
+                      <Calendar className="h-4 w-4 shrink-0 text-maroon" strokeWidth={1.8} aria-hidden="true" />
                       {event.date_label || formatEventDateRangeID(event.start_date, event.end_date)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-maroon" strokeWidth={1.8} aria-hidden="true" />
+                      <MapPin className="h-4 w-4 shrink-0 text-maroon" strokeWidth={1.8} aria-hidden="true" />
                       {event.location}
                     </span>
                   </div>
                 </div>
-                <div className="pt-2">
+                <div className="mt-auto pt-2">
                   <Link
                     href={`/program-kerja/${event.slug}`}
                     className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"

@@ -206,6 +206,7 @@ const getCachedEvents = unstable_cache(
           .from('events')
           .select('*')
           .eq('is_published', true)
+          .order('is_featured', { ascending: false })
           .order('sort_order', { ascending: true })
           .order('start_date', { ascending: true });
         if (error) throw error;
