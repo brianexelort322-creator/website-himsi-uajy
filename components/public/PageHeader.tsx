@@ -58,8 +58,10 @@ export default function PageHeader({
         width={326}
         height={320}
         sizes="360px"
-        className="pointer-events-none absolute right-6 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 rotate-[6deg] select-none opacity-[0.09] lg:block xl:right-10 xl:w-[380px]"
+        className="pointer-events-none absolute right-6 top-1/2 hidden h-auto w-[320px] -translate-y-1/2 rotate-[6deg] select-none opacity-[0.22] lg:block xl:right-10 xl:w-[380px]"
         style={{
+          filter:
+            'drop-shadow(0 0 18px rgba(244,196,48,0.55)) drop-shadow(0 0 48px rgba(244,196,48,0.35)) drop-shadow(0 0 80px rgba(255,255,255,0.18))',
           maskImage:
             'radial-gradient(ellipse 85% 85% at 60% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 55%, transparent 88%)',
           WebkitMaskImage:
