@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 const initialState: LoginState = {};
 
 const INPUT_CLASSES =
-  'min-h-11 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-[border-color,box-shadow] duration-150 focus:border-maroon focus:outline-none focus-visible:border-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon focus-visible:shadow-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:opacity-70';
+  'min-h-11 w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-neutral-300 focus:border-maroon focus:bg-white focus:outline-none focus:ring-4 focus:ring-maroon/10 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:opacity-70 motion-reduce:transition-none';
 
 export default function LoginForm() {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
@@ -77,7 +77,13 @@ export default function LoginForm() {
         </div>
       </div>
 
-      <Button type="submit" variant="gold" size="lg" loading={pending} className="mt-1 w-full">
+      <Button
+        type="submit"
+        variant="gold"
+        size="lg"
+        loading={pending}
+        className="mt-1 w-full hover:-translate-y-0.5 hover:shadow-lg hover:shadow-maroon/20 motion-reduce:hover:translate-y-0"
+      >
         {pending ? 'Memproses…' : 'Masuk'}
       </Button>
 

@@ -302,8 +302,17 @@
   }
 }
 
+@keyframes skeletonPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
 .skeleton-pulse {
-  animation: himsiShimmer 1.4s ease-in-out infinite;
+  animation: skeletonPulse 1.6s ease-in-out infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -347,7 +356,7 @@
 }
 
 /* Kilau cahaya looping kiri ke kanan pada logo + teks Navbar */
-@keyframes himsiShimmer {
+@keyframes navShimmer {
   0% {
     transform: translateX(-120%) skewX(-12deg);
   }
@@ -360,7 +369,7 @@
 }
 
 .nav-shimmer {
-  animation: himsiShimmer 4.5s ease-in-out infinite;
+  animation: navShimmer 4.5s ease-in-out infinite;
   will-change: transform;
 }
 
