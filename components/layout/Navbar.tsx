@@ -147,7 +147,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
             href="/"
             onClick={handleLogoClick}
             aria-label="Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta, kembali ke beranda"
-            className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg py-1 pr-0 text-left sm:pr-2 transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="group relative flex min-h-11 shrink-0 items-center gap-2.5 overflow-hidden rounded-lg py-1 pr-0 text-left sm:pr-2 transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {/* Wrapper logo: sheen sweep + micro scale & tilt saat hover */}
             <span className="animate-logo-reveal relative inline-flex shrink-0 overflow-hidden rounded-xl">
@@ -170,6 +170,14 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
               <span className="whitespace-nowrap text-xs font-medium leading-tight text-neutral-600 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none lg:text-[13px]">
                 Universitas Atma Jaya Yogyakarta
               </span>
+            </span>
+
+            {/* Kilau cahaya looping melintasi logo dan teks (tidak menghalangi klik) */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-lg motion-reduce:hidden"
+            >
+              <span className="nav-shimmer block h-full w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
             </span>
           </Link>
 

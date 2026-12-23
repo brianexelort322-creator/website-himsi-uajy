@@ -345,3 +345,27 @@
 .animate-chant-word {
   animation: chantWordIn 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Kilau cahaya looping kiri ke kanan pada logo + teks Navbar */
+@keyframes himsiShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  22% {
+    transform: translateX(360%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(360%) skewX(-12deg);
+  }
+}
+
+.nav-shimmer {
+  animation: himsiShimmer 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-shimmer {
+    animation: none;
+  }
+}
