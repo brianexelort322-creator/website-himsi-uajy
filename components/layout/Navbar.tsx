@@ -149,22 +149,22 @@ export default function Navbar({ logoUrl }: { logoUrl?: string | null }) {
             aria-label="Himpunan Mahasiswa Sistem Informasi Universitas Atma Jaya Yogyakarta, kembali ke beranda"
             className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg py-1 pr-0 text-left sm:pr-2 transition-[scale,translate,transform] duration-[120ms] ease-out active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:active:scale-100"
           >
-            {/* Wrapper logo: sheen sweep + micro tilt saat hover */}
-            <span className="relative inline-flex shrink-0 overflow-hidden rounded-xl">
+            {/* Wrapper logo: sheen sweep + micro scale & tilt saat hover */}
+            <span className="animate-logo-reveal relative inline-flex shrink-0 overflow-hidden rounded-xl">
               <HimsiLogo
                 src={logoUrl}
-                className="h-11 w-11 object-contain transition-[transform,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[3deg] motion-reduce:transition-none motion-reduce:transform-none lg:h-12 lg:w-12"
+                className="h-11 w-11 object-contain transition-[transform,rotate,scale] duration-300 ease-out group-hover:-rotate-[3deg] group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none lg:h-12 lg:w-12"
               />
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-[160%] skew-x-[-20deg] bg-[linear-gradient(105deg,transparent_20%,rgba(255,255,255,0.55)_45%,rgba(247,207,26,0.4)_55%,transparent_80%)] transition-[transform,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[160%] motion-reduce:hidden"
               />
             </span>
-            <span className="flex min-w-0 flex-col">
-              <span className="hidden whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon [@media(min-width:1024px)_and_(max-width:1279px)]:hidden! sm:inline lg:text-base">
+            <span className="animate-logo-reveal flex min-w-0 flex-col [animation-delay:80ms]">
+              <span className="hidden whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon transition-colors duration-300 ease-out group-hover:text-maroon-dark [@media(min-width:1024px)_and_(max-width:1279px)]:hidden! sm:inline lg:text-base motion-reduce:transition-none">
                 Himpunan Mahasiswa Sistem Informasi
               </span>
-              <span className="inline whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon [@media(min-width:1024px)_and_(max-width:1279px)]:inline! sm:hidden lg:text-base">
+              <span className="inline whitespace-nowrap text-[15px] font-bold leading-tight tracking-tight text-maroon transition-colors duration-300 ease-out group-hover:text-maroon-dark [@media(min-width:1024px)_and_(max-width:1279px)]:inline! sm:hidden lg:text-base motion-reduce:transition-none">
                 HIMSI UAJY
               </span>
               <span className="whitespace-nowrap text-xs font-medium leading-tight text-neutral-600 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-maroon-dark motion-reduce:transition-none lg:text-[13px]">
