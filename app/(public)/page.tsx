@@ -13,6 +13,8 @@ import {
 import SmartImage from '@/components/SmartImage';
 import HeroSlideshow from '@/components/public/HeroSlideshow';
 import HeroTextFx from '@/components/public/HeroTextFx';
+import HeroSnowfall from '@/components/public/HeroSnowfall';
+import { ENABLE_CHRISTMAS_THEME } from '@/lib/site-config';
 import Reveal from '@/components/public/Reveal';
 import { buttonClasses } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
@@ -184,6 +186,7 @@ export default async function HomePage() {
           </div>
         </HeroTextFx>
         </HeroSlideshow>
+        {ENABLE_CHRISTMAS_THEME && <HeroSnowfall />}
       </section>
 
       {/* Spanduk Open Recruitment (hanya bila sakelar admin aktif) */}

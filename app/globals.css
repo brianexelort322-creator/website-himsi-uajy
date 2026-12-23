@@ -378,3 +378,49 @@
     animation: none;
   }
 }
+
+/* Salju halus khusus Hero (CSS murni, tanpa library) */
+.hero-snowflake {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  opacity: 0;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+  animation-name: heroSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heroSnowFall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 300px, 0);
+    opacity: var(--snow-opacity, 0.45);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.6), 660px, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow {
+    display: none;
+  }
+  .hero-snowflake {
+    animation: none;
+    opacity: 0;
+  }
+}

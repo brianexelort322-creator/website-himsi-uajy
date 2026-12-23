@@ -1,4 +1,6 @@
 import Navbar from '@/components/layout/Navbar';
+import ChristmasBanner from '@/components/public/ChristmasBanner';
+import { ENABLE_CHRISTMAS_THEME } from '@/lib/site-config';
 import Footer from '@/components/layout/Footer';
 import SmoothScroll from '@/components/providers/SmoothScroll';
 import { ToastProvider } from '@/components/ui/Toast';
@@ -10,6 +12,7 @@ export default async function PublicLayout({ children }: { children: React.React
     <ToastProvider>
       <SmoothScroll>
         <div className="flex min-h-screen flex-col bg-surface text-ink">
+          {ENABLE_CHRISTMAS_THEME && <ChristmasBanner />}
           <Navbar logoUrl={settings.logo_url} />
           <main className="flex-1">{children}</main>
           <Footer settings={settings} />
