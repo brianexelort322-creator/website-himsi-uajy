@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Calendar, Clock, MapPin, RotateCcw, Search } from 'lucide-react';
+import { Calendar, CalendarOff, Clock, MapPin, RotateCcw, Search } from 'lucide-react';
 import { buttonClasses } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/States';
 import { EXAM_DAYS, EXAM_TYPES } from '@/lib/labels';
@@ -26,6 +26,11 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
     }
     return ['Semua', ...Array.from(names).sort()];
   }, [exams]);
+
+  const baseSchedulesForType = useMemo(
+    () => exams.filter((exam) => exam.exam_type === examType),
+    [exams, examType],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -54,6 +59,8 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
     classFilter !== 'Semua' ||
     query.trim() !== '' ||
     npmQuery.trim() !== '';
+
+  const isTypeEmpty = baseSchedulesForType.length === 0;
 
   const resetFilters = () => {
     setDayFilter('Semua');
@@ -161,18 +168,26 @@ export default function AcademicExplorer({ exams }: { exams: ExamSchedule[] }) {
 
       <FilterResults resultsKey={`${examType}-${dayFilter}-${classFilter}`} className="space-y-8">
       {filtered.length === 0 ? (
-        <EmptyState
-          title="Jadwal ujian tidak ditemukan"
-          description="Pastikan kata kunci mata kuliah, kelas, hari, atau NPM sudah sesuai."
-          action={
-            hasFilter ? (
-              <button type="button" onClick={resetFilters} className={buttonClasses('maroon')}>
-                <RotateCcw className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                Tampilkan Semua Jadwal
-              </button>
-            ) : undefined
-          }
-        />
+        isTypeEmpty ? (
+          <EmptyState
+            icon={<CalendarOff className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />}
+            title={`Belum ada jadwal ${examType}`}
+            description="Jadwal ujian belum dipublikasikan. Silakan cek kembali secara berkala."
+          />
+        ) : (
+          <EmptyState
+            title="Jadwal ujian tidak ditemukan"
+            description="Pastikan kata kunci mata kuliah, kelas, hari, atau NPM sudah sesuai."
+            action={
+              hasFilter ? (
+                <button type="button" onClick={resetFilters} className={buttonClasses('maroon')}>
+                  <RotateCcw className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  Reset Filter
+                </button>
+              ) : undefined
+            }
+          />
+        )
       ) : (
         <>
           <p aria-live="polite" className="text-xs font-semibold tabular-nums text-ink-muted">
