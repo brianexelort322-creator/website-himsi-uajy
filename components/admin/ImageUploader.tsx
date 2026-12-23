@@ -82,6 +82,7 @@ export default function ImageUploader({
         upsert: false,
       });
       if (uploadError) {
+        console.error('[upload-media]', uploadError);
         throw new Error('Gagal mengunggah gambar ke penyimpanan. Coba lagi.');
       }
       const { data } = supabase.storage.from('media').getPublicUrl(path);

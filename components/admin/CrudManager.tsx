@@ -179,7 +179,8 @@ export default function CrudManager({
         setFormError(result.error);
         if (Object.keys(errors).length === 0) showToast(result.error, 'error');
       }
-    } catch {
+    } catch (error) {
+      console.error('[admin-save]', error);
       setFormError('Terjadi kesalahan saat menyimpan data. Coba lagi.');
     } finally {
       setSaving(false);

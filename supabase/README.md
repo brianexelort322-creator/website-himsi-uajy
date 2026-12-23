@@ -16,13 +16,15 @@
 | `migrations/20261220000010_member_photos.sql` | Foto resmi pengurus (`photo_url`) dari `/images/pengurus/` |
 | `migrations/20261220000011_official_email.sql` | Email resmi organisasi (`official.himsiuajy@gmail.com`) |
 | `migrations/20261220000012_partnership_email.sql` | Email kemitraan & email Divisi SOSHUM ke email resmi |
+| `migrations/20261220000013_member_nonformal_photo.sql` | Kolom foto non-formal pengurus (`photo_nonformal_url`) |
+| `migrations/20261222000014_news_featured.sql` | Kolom artikel utama berita (`is_featured`) |
 | `seed.sql` | Data contoh awal (aman dijalankan ulang) |
 | `admin_accounts.sql` | Daftarkan 2 akun Super Admin ke `profiles` (tanpa kata sandi; buat user dulu di Dashboard) |
 
 ## Urutan pemasangan
 
 1. Buka **SQL Editor** di dasbor Supabase proyek Anda.
-2. Jalankan file sesuai urutan: `20261218000001_schema.sql`, lalu `20261218000002_rls.sql`, lalu `20261218000003_storage_media.sql`, lalu `20261218000004_settings_content.sql`, lalu `20261218000005_storage_role_policies.sql`, lalu `20261218000006_official_contact_settings.sql`, lalu `20261220000007_division_names.sql`, lalu `20261220000008_official_members.sql`, lalu `20261220000009_program_kerja_channels.sql`, lalu `20261220000010_member_photos.sql`, lalu `20261220000011_official_email.sql`, lalu `20261220000012_partnership_email.sql`.
+2. Jalankan file sesuai urutan: `20261218000001_schema.sql`, lalu `20261218000002_rls.sql`, lalu `20261218000003_storage_media.sql`, lalu `20261218000004_settings_content.sql`, lalu `20261218000005_storage_role_policies.sql`, lalu `20261218000006_official_contact_settings.sql`, lalu `20261220000007_division_names.sql`, lalu `20261220000008_official_members.sql`, lalu `20261220000009_program_kerja_channels.sql`, lalu `20261220000010_member_photos.sql`, lalu `20261220000011_official_email.sql`, lalu `20261220000012_partnership_email.sql`, lalu `20261220000013_member_nonformal_photo.sql`, lalu `20261222000014_news_featured.sql`.
    (Bila proyek sudah pernah dipasang sebelumnya, jalankan saja migrasi yang belum pernah dijalankan, sesuai nomor urutnya.)
 3. Jalankan `seed.sql` (opsional, untuk data contoh).
 4. Di **Authentication → Users**, klik **Add user** dan buat akun pengurus dengan email + kata sandi (centang *Auto Confirm User*). Buat 2 akun admin: `official.himsiuajy@gmail.com` dan `brianexelort322@gmail.com`, dengan kata sandi masing-masing minimal 6 karakter. Kata sandi tidak disimpan di file repo.

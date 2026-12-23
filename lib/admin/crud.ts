@@ -11,6 +11,7 @@ import type { ActionResult } from '@/lib/admin/result';
 
 interface DbErrorLike {
   code?: string;
+  message?: string;
 }
 
 /** Terjemahkan kode error Postgres/Supabase menjadi pesan berbahasa Indonesia. */
@@ -20,7 +21,10 @@ export function mapDbError(error: DbErrorLike): string {
   if (error.code === '23514') return 'Isian melanggar aturan data. Periksa rentang tanggal, jam, atau pilihan.';
   if (error.code === '23502') return 'Ada isian wajib yang belum diisi.';
   if (error.code === '42501') return 'Anda tidak memiliki izin untuk tindakan ini.';
-  return 'Terjadi kesalahan pada server data. Coba lagi.';
+  if (error.code === 'PGRST204' || error.code === '42703') {
+    return 'Struktur tabel di database belum sinkron dengan aplikasi. Jalankan migrasi SQL terbaru lalu simpan ulang.';
+  }
+  return `Terjadi kesalahan pada server data${error.code ? ` (kode ${error.code})` : ''}. Coba lagi.`;
 }
 
 export async function guardAdmin(

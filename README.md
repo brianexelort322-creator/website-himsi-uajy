@@ -52,6 +52,8 @@ Ikuti panduan lengkap di [`supabase/README.md`](supabase/README.md). Ringkasnya:
    - `supabase/migrations/20261220000010_member_photos.sql` — foto pengurus dari `/images/pengurus/`
    - `supabase/migrations/20261220000011_official_email.sql` — email resmi organisasi
    - `supabase/migrations/20261220000012_partnership_email.sql` — email kemitraan & Divisi SOSHUM
+   - `supabase/migrations/20261220000013_member_nonformal_photo.sql` — kolom foto non-formal pengurus
+   - `supabase/migrations/20261222000014_news_featured.sql` — kolom artikel utama (`is_featured`) berita
    - `supabase/seed.sql` (opsional, data contoh; aman dijalankan ulang)
 
    Semua migrasi aman dijalankan ulang. Bila muncul error karena objek sudah ada, lewati file yang gagal lalu lanjut ke file berikutnya. Setelah selesai, cek di **Table Editor** bahwa tabel `members` berisi 32 baris dengan `photo_url` terisi.
