@@ -329,3 +329,19 @@
 .animate-logo-reveal {
   animation: logoReveal 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Kata slogan Red Warriors muncul satu per satu saat banner diklik */
+@keyframes chantWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-chant-word {
+  animation: chantWordIn 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
